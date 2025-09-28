@@ -1,0 +1,837 @@
+{% extends 'base-operation/base.html' %}
+{% block content %}
+<div class="content container-fluid py-4">
+    <div class="row">
+        <div class="col-lg-12">
+            <!-- Card -->
+            <div class="card mb-3 mb-lg-5">
+                <!-- Header -->
+                <div class="card-header card-header-content-between">
+                    <h4 class="card-header-title">Media</h4>
+                </div> 
+                <!-- Body -->
+                <div class="card-body">
+                    <!-- Gallery -->
+                    <div id="fancyboxGallery" class="js-fancybox row justify-content-sm-center gx-3"> 
+                        {% for img in property_images %}
+                            {% if img %}
+                                <div class="col-6 col-sm-4 col-md-3 mb-3 mb-lg-5">
+                                    <!-- Card -->
+                                    <div class="card card-sm">
+                                        <img class="card-img-top img-fluid rounded" 
+                                             src="{{ img.url }}" 
+                                             alt="Property Image"
+                                             style="height: 200px; object-fit: cover;">
+                                        <div class="card-body p-2">
+                                            <div class="row text-center gx-0">
+                                                <div class="col">
+                                                    <a class="text-body" href="{{ img.url }}" 
+                                                       data-bs-toggle="tooltip" 
+                                                       data-bs-placement="top" 
+                                                       title="View" 
+                                                       data-fslightbox="gallery">
+                                                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye" viewBox="0 0 16 16">
+                                                            <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13 13 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5s3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5s-3.879-1.168-5.168-2.457A13 13 0 0 1 1.172 8z"/>
+                                                            <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0"/>
+                                                        </svg>
+                                                    </a>
+                                                </div>  
+                                            </div> 
+                                        </div> 
+                                    </div> 
+                                </div>
+                            {% endif %}
+                        {% endfor %} 
+                    </div>  
+                </div> 
+            </div>
+        </div> 
+        <div class="card mb-3 mb-lg-5">
+            <div class="card-header">
+                <h4 class="card-header-title">Rental Property Advertising</h4>
+            </div>
+            <div class="card-body">
+                <div class="row g-3"> 
+                    <!-- Title -->
+                    <div class="col-6">
+                        <label class="form-label fw-semibold text-muted small">Title</label>
+                        <div class="fs-5 fw-bold text-dark">{{ property.title|default:"-" }}</div>
+                    </div> 
+                    <!-- Indications -->
+                    <div class="col-6">
+                        <label class="form-label fw-semibold text-muted small">Indications</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {% for item in property.indication.all %}
+                                <span class="badge bg-info me-1">{{ item }}</span>
+                            {% empty %}
+                                -
+                            {% endfor %}
+                        </div>
+                    </div>
+                        <!-- Description -->
+                        <div class="col-12">
+                        <label class="form-label fw-semibold text-muted small">Description</label>
+                        <div class="fs-5 fw-bold text-dark">{{ property.description|default:"-" }}</div>
+                    </div>
+        
+                </div>
+            </div>
+        </div>
+        {% if property.land_category %}
+        <!-- ==================Rental Land Category & Type Details============= -->
+        <div class="card mb-3 mb-lg-5">
+            <div class="card-header">
+                <h4 class="card-header-title">Land Category & Type Details</h4>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+        
+                    <!-- property Category -->
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Rental Land Category</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {{ property.get_land_category_type_display|default:"-" }}
+                        </div>
+                    </div>
+        
+                    <!-- Types of property -->
+                    <div class="col-lg-4 col-md-6 col-sm-12">
+                        <label class="form-label fw-semibold text-muted small">Types of Rental Land</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {% for type in property.types_of_land.all %}
+                                <span class="badge bg-secondary me-1">{{ type }}</span>
+                            {% empty %}
+                                -
+                            {% endfor %}
+                        </div>
+                    </div>
+        
+                    <!-- Scope of property -->
+                    <div class="col-lg-4 col-md-6 col-sm-12">
+                        <label class="form-label fw-semibold text-muted small">Scope of Rental Land</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {% for scope in property.scope_of_land.all %}
+                                <span class="badge bg-info me-1">{{ scope }}</span>
+                            {% empty %}
+                                -
+                            {% endfor %}
+                        </div>
+                    </div>  
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        {% if property.commercial_building %}
+        <!-- ==================Commercial Building Details============= -->
+        <div class="card mb-3 mb-lg-5">
+            <div class="card-header">
+                <h4 class="card-header-title">Commercial Building Details</h4>
+            </div>
+            <div class="card-body">
+                <div class="row g-3"> 
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Commercial Building Type</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {{ property.get_commercial_building_type_display|default:"-" }}
+                        </div>
+                    </div>
+
+                    <br>
+                    <div class="row">
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Office Rooms</label>
+                            <div class="fs-5 fw-bold text-dark">{{ property.office_rooms|default:"-" }}</div>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Conference Rooms</label>
+                            <div class="fs-5 fw-bold text-dark">{{ property.conference_rooms|default:"-" }}</div>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Meeting Rooms</label>
+                            <div class="fs-5 fw-bold text-dark">{{ property.meeting_rooms|default:"-" }}</div>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Reception Area</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% if property.reception_area %}✅{% else %}❌{% endif %}
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Pantry</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% if property.pantry %}✅{% else %}❌{% endif %}
+                            </div>
+                        </div> 
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Cabins</label>
+                            <div class="fs-5 fw-bold text-dark">{{ property.cabins|default:"-" }}</div>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Workstations</label>
+                            <div class="fs-5 fw-bold text-dark">{{ property.workstations|default:"-" }}</div>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Server Room</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% if property.server_room %}✅{% else %}❌{% endif %}
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Cafeteria</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% if property.cafeteria %}✅{% else %}❌{% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Carpet Area</label>
+                            <div class="fs-5 fw-bold text-dark">{{ property.carpet_area|default:"-" }}</div>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Display Windows</label>
+                            <div class="fs-5 fw-bold text-dark">{{ property.display_windows|default:"-" }}</div>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Storage Area</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% if property.storage_area %}✅{% else %}❌{% endif %}
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Washrooms</label>
+                            <div class="fs-5 fw-bold text-dark">{{ property.washrooms|default:"-" }}</div>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Road Facing</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% if property.road_facing %}✅{% else %}❌{% endif %}
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Corner Property</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% if property.corner_property %}✅{% else %}❌{% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Loading Docks</label>
+                            <div class="fs-5 fw-bold text-dark">{{ property.loading_docks|default:"-" }}</div>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Ceiling Height</label>
+                            <div class="fs-5 fw-bold text-dark">{{ property.ceiling_height|default:"-" }}</div>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Fire Safety</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% if property.fire_safety %}✅{% else %}❌{% endif %}
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Goods Lift</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% if property.goods_lift %}✅{% else %}❌{% endif %}
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Power Backup</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% if property.power_backup %}✅{% else %}❌{% endif %}
+                            </div>
+                        </div>    
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Number of Rooms</label>
+                            <div class="fs-5 fw-bold text-dark">{{ property.number_of_rooms|default:"-" }}</div>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Banquet Hall</label>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Swimming Pool</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% if property.swimming_pool %}✅{% else %}❌{% endif %}
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Restaurant in Hotel</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% if property.restaurant_in_hotel %}✅{% else %}❌{% endif %}
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Parking Capacity</label>
+                            <div class="fs-5 fw-bold text-dark">{{ property.parking_capacity|default:"-" }}</div>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Banquet Hall</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% if property.banquet_hall %}✅{% else %}❌{% endif %}
+                            </div>
+                        </div>
+                    </div>      
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        {% if property.residential_building %}
+        <!-- ==================Residential Building Details============= -->
+        <div class="card mb-3 mb-lg-5">
+            <div class="card-header">
+                <h4 class="card-header-title">Residential Building Details</h4>
+            </div>
+            <div class="card-body">
+                <div class="row g-3"> 
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Residential Building Type</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {{ property.get_residential_building_type_display|default:"-" }}
+                        </div>
+                    </div>
+        
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">BHK Layout</label>
+                        <div class="fs-5 fw-bold text-dark">{{ property.bhk|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Bedrooms</label>
+                        <div class="fs-5 fw-bold text-dark">{{ property.bedrooms|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Bathrooms</label>
+                        <div class="fs-5 fw-bold text-dark">{{ property.bathrooms|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Kitchens</label>
+                        <div class="fs-5 fw-bold text-dark">{{ property.kitchens|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Dining Hall</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {% if property.dining_hall %}✅{% else %}❌{% endif %}
+                        </div>
+                    </div>
+        
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Hall</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {% if property.hall %}✅{% else %}❌{% endif %}
+                        </div>
+                    </div>
+        
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Living Rooms</label>
+                        <div class="fs-5 fw-bold text-dark">{{ property.living_rooms|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Balconies</label>
+                        <div class="fs-5 fw-bold text-dark">{{ property.balconies|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Building Age (Years)</label>
+                        <div class="fs-5 fw-bold text-dark">{{ property.building_age|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Floor Number</label>
+                        <div class="fs-5 fw-bold text-dark">{{ property.floor_number|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Total Floors</label>
+                        <div class="fs-5 fw-bold text-dark">{{ property.total_floors|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Parking Available</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {% if property.parking_available %}✅{% else %}❌{% endif %}
+                        </div>
+                    </div>
+                   
+                </div>
+            </div>
+        </div>  
+        {% endif %}
+        <!-- ==================Rental Pricing============= -->
+        <div class="card mb-3 mb-lg-5">
+            <div class="card-header">
+                <h4 class="card-header-title">Rental Pricing</h4>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Monthly Rent</label>
+                            <div class="fs-5 fw-bold text-dark">{{ property.monthly_rent|default:"-" }}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Security Deposit</label>
+                            <div class="fs-5 fw-bold text-dark">{{ property.security_deposit|default:"-" }}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Maintenance Charges</label>
+                            <div class="fs-5 fw-bold text-dark">{{ property.maintenance_charges|default:"-" }}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Rent Negotiable</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% if property.is_rent_negotiable %}✅{% else %}❌{% endif %}
+                            </div>
+                        </div>
+                    </div>
+                   
+                </div>
+            </div>
+        </div>
+        <!-- ==================Rental Specific============= -->
+        <div class="card mb-3 mb-lg-5">
+            <div class="card-header">
+                <h4 class="card-header-title">Rental Specific</h4>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Rental Type</label>
+                            <div class="fs-5 fw-bold text-dark">{{ property.rental_type|default:"-" }}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Lease Duration (Months)</label>
+                            <div class="fs-5 fw-bold text-dark">{{ property.lease_duration_months|default:"-" }}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Available From</label>
+                            <div class="fs-5 fw-bold text-dark">{{ property.available_from|date:"d M Y"|default:"-" }}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Available for Sharing</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% if property.is_available_for_sharing %}✅{% else %}❌{% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Preferred Tenant Type</label>
+                            <div class="fs-5 fw-bold text-dark">{{ property.preferred_tenant_type|default:"-" }}</div>
+                        </div>
+                    </div> 
+                </div>
+            </div>
+        </div>
+        <!-- ==================Utilities============= -->
+        <div class="card mb-3 mb-lg-5">
+            <div class="card-header">
+                <h4 class="card-header-title">Utilities</h4>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Utilities Included</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% if property.utilities_included %}✅{% else %}❌{% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Electricity Bill Included</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% if property.electricity_bill_included %}✅{% else %}❌{% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Water Bill Included</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% if property.water_bill_included %}✅{% else %}❌{% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Internet Included</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% if property.internet_included %}✅{% else %}❌{% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Cleaning Included</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% if property.cleaning_included %}✅{% else %}❌{% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- ==================Rules & Restrictions============= -->
+        <div class="card mb-3 mb-lg-5">
+            <div class="card-header">
+                <h4 class="card-header-title">Rules & Restrictions</h4>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Pets Allowed</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% if property.pets_allowed %}✅{% else %}❌{% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Smoking Allowed</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% if property.smoking_allowed %}✅{% else %}❌{% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Events Allowed</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% if property.events_allowed %}✅{% else %}❌{% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Cooking Allowed</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% if property.cooking_allowed %}✅{% else %}❌{% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- ==================Address================== -->
+        <div class="card mb-3 mb-lg-5">
+            <div class="card-header">
+                <h4 class="card-header-title">Address</h4>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">property Name</label>
+                            <div class="fs-5 fw-bold text-dark">{{ property.land_name|default:"-" }}</div>
+                        </div>
+                    </div>
+        
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Place</label>
+                            <div class="fs-5 fw-bold text-dark">{{ property.place|default:"-" }}</div>
+                        </div>
+                    </div>
+        
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Post</label>
+                            <div class="fs-5 fw-bold text-dark">{{ property.post|default:"-" }}</div>
+                        </div>
+                    </div>
+        
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Panchayat / Municipality / Corporation</label>
+                            <div class="fs-5 fw-bold text-dark">{{ property.panchayat_or_municipality_or_corporation|default:"-" }}</div>
+                        </div>
+                    </div>
+        
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Taluk</label>
+                            <div class="fs-5 fw-bold text-dark">{{ property.taluk|default:"-" }}</div>
+                        </div>
+                    </div>
+        
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Pincode</label>
+                            <div class="fs-5 fw-bold text-dark">{{ property.pincode|default:"-" }}</div>
+                        </div>
+                    </div>
+        
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">District</label>
+                            <div class="fs-5 fw-bold text-dark">{{ property.district|default:"-" }}</div>
+                        </div>
+                    </div>
+        
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">State</label>
+                            <div class="fs-5 fw-bold text-dark">{{ property.state|default:"-" }}</div>
+                        </div>
+                    </div>
+        
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Country</label>
+                            <div class="fs-5 fw-bold text-dark">{{ property.country|default:"-" }}</div>
+                        </div>
+                    </div>
+        
+                    <div class="col-lg-4 col-md-6 col-sm-12">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Address</label>
+                            <div class="fs-5 fw-bold text-dark">{{ property.address|default:"-" }}</div>
+                        </div>
+                    </div>
+        
+                    <div class="col-lg-4 col-md-6 col-sm-12">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Landmark</label>
+                            <div class="fs-5 fw-bold text-dark">{{ property.landmark|default:"-" }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- ==================Owner Details================== -->
+        <div class="card mb-3 mb-lg-5">
+            <div class="card-header">
+                <h4 class="card-header-title">Owner Details</h4>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+        
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Full Name</label>
+                        <div class="fs-5 fw-bold text-dark">{{ property.owner_full_name|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Phone</label>
+                        <div class="fs-5 fw-bold text-dark">{{ property.owner_phone|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">WhatsApp Number</label>
+                        <div class="fs-5 fw-bold text-dark">{{ property.owner_whatsapp_number|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Email</label>
+                        <div class="fs-5 fw-bold text-dark">{{ property.owner_email|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-4 col-md-6 col-sm-12">
+                        <label class="form-label fw-semibold text-muted small">Address</label>
+                        <div class="fs-5 fw-bold text-dark">{{ property.owner_address|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-4 col-md-6 col-sm-12">
+                        <label class="form-label fw-semibold text-muted small">Home Name</label>
+                        <div class="fs-5 fw-bold text-dark">{{ property.owner_home_name|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-4 col-md-6 col-sm-12">
+                        <label class="form-label fw-semibold text-muted small">Place</label>
+                        <div class="fs-5 fw-bold text-dark">{{ property.owner_place|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Post</label>
+                        <div class="fs-5 fw-bold text-dark">{{ property.owner_post|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-5 col-md-8 col-sm-12">
+                        <label class="form-label fw-semibold text-muted small">Panchayat / Municipality / Corporation</label>
+                        <div class="fs-5 fw-bold text-dark">{{ property.owner_panchayat_or_municipality_or_corporation|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Taluk</label>
+                        <div class="fs-5 fw-bold text-dark">{{ property.owner_taluk|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-3 col-md-6 col-sm-12">
+                        <label class="form-label fw-semibold text-muted small">District</label>
+                        <div class="fs-5 fw-bold text-dark">{{ property.owner_district|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">State</label>
+                        <div class="fs-5 fw-bold text-dark">{{ property.owner_state|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Country</label>
+                        <div class="fs-5 fw-bold text-dark">{{ property.owner_country|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-3 col-md-6 col-sm-12">
+                        <label class="form-label fw-semibold text-muted small">Location</label>
+                        <div class="fs-5 fw-bold text-dark">{{ property.owner_location|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-3 col-md-6 col-sm-12">
+                        <label class="form-label fw-semibold text-muted small">Via</label>
+                        <div class="fs-5 fw-bold text-dark">{{ property.owner_via|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Pincode</label>
+                        <div class="fs-5 fw-bold text-dark">{{ property.owner_pincode|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-4 col-md-6 col-sm-12">
+                        <label class="form-label fw-semibold text-muted small">Authorized/Delegated Name</label>
+                        <div class="fs-5 fw-bold text-dark">{{ property.owner_authorized_delegated_name|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-4 col-md-6 col-sm-12">
+                        <label class="form-label fw-semibold text-muted small">Authorized/Delegated Contact Number</label>
+                        <div class="fs-5 fw-bold text-dark">{{ property.owner_authorized_delegated_contact_number|default:"-" }}</div>
+                    </div>
+        
+                </div>
+            </div>
+        </div>
+        <!-- ==================Property Location================== -->
+        <div class="card mb-3 mb-lg-5">
+            <div class="card-header">
+                <h4 class="card-header-title">Property Location</h4>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+        
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Latitude</label>
+                        <div class="fs-5 fw-bold text-dark">{{ property.latitude|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Longitude</label>
+                        <div class="fs-5 fw-bold text-dark">{{ property.longitude|default:"-" }}</div>
+                    </div>
+        
+                    {% if property.latitude and property.longitude %}
+                    <div class="col-12 mt-3">
+                        <iframe 
+                            class="map-content" 
+                            width="100%" 
+                            height="400" 
+                            style="border-radius:0.5rem; border:0;" 
+                            src="https://www.google.com/maps/embed/v1/place?key=AIzaSyB99swqOyEAPPvcn3CtMuWGWo2DrCEpZRk&q={{ property.latitude }},{{ property.longitude }}" 
+                            allowfullscreen 
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                    {% endif %}
+        
+                </div>
+            </div>
+        </div> 
+        <!-- ==================Common / Administrative Details================== -->
+        <div class="card mb-3 mb-lg-5">
+            <div class="card-header">
+                <h4 class="card-header-title">Common / Administrative Details</h4>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+        
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Hide Property</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {% if property.hide_property %}✅{% else %}❌{% endif %}
+                        </div>
+                    </div>
+        
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Approval Status</label>
+                        <div class="fs-5 fw-bold text-dark">{{ property.approvals|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Property Status</label>
+                        <div class="fs-5 fw-bold text-dark">{{ property.status|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Custom ID</label>
+                        <div class="fs-5 fw-bold text-dark">{{ property.custom_id|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Created At</label>
+                        <div class="fs-5 fw-bold text-dark">{{ property.created_at|date:"d M Y, H:i" }}</div>
+                    </div>
+        
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Updated At</label>
+                        <div class="fs-5 fw-bold text-dark">{{ property.updated_at|date:"d M Y, H:i" }}</div>
+                    </div>
+        
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Active</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {% if property.is_active %}✅{% else %}❌{% endif %}
+                        </div>
+                    </div>
+        
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Deleted</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {% if property.is_deleted %}✅{% else %}❌{% endif %}
+                        </div>
+                    </div>
+        
+                    {% if property.deleted_at %}
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Deleted At</label>
+                        <div class="fs-5 fw-bold text-dark">{{ property.deleted_at|date:"d M Y, H:i" }}</div>
+                    </div>
+                    {% endif %}
+        
+                    <div class="col-12">
+                        <label class="form-label fw-semibold text-muted small">Remarks</label>
+                        <div class="fs-5 fw-bold text-dark">{{ property.remarks|default:"-" }}</div>
+                    </div>
+        
+                </div>
+            </div>
+        </div> 
+    </div>  
+</div> 
+{% endblock %}

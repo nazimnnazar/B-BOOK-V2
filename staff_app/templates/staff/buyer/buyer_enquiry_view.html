@@ -1,0 +1,761 @@
+{% extends 'staff-base/base.html' %}
+{% block content %}      
+<div class="content container-fluid">
+    <!-- Page Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <h2 class="page-title">
+                    <i class="bi bi-person-check me-2 text-primary"></i>
+                    Buyer Enquiry Details
+                </h2>
+                <div class="d-flex gap-2">
+                    <a href="{% url 'staff_buyer_enquiry_edit' buyer_enquiry.id %}" class="btn btn-outline-primary">
+                        <i class="bi bi-pencil-square me-1"></i>Edit Enquiry
+                    </a>
+                    <a href="{% url 'staff_allocated_buyer_enquiry_list' %}" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left me-1"></i>Back to List
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enquiry Status Card -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h5 class="mb-2 text-dark fw-bold">
+                                {% if buyer_enquiry.buyer_full_name %}{{ buyer_enquiry.buyer_full_name }}{% else %}Unnamed Enquiry{% endif %}
+                            </h5>
+                            <p class="text-muted mb-0">
+                                <i class="bi bi-calendar3 me-2"></i>
+                                Enquiry Date: {% if buyer_enquiry.enquiry_date %}{{ buyer_enquiry.enquiry_date|date:"F d, Y - g:i A" }}{% else %}Not specified{% endif %}
+                            </p>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <div class="d-flex flex-column align-items-end gap-2">
+                                {% if buyer_enquiry.is_verified %}
+                                    <span class="badge bg-success fs-6 px-3 py-2">
+                                        <i class="bi bi-check-circle me-1"></i>Verified
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-warning fs-6 px-3 py-2">
+                                        <i class="bi bi-clock me-1"></i>Pending Verification
+                                    </span>
+                                {% endif %}
+                                
+                                {% if buyer_enquiry.approvals == 'APPROVED' %}
+                                    <span class="badge bg-primary fs-6 px-3 py-2">
+                                        <i class="bi bi-check-all me-1"></i>Approved
+                                    </span>
+                                {% elif buyer_enquiry.approvals == 'NOT_APPROVED' %}
+                                    <span class="badge bg-danger fs-6 px-3 py-2">
+                                        <i class="bi bi-x-circle me-1"></i>Not Approved
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-secondary fs-6 px-3 py-2">
+                                        <i class="bi bi-question-circle me-1"></i>{{ buyer_enquiry.approvals|default:"Unknown" }}
+                                    </span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Left Column -->
+        <div class="col-lg-8">
+            <!-- Property Requirements Section -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-dark  border-0 py-3">
+                    <h6 class="mb-0 fw-bold text-white">
+                        <i class="bi bi-house-door me-2"></i>Property Requirements
+                    </h6>
+                </div>
+                <div class="card-body p-4">
+                    <!-- Enquiry Purpose -->
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="info-item">
+                                <label class="form-label text-muted small fw-semibold">Purpose of Enquiry</label>
+                                <div class="info-value">
+                                    {% if buyer_enquiry.enquiry_purpose %}
+                                        {% if buyer_enquiry.enquiry_purpose == 'BUY' %}
+                                            <span class="badge bg-success-subtle text-success fs-6 px-3 py-2">
+                                                <i class="bi bi-cart-check me-1"></i>Buy Property
+                                            </span>
+                                        {% elif buyer_enquiry.enquiry_purpose == 'RENT' %}
+                                            <span class="badge bg-info-subtle text-info fs-6 px-3 py-2">
+                                                <i class="bi bi-key me-1"></i>Rent Property
+                                            </span>
+                                        {% elif buyer_enquiry.enquiry_purpose == 'LEASE' %}
+                                            <span class="badge bg-warning-subtle text-warning fs-6 px-3 py-2">
+                                                <i class="bi bi-file-text me-1"></i>Lease Property
+                                            </span>
+                                        {% endif %}
+                                    {% else %}
+                                        <span class="text-muted">Not specified</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Property Types -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <label class="form-label text-muted small fw-semibold mb-3">Property Types of Interest</label>
+                            <div class="row">
+                                <!-- Land Category -->
+                                {% if buyer_enquiry.land_category %}
+                                <div class="col-md-4 mb-3">
+                                    <div class="property-type-card active">
+                                        <div class="property-icon">
+                                            <i class="bi bi-geo-alt-fill text-success"></i>
+                                        </div>
+                                        <div class="property-details">
+                                            <h6 class="mb-1">Land Property</h6>
+                                            <small class="text-muted">
+                                                {% if buyer_enquiry.land_category_type %}
+                                                    {{ buyer_enquiry.get_land_category_type_display }}
+                                                {% else %}
+                                                    General Land
+                                                {% endif %}
+                                            </small>
+                                            {% if buyer_enquiry.types_of_land.all %}
+                                                <div class="mt-2">
+                                                    {% for land_type in buyer_enquiry.types_of_land.all %}
+                                                        <span class="badge bg-success-subtle text-success me-1 mb-1">{{ land_type }}</span>
+                                                    {% endfor %}
+                                                </div>
+                                            {% endif %}
+                                            {% if buyer_enquiry.scope_of_land.all %}
+                                                <div class="mt-1">
+                                                    {% for scope in buyer_enquiry.scope_of_land.all %}
+                                                        <span class="badge bg-primary-subtle text-primary me-1 mb-1">{{ scope }}</span>
+                                                    {% endfor %}
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endif %}
+
+                                <!-- Residential Building -->
+                                {% if buyer_enquiry.residential_building %}
+                                <div class="col-md-4 mb-3">
+                                    <div class="property-type-card active">
+                                        <div class="property-icon">
+                                            <i class="bi bi-house-fill text-primary"></i>
+                                        </div>
+                                        <div class="property-details">
+                                            <h6 class="mb-1">Residential Property</h6>
+                                            <small class="text-muted">
+                                                {% if buyer_enquiry.residential_building_type %}
+                                                    {{ buyer_enquiry.get_residential_building_type_display }}
+                                                {% else %}
+                                                    General Residential
+                                                {% endif %}
+                                            </small>
+                                            <div class="mt-2">
+                                                {% if buyer_enquiry.bhk %}
+                                                    <span class="badge bg-info-subtle text-info me-1">{{ buyer_enquiry.bhk }}</span>
+                                                {% endif %}
+                                                {% if buyer_enquiry.bedrooms %}
+                                                    <span class="badge bg-primary-subtle text-primary me-1">{{ buyer_enquiry.bedrooms }}BR</span>
+                                                {% endif %}
+                                                {% if buyer_enquiry.bathrooms %}
+                                                    <span class="badge bg-secondary-subtle text-secondary me-1">{{ buyer_enquiry.bathrooms }}BA</span>
+                                                {% endif %}
+                                                {% if buyer_enquiry.kitchens %}
+                                                    <span class="badge bg-warning-subtle text-warning me-1">{{ buyer_enquiry.kitchens }}KT</span>
+                                                {% endif %}
+                                                {% if buyer_enquiry.furnishing %}
+                                                    <span class="badge bg-success-subtle text-success me-1">{{ buyer_enquiry.get_furnishing_display }}</span>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endif %}
+
+                                <!-- Commercial Building -->
+                                {% if buyer_enquiry.commercial_building %}
+                                <div class="col-md-4 mb-3">
+                                    <div class="property-type-card active">
+                                        <div class="property-icon">
+                                            <i class="bi bi-building text-warning"></i>
+                                        </div>
+                                        <div class="property-details">
+                                            <h6 class="mb-1">Commercial Property</h6>
+                                            <small class="text-muted">
+                                                {% if buyer_enquiry.commercial_building_type %}
+                                                    {{ buyer_enquiry.get_commercial_building_type_display }}
+                                                {% else %}
+                                                    General Commercial
+                                                {% endif %}
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endif %}
+
+                                {% if not buyer_enquiry.land_category and not buyer_enquiry.residential_building and not buyer_enquiry.commercial_building %}
+                                <div class="col-12">
+                                    <div class="text-center py-4">
+                                        <i class="bi bi-info-circle text-muted fs-1"></i>
+                                        <p class="text-muted mt-2">No specific property type preferences specified</p>
+                                    </div>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Property Measurements -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <label class="form-label text-muted small fw-semibold mb-3">Property Measurements</label>
+                            <div class="row">
+                                {% if buyer_enquiry.cent and buyer_enquiry.cent > 0 %}
+                                <div class="col-md-3 col-sm-6 mb-3">
+                                    <div class="measurement-card">
+                                        <div class="measurement-value">{{ buyer_enquiry.cent }}</div>
+                                        <div class="measurement-unit">Cent</div>
+                                    </div>
+                                </div>
+                                {% endif %}
+                                {% if buyer_enquiry.acre and buyer_enquiry.acre > 0 %}
+                                <div class="col-md-3 col-sm-6 mb-3">
+                                    <div class="measurement-card">
+                                        <div class="measurement-value">{{ buyer_enquiry.acre }}</div>
+                                        <div class="measurement-unit">Acre</div>
+                                    </div>
+                                </div>
+                                {% endif %}
+                                {% if buyer_enquiry.square_feet and buyer_enquiry.square_feet > 0 %}
+                                <div class="col-md-3 col-sm-6 mb-3">
+                                    <div class="measurement-card">
+                                        <div class="measurement-value">{{ buyer_enquiry.square_feet }}</div>
+                                        <div class="measurement-unit">Sq.Ft</div>
+                                    </div>
+                                </div>
+                                {% endif %}
+                                {% if buyer_enquiry.square_meter and buyer_enquiry.square_meter > 0 %}
+                                <div class="col-md-3 col-sm-6 mb-3">
+                                    <div class="measurement-card">
+                                        <div class="measurement-value">{{ buyer_enquiry.square_meter }}</div>
+                                        <div class="measurement-unit">Sq.M</div>
+                                    </div>
+                                </div>
+                                {% endif %}
+                            </div>
+                            {% if not buyer_enquiry.cent and not buyer_enquiry.acre and not buyer_enquiry.square_feet and not buyer_enquiry.square_meter %}
+                                <div class="text-center py-3">
+                                    <span class="text-muted">No specific measurement requirements</span>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Budget Information -->
+                    <div class="row">
+                        <div class="col-12">
+                            <label class="form-label text-muted small fw-semibold mb-3">Budget Range</label>
+                            <div class="budget-range-card">
+                                <div class="row align-items-center">
+                                    <div class="col-md-5">
+                                        <div class="budget-item">
+                                            <label class="small text-muted">Minimum Budget</label>
+                                            <div class="budget-value">
+                                                {% if buyer_enquiry.budget_min %}
+                                                    <i class="bi bi-currency-rupee"></i>{{ buyer_enquiry.budget_min|floatformat:0 }}
+                                                {% else %}
+                                                    <span class="text-muted">Not specified</span>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2 text-center">
+                                        <i class="bi bi-arrow-left-right text-muted"></i>
+                                    </div>
+                                    <div class="col-md-5">
+                                        <div class="budget-item">
+                                            <label class="small text-muted">Maximum Budget</label>
+                                            <div class="budget-value">
+                                                {% if buyer_enquiry.budget_max %}
+                                                    <i class="bi bi-currency-rupee"></i>{{ buyer_enquiry.budget_max|floatformat:0 }}
+                                                {% else %}
+                                                    <span class="text-muted">Not specified</span>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Location Details Section -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-gradient-info text-white py-3">
+                    <h6 class="mb-0 fw-bold">
+                        <i class="bi bi-geo-alt me-2"></i>Location Preferences
+                    </h6>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="info-item">
+                                <label class="form-label text-muted small fw-semibold">Country</label>
+                                <div class="info-value">
+                                    {% if buyer_enquiry.country %}{{ buyer_enquiry.country }}{% else %}<span class="text-muted">Not specified</span>{% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="info-item">
+                                <label class="form-label text-muted small fw-semibold">State</label>
+                                <div class="info-value">
+                                    {% if buyer_enquiry.state %}{{ buyer_enquiry.state }}{% else %}<span class="text-muted">Not specified</span>{% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="info-item">
+                                <label class="form-label text-muted small fw-semibold">District</label>
+                                <div class="info-value">
+                                    {% if buyer_enquiry.district %}{{ buyer_enquiry.district }}{% else %}<span class="text-muted">Not specified</span>{% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="info-item">
+                                <label class="form-label text-muted small fw-semibold">Taluk</label>
+                                <div class="info-value">
+                                    {% if buyer_enquiry.taluk %}{{ buyer_enquiry.taluk }}{% else %}<span class="text-muted">Not specified</span>{% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="info-item">
+                                <label class="form-label text-muted small fw-semibold">Panchayat/Municipality/Corporation</label>
+                                <div class="info-value">
+                                    {% if buyer_enquiry.panchayat_or_municipality_or_corporation %}{{ buyer_enquiry.panchayat_or_municipality_or_corporation }}{% else %}<span class="text-muted">Not specified</span>{% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="info-item">
+                                <label class="form-label text-muted small fw-semibold">Place</label>
+                                <div class="info-value">
+                                    {% if buyer_enquiry.place %}{{ buyer_enquiry.place }}{% else %}<span class="text-muted">Not specified</span>{% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="info-item">
+                                <label class="form-label text-muted small fw-semibold">Post Office</label>
+                                <div class="info-value">
+                                    {% if buyer_enquiry.post %}{{ buyer_enquiry.post }}{% else %}<span class="text-muted">Not specified</span>{% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="info-item">
+                                <label class="form-label text-muted small fw-semibold">Pincode</label>
+                                <div class="info-value">
+                                    {% if buyer_enquiry.pincode %}{{ buyer_enquiry.pincode }}{% else %}<span class="text-muted">Not specified</span>{% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        {% if buyer_enquiry.address %}
+                        <div class="col-12 mb-3">
+                            <div class="info-item">
+                                <label class="form-label text-muted small fw-semibold">Address</label>
+                                <div class="info-value">{{ buyer_enquiry.address }}</div>
+                            </div>
+                        </div>
+                        {% endif %}
+                        {% if buyer_enquiry.landmark %}
+                        <div class="col-md-6 mb-3">
+                            <div class="info-item">
+                                <label class="form-label text-muted small fw-semibold">Landmark</label>
+                                <div class="info-value">{{ buyer_enquiry.landmark }}</div>
+                            </div>
+                        </div>
+                        {% endif %}
+                        {% if buyer_enquiry.view_point.all %}
+                        <div class="col-12">
+                            <div class="info-item">
+                                <label class="form-label text-muted small fw-semibold">View Points</label>
+                                <div class="info-value">
+                                    {% for view_point in buyer_enquiry.view_point.all %}
+                                        <span class="badge bg-info-subtle text-info me-1 mb-1">{{ view_point }}</span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Requirements Section -->
+            {% if buyer_enquiry.requirements or buyer_enquiry.additional_requirements %}
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-gradient-warning text-white py-3">
+                    <h6 class="mb-0 fw-bold">
+                        <i class="bi bi-list-check me-2"></i>Requirements & Specifications
+                    </h6>
+                </div>
+                <div class="card-body p-4">
+                    {% if buyer_enquiry.requirements %}
+                    <div class="mb-4">
+                        <label class="form-label text-muted small fw-semibold">Primary Requirements</label>
+                        <div class="requirements-text">{{ buyer_enquiry.requirements|linebreaks }}</div>
+                    </div>
+                    {% endif %}
+                    {% if buyer_enquiry.additional_requirements %}
+                    <div>
+                        <label class="form-label text-muted small fw-semibold">Additional Requirements</label>
+                        <div class="requirements-text">{{ buyer_enquiry.additional_requirements|linebreaks }}</div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Right Column -->
+        <div class="col-lg-4">
+            <!-- Buyer Information Section -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-gradient text-white py-3">
+                    <h6 class="mb-0 fw-bold">
+                        <i class="bi bi-person-circle me-2"></i>Buyer Information
+                    </h6>
+                </div>
+                <div class="card-body p-4">
+                    <div class="buyer-info-card">
+                        <div class="buyer-avatar mb-3">
+                            <div class="avatar-circle">
+                                <i class="bi bi-person-fill"></i>
+                            </div>
+                        </div>
+                        <div class="buyer-details">
+                            <h5 class="buyer-name mb-2">
+                                {% if buyer_enquiry.buyer_full_name %}{{ buyer_enquiry.buyer_full_name }}{% else %}Name not provided{% endif %}
+                            </h5>
+                            
+                            <div class="contact-info mb-3">
+                                {% if buyer_enquiry.buyer_phone %}
+                                <div class="contact-item mb-2">
+                                    <i class="bi bi-telephone-fill text-primary me-2"></i>
+                                    <span>{{ buyer_enquiry.buyer_phone }}</span>
+                                </div>
+                                {% endif %}
+                                {% if buyer_enquiry.buyer_whatsapp_number %}
+                                <div class="contact-item mb-2">
+                                    <i class="bi bi-whatsapp text-success me-2"></i>
+                                    <span>{{ buyer_enquiry.buyer_whatsapp_number }}</span>
+                                </div>
+                                {% endif %}
+                                {% if buyer_enquiry.buyer_email %}
+                                <div class="contact-item mb-2">
+                                    <i class="bi bi-envelope-fill text-info me-2"></i>
+                                    <span>{{ buyer_enquiry.buyer_email }}</span>
+                                </div>
+                                {% endif %}
+                            </div>
+
+                            {% if buyer_enquiry.preferred_contact_time %}
+                            <div class="preferred-time mb-3">
+                                <label class="small text-muted fw-semibold">Preferred Contact Time</label>
+                                <div class="mt-1">
+                                    <span class="badge bg-primary-subtle text-primary">
+                                        <i class="bi bi-clock me-1"></i>{{ buyer_enquiry.get_preferred_contact_time_display }}
+                                    </span>
+                                </div>
+                            </div>
+                            {% endif %}
+
+                            {% if buyer_enquiry.buyer_address %}
+                            <div class="buyer-address">
+                                <label class="small text-muted fw-semibold">Current Address</label>
+                                <div class="mt-1 text-sm">{{ buyer_enquiry.buyer_address }}</div>
+                            </div>
+                            {% endif %}
+
+                            {% if buyer_enquiry.buyer_home_name %}
+                            <div class="buyer-home mt-3">
+                                <label class="small text-muted fw-semibold">Residence Name</label>
+                                <div class="mt-1">{{ buyer_enquiry.buyer_home_name }}</div>
+                            </div>
+                            {% endif %}
+
+                            {% if buyer_enquiry.buyer_place %}
+                            <div class="buyer-location mt-3">
+                                <label class="small text-muted fw-semibold">Current Location</label>
+                                <div class="mt-1">
+                                    <i class="bi bi-geo-alt text-danger me-1"></i>{{ buyer_enquiry.buyer_place }}
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Referral Information -->
+            {% if buyer_enquiry.referral_by or buyer_enquiry.referral_person_name or buyer_enquiry.referral_user.all %}
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-gradient-secondary text-white py-3">
+                    <h6 class="mb-0 fw-bold">
+                        <i class="bi bi-share me-2"></i>Referral Information
+                    </h6>
+                </div>
+                <div class="card-body p-4">
+                    {% if buyer_enquiry.referral_by %}
+                    <div class="mb-3">
+                        <label class="form-label text-muted small fw-semibold">Referred By</label>
+                        <div class="info-value">
+                            <span class="badge bg-info-subtle text-info fs-6 px-3 py-2">
+                                {{ buyer_enquiry.get_referral_by_display }}
+                            </span>
+                        </div>
+                    </div>
+                    {% endif %}
+                    {% if buyer_enquiry.referral_person_name %}
+                    <div class="mb-3">
+                        <label class="form-label text-muted small fw-semibold">Referral Person</label>
+                        <div class="info-value">{{ buyer_enquiry.referral_person_name }}</div>
+                    </div>
+                    {% endif %}
+                    {% if buyer_enquiry.referral_person_contact_number %}
+                    <div class="mb-3">
+                        <label class="form-label text-muted small fw-semibold">Referral Contact</label>
+                        <div class="info-value">
+                            <i class="bi bi-telephone me-1"></i>{{ buyer_enquiry.referral_person_contact_number }}
+                        </div>
+                    </div>
+                    {% endif %}
+                    {% if buyer_enquiry.referral_user.all %}
+                    <div>
+                        <label class="form-label text-muted small fw-semibold">Referral Users</label>
+                        <div class="info-value">
+                            {% for user in buyer_enquiry.referral_user.all %}
+                                <span class="badge bg-primary-subtle text-primary me-1 mb-1">{{ user.get_full_name|default:user.username }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+
+            
+
+            <!-- Remarks Section -->
+            {% if buyer_enquiry.remarks %}
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-gradient-warning text-white py-3">
+                    <h6 class="mb-0 fw-bold">
+                        <i class="bi bi-chat-square-text me-2"></i>Remarks
+                    </h6>
+                </div>
+                <div class="card-body p-4">
+                    <div class="remarks-text">{{ buyer_enquiry.remarks|linebreaks }}</div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Timeline -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-gradient-info text-white py-3">
+                    <h6 class="mb-0 fw-bold">
+                        <i class="bi bi-clock-history me-2"></i>Timeline
+                    </h6>
+                </div>
+                <div class="card-body p-4">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-marker bg-success"></div>
+                            <div class="timeline-content">
+                                <h6 class="timeline-title">Enquiry Created</h6>
+                                <p class="timeline-text text-muted small mb-0">
+                                    {% if buyer_enquiry.enquiry_date %}{{ buyer_enquiry.enquiry_date|date:"F d, Y - g:i A" }}{% else %}Date not available{% endif %}
+                                </p>
+                            </div>
+                        </div>
+                        {% if buyer_enquiry.updated_at %}
+                        <div class="timeline-item">
+                            <div class="timeline-marker bg-info"></div>
+                            <div class="timeline-content">
+                                <h6 class="timeline-title">Last Updated</h6>
+                                <p class="timeline-text text-muted small mb-0">
+                                    {{ buyer_enquiry.updated_at|date:"F d, Y - g:i A" }}
+                                </p>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.property-type-card {
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+ 
+.property-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.measurement-card {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    border: 1px solid #dee2e6;
+}
+
+.measurement-value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #495057;
+}
+
+.measurement-unit {
+    font-size: 0.875rem;
+    color: #6c757d;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.budget-range-card {
+    background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+    border-radius: 12px;
+    padding: 25px;
+    border: 1px solid #ffeaa7;
+}
+
+.budget-value {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #856404;
+}
+
+.info-item {
+    margin-bottom: 1rem;
+}
+
+.info-value {
+    font-weight: 500;
+    color: #495057;
+    margin-top: 5px;
+}
+
+.buyer-info-card {
+    text-align: center;
+}
+  
+.staff-avatar .avatar-circle {
+    width: 50px;
+    height: 50px;
+    font-size: 1.25rem;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+}
+
+.requirements-text {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 15px;
+    border-left: 4px solid #0d6efd;
+}
+
+.timeline {
+    position: relative;
+    padding-left: 30px;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #dee2e6;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.timeline-marker {
+    position: absolute;
+    left: -37px;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 0 0 2px #dee2e6;
+}
+
+.timeline-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.bg-gradient-info {
+    background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+}
+
+.bg-gradient-success {
+    background: linear-gradient(135deg, #00b894 0%, #00a085 100%);
+}
+
+.bg-gradient-warning {
+    background: linear-gradient(135deg, #fdcb6e 0%, #e17055 100%);
+}
+
+.bg-gradient-secondary {
+    background: linear-gradient(135deg, #636e72 0%, #2d3436 100%);
+}
+
+.bg-gradient-dark {
+    background: linear-gradient(135deg, #2d3436 0%, #636e72 100%);
+}
+</style>
+{% endblock %}

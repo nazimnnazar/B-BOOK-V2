@@ -1,0 +1,647 @@
+{% extends 'staff-base/base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Header Section -->
+<div class="content container-fluid">
+    <!-- =======Page Header ======= --> 
+    {% include 'staff/property/manage/page-heading.html' %}
+    <!-- =======End Page Header ======= -->
+    <!-- =======Aloocated Property Nav ======= -->
+    {% include 'staff/property/manage/allocated-property-nav-head.html' %}
+    <!-- =======End Aloocated Property Nav ======= -->
+         <!-- ADVANCED PROPERTY SEARCH -->
+    <div class="card shadow-sm border-0 mb-5">
+        <div class="card-header d-flex align-items-center justify-content-between" 
+                style="background: linear-gradient(90deg, #1e3c72 0%, #2a5298 100%); 
+                    border-radius: 1.25rem 1.25rem 0 0; 
+                    box-shadow: 0 4px 24px rgba(30,60,114,0.10); 
+                    padding: 0.75rem 1.25rem;"
+                    
+                    >
+            <div class="d-flex align-items-center gap-2">
+                <span class="d-inline-flex align-items-center justify-content-center rounded-circle shadow" 
+                        style="background: rgba(255,255,255,0.12); width: 2rem; height: 2rem;">
+                    <i class="bi bi-funnel fs-5 text-white"></i>
+                </span>
+                <h6 class="mb-0 fw-bold text-white" style="letter-spacing: 0.5px;">Advanced Property Search</h6>
+            </div>
+            <button class="btn btn-light btn-sm rounded-circle shadow-sm d-flex align-items-center justify-content-center" 
+                    type="button" 
+                    data-bs-toggle="collapse" 
+                    data-bs-target="#advancedSearchCollapse" 
+                    aria-expanded="false" 
+                    aria-controls="advancedSearchCollapse" 
+                    style="width: 1.75rem; height: 1.75rem; transition: background 0.2s;">
+                <i class="bi bi-chevron-down fs-6 text-primary"></i>
+            </button>
+        </div> 
+        <!-- 🔹 Default Closed -->
+        <div class="card-body collapse" id="advancedSearchCollapse">
+            <form class="row g-4" method="get">
+                <div class="col-12">
+                    <div class="row">
+                        <!-- 1. Min Price (Cent) -->
+                        <div class="col-md-3">
+                            <div class="form-floating mb-3 position-relative">
+                                <input 
+                                    type="number" 
+                                    class="form-control border-2 border-primary ps-5 rounded-4 fw-semibold bg-white bg-gradient" 
+                                    id="priceCentMin" 
+                                    placeholder="Min Price (Cent)" 
+                                    name="min_price_per_cent"
+                                    min="0" 
+                                    step="100"
+                                    value="{{ request.GET.min_price_per_cent }}"
+                                    style="transition: box-shadow 0.2s, border-color 0.2s; box-shadow: 0 2px 8px rgba(30,60,114,0.10);" 
+                                    autocomplete="off"
+                                    onfocus="this.style.boxShadow='0 0 0 0.25rem #4f8cff44'; this.style.borderColor='#0d6efd';" 
+                                    onblur="this.style.boxShadow='0 2px 8px rgba(30,60,114,0.10)'; this.style.borderColor='#1e3c72';"
+                                >
+                                <span class="position-absolute top-50 start-0 translate-middle-y ms-3 text-primary-emphasis" style="z-index:2;">
+                                    <i class="bi bi-currency-rupee fs-4"></i>
+                                </span>
+                                <label for="priceCentMin" class="text-primary-emphasis ms-4 fw-semibold">
+                                    Min Price (Cent)
+                                </label>
+                                <button 
+                                    type="button" 
+                                    class="btn btn-sm btn-outline-danger position-absolute end-0 top-50 translate-middle-y me-2 py-0 px-1 rounded-circle shadow-sm" 
+                                    tabindex="-1" 
+                                    style="z-index:2; font-size: 1em; height: 2em; width: 2em; line-height: 1;" 
+                                    onclick="document.getElementById('priceCentMin').value=''; document.getElementById('priceCentMin').focus();"
+                                    title="Clear"
+                                >
+                                    <i class="bi bi-x-circle-fill"></i>
+                                </button>
+                            </div> 
+                        </div> 
+                        <!-- 2. Max Price (Cent) -->
+                        <div class="col-md-3">
+                            <div class="form-floating mb-3 position-relative">
+                                <input type="number" class="form-control border-2 border-primary ps-5 rounded-4 fw-semibold bg-white bg-gradient" 
+                                    id="priceCentMax" placeholder="Max Price (Cent)" min="0" step="100"
+                                    style="transition: box-shadow 0.2s, border-color 0.2s; box-shadow: 0 2px 8px rgba(30,60,114,0.10);" 
+                                    value="{{ request.GET.max_price_per_cent }}"
+                                    autocomplete="off"
+                                    name="max_price_per_cent"
+                                    onfocus="this.style.boxShadow='0 0 0 0.25rem #4f8cff44'; this.style.borderColor='#0d6efd';" 
+                                    onblur="this.style.boxShadow='0 2px 8px rgba(30,60,114,0.10)'; this.style.borderColor='#1e3c72';">
+                                <span class="position-absolute top-50 start-0 translate-middle-y ms-3 text-primary-emphasis" style="z-index:2;">
+                                    <i class="bi bi-currency-rupee fs-4"></i>
+                                </span>
+                                <label for="priceCentMax" class="text-primary-emphasis ms-4 fw-semibold">Max Price (Cent)</label>
+                                <button type="button" class="btn btn-sm btn-outline-danger position-absolute end-0 top-50 translate-middle-y me-2 py-0 px-1 rounded-circle shadow-sm" 
+                                    tabindex="-1" 
+                                    style="z-index:2; font-size: 1em; height: 2em; width: 2em; line-height: 1;" 
+                                    onclick="document.getElementById('priceCentMax').value=''; document.getElementById('priceCentMax').focus();" 
+                                    title="Clear">
+                                    <i class="bi bi-x-circle-fill"></i>
+                                </button>
+                            </div>
+                        </div> 
+                        <!-- 3. Min Total Price -->
+                        <div class="col-md-3">
+                            <div class="form-floating mb-3 position-relative">
+                                <input type="number" class="form-control border-2 border-primary ps-5 rounded-4 fw-semibold bg-white bg-gradient" 
+                                    id="totalPriceMin" placeholder="Min Total Price" min="0" step="100000"
+                                    style="transition: box-shadow 0.2s, border-color 0.2s; box-shadow: 0 2px 8px rgba(30,60,114,0.10);" 
+                                    value="{{ request.GET.min_total_price }}"
+                                    autocomplete="off"
+                                    name="min_total_price"
+                                    onfocus="this.style.boxShadow='0 0 0 0.25rem #4f8cff44'; this.style.borderColor='#0d6efd';" 
+                                    onblur="this.style.boxShadow='0 2px 8px rgba(30,60,114,0.10)'; this.style.borderColor='#1e3c72';">
+                                <span class="position-absolute top-50 start-0 translate-middle-y ms-3 text-primary-emphasis" style="z-index:2;">
+                                    <i class="bi bi-currency-rupee fs-4"></i>
+                                </span>
+                                <label for="totalPriceMin" class="text-primary-emphasis ms-4 fw-semibold">Min Total Price</label>
+                                <button type="button" class="btn btn-sm btn-outline-danger position-absolute end-0 top-50 translate-middle-y me-2 py-0 px-1 rounded-circle shadow-sm" 
+                                    tabindex="-1" 
+                                    style="z-index:2; font-size: 1em; height: 2em; width: 2em; line-height: 1;" 
+                                    onclick="document.getElementById('totalPriceMin').value=''; document.getElementById('totalPriceMin').focus();" 
+                                    title="Clear">
+                                    <i class="bi bi-x-circle-fill"></i>
+                                </button>
+                            </div>
+                        </div> 
+                        <!-- 4. Max Total Price -->
+                        <div class="col-md-3">
+                            <div class="form-floating mb-3 position-relative">
+                                <input type="number" class="form-control border-2 border-primary ps-5 rounded-4 fw-semibold bg-white bg-gradient" 
+                                    id="totalPriceMax" placeholder="Max Total Price" min="0" step="100000"
+                                    style="transition: box-shadow 0.2s, border-color 0.2s; box-shadow: 0 2px 8px rgba(30,60,114,0.10);" 
+                                    value="{{ request.GET.max_total_price }}"
+                                    autocomplete="off"
+                                    name="max_total_price"
+                                    onfocus="this.style.boxShadow='0 0 0 0.25rem #4f8cff44'; this.style.borderColor='#0d6efd';" 
+                                    onblur="this.style.boxShadow='0 2px 8px rgba(30,60,114,0.10)'; this.style.borderColor='#1e3c72';">
+                                <span class="position-absolute top-50 start-0 translate-middle-y ms-3 text-primary-emphasis" style="z-index:2;">
+                                    <i class="bi bi-currency-rupee fs-4"></i>
+                                </span>
+                                <label for="totalPriceMax" class="text-primary-emphasis ms-4 fw-semibold">Max Total Price</label>
+                                <button type="button" class="btn btn-sm btn-outline-danger position-absolute end-0 top-50 translate-middle-y me-2 py-0 px-1 rounded-circle shadow-sm" 
+                                    tabindex="-1" 
+                                    style="z-index:2; font-size: 1em; height: 2em; width: 2em; line-height: 1;" 
+                                    onclick="document.getElementById('totalPriceMax').value=''; document.getElementById('totalPriceMax').focus();" 
+                                    title="Clear">
+                                    <i class="bi bi-x-circle-fill"></i>
+                                </button>
+                            </div>
+                        </div> 
+                        <!-- 5. Min Cent -->
+                        <div class="col-md-2">
+                            <div class="form-floating mb-3 position-relative">
+                                <input type="number" class="form-control border-2 border-primary ps-5 rounded-4 fw-semibold bg-white bg-gradient" 
+                                    id="centMin" placeholder="Min Cent" min="0" step="1"
+                                    style="transition: box-shadow 0.2s, border-color 0.2s; box-shadow: 0 2px 8px rgba(30,60,114,0.10);" 
+                                    value="{{ request.GET.min_cent }}"
+                                    autocomplete="off"
+                                    name="min_cent"
+                                    onfocus="this.style.boxShadow='0 0 0 0.25rem #4f8cff44'; this.style.borderColor='#0d6efd';" 
+                                    onblur="this.style.boxShadow='0 2px 8px rgba(30,60,114,0.10)'; this.style.borderColor='#1e3c72';">
+                                <span class="position-absolute top-50 start-0 translate-middle-y ms-3 text-primary-emphasis" style="z-index:2;">
+                                    <i class="bi bi-circle fs-5"></i>
+                                </span>
+                                <label for="centMin" class="text-primary-emphasis ms-4 fw-semibold">Min Cent</label>
+                                <button type="button" class="btn btn-sm btn-outline-danger position-absolute end-0 top-50 translate-middle-y me-2 py-0 px-1 rounded-circle shadow-sm" 
+                                    tabindex="-1" 
+                                    style="z-index:2; font-size: 1em; height: 2em; width: 2em; line-height: 1;" 
+                                    onclick="document.getElementById('centMin').value=''; document.getElementById('centMin').focus();" 
+                                    title="Clear">
+                                    <i class="bi bi-x-circle-fill"></i>
+                                </button>
+                            </div>
+                        </div> 
+                        <!-- 6. Max Cent -->
+                        <div class="col-md-2">
+                            <div class="form-floating mb-3 position-relative">
+                                <input type="number" class="form-control border-2 border-primary ps-5 rounded-4 fw-semibold bg-white bg-gradient" 
+                                    id="centMax" placeholder="Max Cent" min="0" step="1"
+                                    style="transition: box-shadow 0.2s, border-color 0.2s; box-shadow: 0 2px 8px rgba(30,60,114,0.10);" 
+                                    value="{{ request.GET.max_cent }}"
+                                    autocomplete="off"
+                                    name="max_cent"
+                                    onfocus="this.style.boxShadow='0 0 0 0.25rem #4f8cff44'; this.style.borderColor='#0d6efd';" 
+                                    onblur="this.style.boxShadow='0 2px 8px rgba(30,60,114,0.10)'; this.style.borderColor='#1e3c72';">
+                                <span class="position-absolute top-50 start-0 translate-middle-y ms-3 text-primary-emphasis" style="z-index:2;">
+                                    <i class="bi bi-circle fs-5"></i>
+                                </span>
+                                <label for="centMax" class="text-primary-emphasis ms-4 fw-semibold">Max Cent</label>
+                                <button type="button" class="btn btn-sm btn-outline-danger position-absolute end-0 top-50 translate-middle-y me-2 py-0 px-1 rounded-circle shadow-sm" 
+                                    tabindex="-1" 
+                                    style="z-index:2; font-size: 1em; height: 2em; width: 2em; line-height: 1;" 
+                                    onclick="document.getElementById('centMax').value=''; document.getElementById('centMax').focus();" 
+                                    title="Clear">
+                                    <i class="bi bi-x-circle-fill"></i>
+                                </button>
+                            </div>
+                        </div> 
+                        <!-- Square Feet Min -->
+                        <div class="col-md-2">
+                            <div class="form-floating mb-3 position-relative">
+                                <input type="number" class="form-control border-2 border-primary ps-5 rounded-4 fw-semibold bg-white bg-gradient" 
+                                    id="squareFeetMin" placeholder="Min Sq. Ft" min="0" step="any"
+                                    style="transition: box-shadow 0.2s, border-color 0.2s; box-shadow: 0 2px 8px rgba(30,60,114,0.10);" 
+                                    value="{{ request.GET.min_sqft }}"
+                                    autocomplete="off"
+                                    name="min_sqft"
+                                    onfocus="this.style.boxShadow='0 0 0 0.25rem #4f8cff44'; this.style.borderColor='#0d6efd';" 
+                                    onblur="this.style.boxShadow='0 2px 8px rgba(30,60,114,0.10)'; this.style.borderColor='#1e3c72';">
+                                <span class="position-absolute top-50 start-0 translate-middle-y ms-3 text-primary-emphasis">
+                                    <i class="bi bi-fullscreen fs-5"></i>
+                                </span>
+                                <label for="squareFeetMin" class="text-primary-emphasis ms-4 fw-semibold">Min Sq. Ft</label>
+                                <button type="button" class="btn btn-sm btn-outline-danger position-absolute end-0 top-50 translate-middle-y me-2 py-0 px-1 rounded-circle shadow-sm" 
+                                    tabindex="-1" 
+                                    style="z-index:2;" 
+                                    onclick="document.getElementById('squareFeetMin').value=''; document.getElementById('squareFeetMin').focus();" 
+                                    title="Clear">
+                                    <i class="bi bi-x-circle-fill"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Square Feet Max -->
+                        <div class="col-md-2">
+                            <div class="form-floating mb-3 position-relative">
+                                <input type="number" class="form-control border-2 border-primary ps-5 rounded-4 fw-semibold bg-white bg-gradient" 
+                                    id="squareFeetMax" placeholder="Max Sq. Ft" min="0" step="any"
+                                    style="transition: box-shadow 0.2s, border-color 0.2s; box-shadow: 0 2px 8px rgba(30,60,114,0.10);" 
+                                    value="{{ request.GET.max_sqft }}"
+                                    autocomplete="off"
+                                    name="max_sqft"
+                                    onfocus="this.style.boxShadow='0 0 0 0.25rem #4f8cff44'; this.style.borderColor='#0d6efd';" 
+                                    onblur="this.style.boxShadow='0 2px 8px rgba(30,60,114,0.10)'; this.style.borderColor='#1e3c72';">
+                                <span class="position-absolute top-50 start-0 translate-middle-y ms-3 text-primary-emphasis">
+                                    <i class="bi bi-fullscreen-exit fs-5"></i>
+                                </span>
+                                <label for="squareFeetMax" class="text-primary-emphasis ms-4 fw-semibold">Max Sq. Ft</label>
+                                <button type="button" class="btn btn-sm btn-outline-danger position-absolute end-0 top-50 translate-middle-y me-2 py-0 px-1 rounded-circle shadow-sm" 
+                                    tabindex="-1" 
+                                    style="z-index:2;" 
+                                    onclick="document.getElementById('squareFeetMax').value=''; document.getElementById('squareFeetMax').focus();" 
+                                    title="Clear">
+                                    <i class="bi bi-x-circle-fill"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Road Width Min -->
+                        <div class="col-md-2">
+                            <div class="form-floating mb-3 position-relative">
+                                <input type="number" class="form-control border-2 border-primary ps-5 rounded-4 fw-semibold bg-white bg-gradient" 
+                                    id="roadWidthMin" placeholder="Min Road Width" min="0" step="any"
+                                    style="transition: box-shadow 0.2s, border-color 0.2s; box-shadow: 0 2px 8px rgba(30,60,114,0.10);" 
+                                    value="{{ request.GET.min_road_width }}"
+                                    autocomplete="off"
+                                    name="min_road_width"
+                                    onfocus="this.style.boxShadow='0 0 0 0.25rem #4f8cff44'; this.style.borderColor='#0d6efd';" 
+                                    onblur="this.style.boxShadow='0 2px 8px rgba(30,60,114,0.10)'; this.style.borderColor='#1e3c72';">
+                                <span class="position-absolute top-50 start-0 translate-middle-y ms-3 text-primary-emphasis">
+                                    <i class="bi bi-arrows-angle-contract fs-5"></i>
+                                </span>
+                                <label for="roadWidthMin" class="text-primary-emphasis ms-4 fw-semibold">Min Road Width (ft)</label>
+                                <button type="button" class="btn btn-sm btn-outline-danger position-absolute end-0 top-50 translate-middle-y me-2 py-0 px-1 rounded-circle shadow-sm" 
+                                    tabindex="-1" 
+                                    style="z-index:2;" 
+                                    onclick="document.getElementById('roadWidthMin').value=''; document.getElementById('roadWidthMin').focus();" 
+                                    title="Clear">
+                                    <i class="bi bi-x-circle-fill"></i>
+                                </button>
+                            </div>
+                        </div> 
+                        <!-- Road Width Max -->
+                        <div class="col-md-2">
+                            <div class="form-floating mb-3 position-relative">
+                                <input type="number" class="form-control border-2 border-primary ps-5 rounded-4 fw-semibold bg-white bg-gradient" 
+                                    id="roadWidthMax" placeholder="Max Road Width" min="0" step="any"
+                                    style="transition: box-shadow 0.2s, border-color 0.2s; box-shadow: 0 2px 8px rgba(30,60,114,0.10);" 
+                                    value="{{ request.GET.max_road_width }}"
+                                    autocomplete="off"
+                                    name="max_road_width"
+                                    onfocus="this.style.boxShadow='0 0 0 0.25rem #4f8cff44'; this.style.borderColor='#0d6efd';" 
+                                    onblur="this.style.boxShadow='0 2px 8px rgba(30,60,114,0.10)'; this.style.borderColor='#1e3c72';">
+                                <span class="position-absolute top-50 start-0 translate-middle-y ms-3 text-primary-emphasis">
+                                    <i class="bi bi-arrows-angle-expand fs-5"></i>
+                                </span>
+                                <label for="roadWidthMax" class="text-primary-emphasis ms-4 fw-semibold">Max Road Width (ft)</label>
+                                <button type="button" class="btn btn-sm btn-outline-danger position-absolute end-0 top-50 translate-middle-y me-2 py-0 px-1 rounded-circle shadow-sm" 
+                                    tabindex="-1" 
+                                    style="z-index:2;" 
+                                    onclick="document.getElementById('roadWidthMax').value=''; document.getElementById('roadWidthMax').focus();" 
+                                    title="Clear">
+                                    <i class="bi bi-x-circle-fill"></i>
+                                </button>
+                            </div>
+                        </div> 
+                    </div>
+                </div>
+                <!-- ================================================================================================================== -->
+                <div class="col-12 bg-light shadow">
+                    <div class="row ">
+                        <!-- Residential Building Type -->
+                        <div class="col-md-3">
+                            <div class="form-floating mb-3">
+                            <select class="form-select border-2 border-primary rounded-4 fw-semibold bg-white bg-gradient"
+                                    id="residentialBuildingType"
+                                    name="residential_building_type">
+                                <option value="">Select Residential Type</option>
+                                {% for key, value in residential_building.model.ResidentialBuildingType.choices %}
+                                <option value="{{ key }}" {% if request.GET.residential_building_type == key %}selected{% endif %}>
+                                    {{ value }}
+                                </option>
+                            {% endfor %}
+                            
+                            </select>
+                            <label for="residentialBuildingType" class="text-primary-emphasis fw-semibold">Residential Type</label>
+                            </div>
+                        </div>
+                    
+                        <!-- BHK -->
+                        <div class="col-md-3">
+                            <div class="form-floating mb-3">
+                            <select class="form-select border-2 border-primary rounded-4 fw-semibold bg-white bg-gradient"
+                                    id="bhk" name="bhk">
+                                <option value="">Select BHK</option>
+                                <option value="1 BHK" {% if request.GET.bhk == "1 BHK" %}selected{% endif %}>1 BHK</option>
+                                <option value="2 BHK" {% if request.GET.bhk == "2 BHK" %}selected{% endif %}>2 BHK</option>
+                                <option value="3 BHK" {% if request.GET.bhk == "3 BHK" %}selected{% endif %}>3 BHK</option>
+                                <option value="4 BHK" {% if request.GET.bhk == "4 BHK" %}selected{% endif %}>4 BHK</option>
+                                <option value="5 BHK" {% if request.GET.bhk == "5 BHK" %}selected{% endif %}>5 BHK</option>
+                                <option value="6 BHK" {% if request.GET.bhk == "6 BHK" %}selected{% endif %}>6 BHK</option>
+                            </select>
+                            <label for="bhk" class="text-primary-emphasis fw-semibold">BHK Layout</label>
+                            </div>
+                        </div>
+                    
+                        <!-- Bedrooms -->
+                        <div class="col-md-2">
+                            <div class="form-floating mb-3">
+                            <input type="number" class="form-control border-2 border-primary rounded-4 fw-semibold bg-white bg-gradient"
+                                    id="bedrooms" name="bedrooms" min="0"
+                                    value="{{ request.GET.bedrooms }}">
+                            <label for="bedrooms" class="text-primary-emphasis fw-semibold">Bedrooms</label>
+                            </div>
+                        </div>
+                        
+                        <!-- Bathrooms -->
+                        <div class="col-md-2">
+                            <div class="form-floating mb-3">
+                            <input type="number" class="form-control border-2 border-primary rounded-4 fw-semibold bg-white bg-gradient"
+                                    id="bathrooms" name="bathrooms" min="0"
+                                    value="{{ request.GET.bathrooms }}">
+                            <label for="bathrooms" class="text-primary-emphasis fw-semibold">Bathrooms</label>
+                            </div>
+                        </div>
+                        
+                        <!-- Kitchens -->
+                        <div class="col-md-2">
+                            <div class="form-floating mb-3">
+                            <input type="number" class="form-control border-2 border-primary rounded-4 fw-semibold bg-white bg-gradient"
+                                    id="kitchens" name="kitchens" min="0"
+                                    value="{{ request.GET.kitchens }}">
+                            <label for="kitchens" class="text-primary-emphasis fw-semibold">Kitchens</label>
+                            </div>
+                        </div>
+                
+                
+                    </div>
+                </div>  
+                <!-- ================================================================================================================== -->
+                <div class="col-12">
+                    <div class="form-section-title">Address</div>
+                </div>
+                <div class="row">
+                    <!-- Place -->
+                    <div class="col-md-2">
+                        <div class="form-floating mb-3 position-relative">
+                            <input type="text" class="form-control border-2 border-primary ps-5 rounded-4 fw-semibold bg-white bg-gradient" 
+                                id="place" placeholder="Place"
+                                style="transition: box-shadow 0.2s, border-color 0.2s; box-shadow: 0 2px 8px rgba(30,60,114,0.10);" 
+                                autocomplete="off"
+                                name="place" value="{{ request.GET.place }}" 
+                                onfocus="this.style.boxShadow='0 0 0 0.25rem #4f8cff44'; this.style.borderColor='#0d6efd';" 
+                                onblur="this.style.boxShadow='0 2px 8px rgba(30,60,114,0.10)'; this.style.borderColor='#1e3c72';">
+                            <span class="position-absolute top-50 start-0 translate-middle-y ms-3 text-primary-emphasis">
+                                <i class="bi bi-geo-alt fs-5"></i>
+                            </span>
+                            <label for="place" class="text-primary-emphasis ms-4 fw-semibold">Place</label>
+                            <button type="button" class="btn btn-sm btn-outline-danger position-absolute end-0 top-50 translate-middle-y me-2 py-0 px-1 rounded-circle shadow-sm" 
+                                tabindex="-1" style="z-index:2;" 
+                                onclick="document.getElementById('place').value=''; document.getElementById('place').focus();" 
+                                title="Clear">
+                                <i class="bi bi-x-circle-fill"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Post -->
+                    <div class="col-md-2">
+                        <div class="form-floating mb-3 position-relative">
+                            <input type="text" class="form-control border-2 border-primary ps-5 rounded-4 fw-semibold bg-white bg-gradient" 
+                                id="post" placeholder="Post"
+                                style="transition: box-shadow 0.2s, border-color 0.2s; box-shadow: 0 2px 8px rgba(30,60,114,0.10);" 
+                                autocomplete="off"
+                                name="post" value="{{ request.GET.post }}" 
+                                onfocus="this.style.boxShadow='0 0 0 0.25rem #4f8cff44'; this.style.borderColor='#0d6efd';" 
+                                onblur="this.style.boxShadow='0 2px 8px rgba(30,60,114,0.10)'; this.style.borderColor='#1e3c72';">
+                            <span class="position-absolute top-50 start-0 translate-middle-y ms-3 text-primary-emphasis">
+                                <i class="bi bi-mailbox fs-5"></i>
+                            </span>
+                            <label for="post" class="text-primary-emphasis ms-4 fw-semibold">Post</label>
+                            <button type="button" class="btn btn-sm btn-outline-danger position-absolute end-0 top-50 translate-middle-y me-2 py-0 px-1 rounded-circle shadow-sm" 
+                                tabindex="-1" style="z-index:2;" 
+                                onclick="document.getElementById('post').value=''; document.getElementById('post').focus();" 
+                                title="Clear">
+                                <i class="bi bi-x-circle-fill"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Panchayat  -->
+                    <div class="col-md-4">
+                        <div class="form-floating mb-3 position-relative">
+                            <div class="w-100">
+                                <select id="panchayat" name="panchayat"
+                                        class="form-select border-2 border-primary ps-5 rounded-4 fw-semibold bg-white bg-gradient">
+                                        <option value="">Select Panchayat Municipality Corporation</option>
+                                        {% for p in panchayats %}
+                                            <option value="{{ p.id }}" {% if request.GET.panchayat == p.id|stringformat:"s" %}selected{% endif %}>
+                                                {{ p.name }}
+                                            </option>
+                                        {% endfor %} 
+                                </select>
+                            </div> 
+                        </div>
+                    </div>
+                      
+                    <!-- Taluk -->
+                    <div class="col-md-4">
+                        <div class="form-floating mb-3 position-relative">
+                        <div class="w-100">
+                            <select id="taluk" name="taluk"
+                                    class="form-select border-2 border-primary ps-5 rounded-4 fw-semibold bg-white bg-gradient">
+                            <option value="">Select Taluk</option>
+                            {% for t in taluks %}
+                                <option value="{{ t.id }}" {% if request.GET.taluk == t.id|stringformat:"s" %}selected{% endif %}>
+                                {{ t.name }}
+                                </option>
+                            {% endfor %}
+                            </select>
+                        </div> 
+                        </div>
+                    </div> 
+                    <!-- Pincode -->
+                    <div class="col-md-2">
+                        <div class="form-floating mb-3 position-relative">
+                            <input type="number" class="form-control border-2 border-primary ps-5 rounded-4 fw-semibold bg-white bg-gradient" 
+                                id="pincode" placeholder="pincode"
+                                style="transition: box-shadow 0.2s, border-color 0.2s; box-shadow: 0 2px 8px rgba(30,60,114,0.10);" 
+                                autocomplete="off"
+                                name="pincode"
+                                value="{{ request.GET.pincode }}"
+                                onfocus="this.style.boxShadow='0 0 0 0.25rem #4f8cff44'; this.style.borderColor='#0d6efd';" 
+                                onblur="this.style.boxShadow='0 2px 8px rgba(30,60,114,0.10)'; this.style.borderColor='#1e3c72';">
+                            <span class="position-absolute top-50 start-0 translate-middle-y ms-3 text-primary-emphasis">
+                                <i class="bi bi-123 fs-5"></i>
+                            </span>
+                            <label for="pincode" class="text-primary-emphasis ms-4 fw-semibold">Pincode</label>
+                            <button type="button" class="btn btn-sm btn-outline-danger position-absolute end-0 top-50 translate-middle-y me-2 py-0 px-1 rounded-circle shadow-sm" 
+                                tabindex="-1" style="z-index:2;" 
+                                onclick="document.getElementById('pincode').value=''; document.getElementById('pincode').focus();" 
+                                title="Clear">
+                                <i class="bi bi-x-circle-fill"></i>
+                            </button>
+                        </div>
+                    </div> 
+                    
+                    <!-- District -->
+                    <div class="col-md-4">
+                        <div class="form-floating mb-3 position-relative">
+                        <div class="w-100">
+                            <select id="district" name="district" class="form-select border-2 border-primary ps-5 rounded-4 fw-semibold bg-white bg-gradient">
+                                <option value="">Select district</option>
+                                {% for d in districts %}
+                                <option value="{{ d.id }}" {% if request.GET.district == d.id|stringformat:"s" %}selected{% endif %}>
+                                {{ d.name }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div> 
+                        </div>
+                    </div>  
+                    
+                    <!-- State -->
+                    <div class="col-md-4">
+                        <div class="form-floating mb-3 position-relative">
+                            <select class="form-select border-2 border-primary ps-5 rounded-4 fw-semibold bg-white bg-gradient" 
+                                    id="state" name="state" aria-label="Types of resi"
+                                    name="state" 
+                                    style="transition: box-shadow 0.2s, border-color 0.2s; box-shadow: 0 2px 8px rgba(30,60,114,0.10);"
+                                    onfocus="this.style.boxShadow='0 0 0 0.25rem #4f8cff44'; this.style.borderColor='#0d6efd';" 
+                                    onblur="this.style.boxShadow='0 2px 8px rgba(30,60,114,0.10)'; this.style.borderColor='#1e3c72';" multiple>
+                                    <option value="">Select State</option>
+                                    {% for s in states %}
+                                        <option value="{{ s.id }}" {% if request.GET.state == s.id|stringformat:"s" %}selected{% endif %}>
+                                            {{ s.name }}
+                                        </option>
+                                    {% endfor %}  
+                            </select> 
+                        </div>
+                    </div>  
+                </div> 
+                <div class="col-12 text-end mt-4">
+                    <div class="d-inline-flex align-items-center gap-2">
+                        <button type="reset" class="btn btn-outline-danger btn-lg px-4 shadow-sm border-2 border-danger-subtle" style="transition: background 0.2s, color 0.2s;">
+                            <i class="bi bi-x-circle me-1"></i> Reset
+                        </button>
+                        <button type="submit" class="btn btn-lg btn-primary px-5 shadow-sm border-0 fw-semibold" style="background: linear-gradient(90deg, #1e3c72 0%, #2a5298 100%); transition: background 0.2s;">
+                            <i class="bi bi-search me-2"></i> Search Now
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    {% include 'staff/property/manage/allocated_area.html' %}
+    <!-- PROPERTY RESULTS TABLE -->
+    <div class="card shadow-sm border-0 mb-5">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <div class="table-responsive rounded-4 shadow-sm border border-1 border-primary-subtle">
+                    <table class="table table-borderless align-middle mb-0 table-sm" style="min-width:900px;">
+                        <thead>
+                        <tr style="background: linear-gradient(90deg, #1e3c72 0%, #2a5298 100%);">
+                            <th class="text-white fw-semibold py-1 px-1 small text-center" data-bs-toggle="tooltip" title="Serial Number">No</th>
+                            <th class="text-white fw-semibold py-1 px-1 small text-center" data-bs-toggle="tooltip" title="Approval Status">Approval</th>
+                            <th class="text-white fw-semibold py-1 px-1 small text-center" data-bs-toggle="tooltip" title="Land Cent">Cent</th>
+                            <th class="text-white fw-semibold py-1 px-1 small text-center" data-bs-toggle="tooltip" title="Road Width (Feet)">Rd/FT</th>
+                            <th class="text-white fw-semibold py-1 px-1 small text-center" data-bs-toggle="tooltip" title="Price per Cent (₹)">CT/₹</th>
+                            <th class="text-white fw-semibold py-1 px-1 small text-center" data-bs-toggle="tooltip" title="Total Price (₹)">TT/₹</th>
+                            <th class="text-white fw-semibold py-1 px-1 small text-center" data-bs-toggle="tooltip" title="Pincode">Pin</th>
+                            <th class="text-white fw-semibold py-1 px-1 small text-center" data-bs-toggle="tooltip" title="Residential Building Type">Resi/TY</th>
+                            <th class="text-white fw-semibold py-1 px-1 small text-center" data-bs-toggle="tooltip" title="BHK">BHK</th>
+                            <th class="text-white fw-semibold py-1 px-1 small text-center" data-bs-toggle="tooltip" title="Bedrooms">Bed</th>
+                            <th class="text-white fw-semibold py-1 px-1 small text-center" data-bs-toggle="tooltip" title="Bathrooms">Bath</th>
+                            <th class="text-white fw-semibold py-1 px-1 small text-center" data-bs-toggle="tooltip" title="Kitchens">Kit</th>
+                            <th class="text-white fw-semibold py-1 px-1 small text-center" data-bs-toggle="tooltip" title="Dining Hall">Din</th>
+                            <th class="text-white fw-semibold py-1 px-1 small text-center" data-bs-toggle="tooltip" title="Hall">Hall</th>
+                            <th class="text-white fw-semibold py-1 px-1 small text-end" data-bs-toggle="tooltip" title="Actions">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for resi in allocated_all_residential_building %}
+                        <tr class="bg-white border-bottom border-1 border-primary-subtle fw-bold">
+                            <td class="text-center small p-1"><a href="{% url 'edit_residential_building' resi.id %}">{{ forloop.counter }}</a></td>
+                            <td class="text-center small p-1">
+                            <a data-bs-toggle="modal" data-bs-target="#approvalModal"
+                                data-property-id="{{ resi.id }}"
+                                data-current-status="{{ resi.approvals }}">
+                                {% if resi.approvals == "VERIFICATION_PENDING" %}
+                                <span class="badge bg-warning text-dark">Pending</span>
+                                {% elif resi.approvals == "APPROVED" %}
+                                <span class="badge bg-success">Approved</span>
+                                {% elif resi.approvals == "NOT_APPROVED" %}
+                                <span class="badge bg-danger">Rejected</span>
+                                {% elif resi.approvals == "DELETED" %}
+                                <span class="badge bg-secondary">Deleted</span>
+                                {% endif %}
+                            </a>
+                            </td>
+                            <td class="text-center small p-1">{{ resi.cent|default:"❌" }}</td>
+                            <td class="text-center small p-1">{{ resi.road_width_feet|default:"❌" }}</td>
+                            <td class="text-center small p-1">{{ resi.property_price_per_cent|default:"❌" }}</td>
+                            <td class="text-center small p-1">{{ resi.property_total_price|default:"❌" }}</td>
+                            <td class="text-center small p-1">{{ resi.pincode|default:"❌" }}</td>
+                            <td class="text-center small p-1">{{ resi.residential_building_type_display|default:"❌" }}</td>
+                            <td class="text-center small p-1 fw-bold" style="background:#ffe8cc;">{{ resi.bhk|default:"❌" }}</td>
+                            <td class="text-center small p-1 fw-bold" style="background:#ffe8cc;">{{ resi.bedrooms|default:"❌" }}</td>
+                            <td class="text-center small p-1 fw-bold" style="background:#ffe8cc;">{{ resi.bathrooms|default:"❌" }}</td>
+                            <td class="text-center small p-1 fw-bold" style="background:#ffe8cc;">{{ resi.kitchens|default:"❌" }}</td>
+                            <td class="text-center small p-1 fw-bold" style="background:#ffe8cc;">{% if resi.dining_hall %}Yes{% else %}No{% endif %}</td>
+                            <td class="text-center small p-1 fw-bold" style="background:#ffe8cc;">{% if resi.hall %}Yes{% else %}No{% endif %}</td>
+                            <td class="text-end small p-1">
+                            <a href="{% url 'staff_allocated_property_details' resi.id %}" 
+                                class="btn btn-sm btn-light border-0 shadow-none px-1 py-0" 
+                                 
+                                data-bs-toggle="tooltip" 
+                                title="View Property">
+                                <i class="bi bi-eye small"></i>
+                            </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table> 
+
+                    <!-- Tooltip Initialization -->
+                    <script>
+                    document.addEventListener('DOMContentLoaded', function () {
+                        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                        tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                            new bootstrap.Tooltip(tooltipTriggerEl)
+                        })
+                    });
+                    </script>
+
+                    <!-- Residential Pagination Controls -->
+                    <nav aria-label="Page navigation" class="mt-3">
+                        <ul class="pagination justify-content-center">
+                            {% if allocated_all_residential_building.has_previous %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ allocated_all_residential_building.previous_page_number }}" aria-label="Previous">
+                                    <span aria-hidden="true">&laquo;</span>
+                                </a>
+                            </li>
+                            {% else %}
+                            <li class="page-item disabled">
+                                <span class="page-link">&laquo;</span>
+                            </li>
+                            {% endif %}
+
+                            {% for num in allocated_all_residential_building.paginator.page_range %}
+                                {% if allocated_all_residential_building.number == num %}
+                                    <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                                {% elif num > allocated_all_residential_building.number|add:'-3' and num < allocated_all_residential_building.number|add:'3' %}
+                                    <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+                                {% endif %}
+                            {% endfor %}
+
+                            {% if allocated_all_residential_building.has_next %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ allocated_all_residential_building.next_page_number }}" aria-label="Next">
+                                    <span aria-hidden="true">&raquo;</span>
+                                </a>
+                            </li>
+                            {% else %}
+                            <li class="page-item disabled">
+                                <span class="page-link">&raquo;</span>
+                            </li>
+                            {% endif %}
+                        </ul>
+                    </nav>
+
+                </div>
+            </div>
+        </div>
+    </div> 
+</div>
+{% include 'staff/property/manage/approval.html' %}
+{% endblock %}

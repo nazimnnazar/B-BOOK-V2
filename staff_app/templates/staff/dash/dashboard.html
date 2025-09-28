@@ -1,0 +1,117 @@
+{% extends 'staff-base/base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Header Section -->
+<div class="content container-fluid">
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="row align-items-center">
+            <div class="col-sm mb-2 mb-sm-0">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb breadcrumb-no-gutter">
+                        <li class="breadcrumb-item"><a class="breadcrumb-link" href="{% url 'staff_dashboard' %}">Dashboard</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Staff Overview</li>
+                    </ol>
+                </nav>
+                <h1 class="page-header-title" id="greeting">Good Morning, {{ user.staffcoordinator_profile.full_name }}!</h1>
+                <script>
+                    function updateGreeting() {
+                        const now = new Date();
+                        const hour = now.getHours();
+                        const greetingElement = document.getElementById('greeting');
+                        let greeting;
+                        
+                        if (hour < 12) {
+                            greeting = 'Good Morning';
+                        } else if (hour < 17) {
+                            greeting = 'Good Afternoon';
+                        } else {
+                            greeting = 'Good Evening';
+                        }
+                        
+                        greetingElement.textContent = `${greeting}, {{ user.staffcoordinator_profile.full_name }}!`;
+                    }
+                    updateGreeting();
+                </script>
+                <p class="text-muted">Here's what's happening with your activities today.</p>
+            </div>
+        </div>
+    </div>
+    <!-- End Page Header --> 
+    <!-- Stats Cards -->
+    <div class="row">
+        <div class="col-6 col-lg-3 mb-3 mb-lg-5">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted">Total Properties</h6>
+                    <div class="row align-items-center gx-2">
+                        <div class="col">
+                            <span class="js-counter display-4 text-dark">125</span>
+                        </div>
+                        <div class="col-auto">
+                            <span class="badge bg-soft-success text-success">
+                                <i class="bi-graph-up"></i> 12.5%
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <div class="col-6 col-lg-3 mb-3 mb-lg-5">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted">Active Clients</h6>
+                    <div class="row align-items-center gx-2">
+                        <div class="col">
+                            <span class="js-counter display-4 text-dark">89</span>
+                        </div>
+                        <div class="col-auto">
+                            <span class="badge bg-soft-info text-info">
+                                <i class="bi-graph-up"></i> 5.7%
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <div class="col-6 col-lg-3 mb-3 mb-lg-5">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted">Pending Tasks</h6>
+                    <div class="row align-items-center gx-2">
+                        <div class="col">
+                            <span class="js-counter display-4 text-dark">23</span>
+                        </div>
+                        <div class="col-auto">
+                            <span class="badge bg-soft-warning text-warning">
+                                <i class="bi-dash"></i> 2.1%
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <div class="col-6 col-lg-3 mb-3 mb-lg-5">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted">Monthly Revenue</h6>
+                    <div class="row align-items-center gx-2">
+                        <div class="col">
+                            <span class="js-counter display-4 text-dark">$47.8K</span>
+                        </div>
+                        <div class="col-auto">
+                            <span class="badge bg-soft-success text-success">
+                                <i class="bi-graph-up"></i> 8.3%
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> 
+</div>
+{% endblock %}

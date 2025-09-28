@@ -1,0 +1,107 @@
+<div class="row g-1">
+    <p class="d-block d-md-none" style="font-size: 0.7rem;">Sell Entries</p>
+    <div class="col-4 position-relative">
+        <a href="{% url 'sell_propperty_land_view' %}" 
+           class="btn {% if request.path == '/public-user/entries/sell/property/land/' %}btn-danger{% else %}btn-dark{% endif %} btn-xs position-relative">
+           Resi Comm Land
+           <span class="badge bg-secondary position-absolute top-0 start-100 translate-middle">
+               {{ land_count }}
+           </span>
+        </a>
+    </div>
+    
+    <div class="col-4 position-relative">
+        <a href="{% url 'sell_propperty_residential_building_view' %}" 
+           class="btn {% if request.path == '/public-user/entries/sell/property/residential-building/' %}btn-danger{% else %}btn-dark{% endif %} btn-xs position-relative">
+           Residential Building
+           <span class="badge bg-secondary position-absolute top-0 start-100 translate-middle">
+               {{ residential_building_count }}
+           </span>
+        </a>
+    </div>
+    
+    <div class="col-4 position-relative">
+        <a href="{% url 'sell_propperty_commercial_building_view' %}" 
+           class="btn {% if request.path == '/public-user/entries/sell/property/commercial-building/' %}btn-danger{% else %}btn-dark{% endif %} btn-xs position-relative">
+           Commercial Building
+           <span class="badge bg-secondary position-absolute top-0 start-100 translate-middle">
+               {{ commercial_building_count }}
+           </span>
+        </a>
+    </div>
+    
+    <hr class="my-1">
+    <p class="d-block d-md-none" style="font-size: 0.7rem;">Rental Entries</p>
+    <div class="col-4 position-relative">
+        <a href="{% url 'pb_rental_property_land_view' %}" 
+        class="btn {% if request.path == '/public-user/entries/rental/property/land/' %}btn-danger{% else %}btn-dark{% endif %} btn-xs position-relative">
+        Resi Comm Land
+            <span class="badge bg-secondary position-absolute top-0 start-100 translate-middle">
+                {{ rental_land_count }}
+            </span>
+        </a>
+    </div>
+    <div class="col-4 position-relative">
+        <a href="{% url 'pb_rental_property_residential_building_view' %}" 
+        class="btn {% if request.path == '/public-user/entries/rental/property/residential-building/' %}btn-danger{% else %}btn-dark{% endif %} btn-xs position-relative">
+        Residential Building
+            <span class="badge bg-secondary position-absolute top-0 start-100 translate-middle">
+                {{ rental_residential_count }}
+            </span>
+        </a>
+    </div>
+    <div class="col-4 position-relative">
+        <a href="{% url 'pb_rental_property_commercial_building_view' %}" 
+        class="btn {% if request.path == '/public-user/entries/rental/property/commercial-building/' %}btn-danger{% else %}btn-dark{% endif %} btn-xs position-relative">
+        Commercial Building
+            <span class="badge bg-secondary position-absolute top-0 start-100 translate-middle">
+                {{ rental_commercial_count }}
+            </span>
+        </a>
+    </div>
+</div>
+
+
+<style> 
+    .custom-table {
+        border-radius: 16px;
+        overflow: hidden;
+        font-size: 0.85rem; 
+    }
+    .custom-table thead {
+        background: linear-gradient(45deg, #3a8de0, #005bb5);  
+        color: #f8f9fa;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+    }
+    .custom-table th,
+    .custom-table td {
+        padding: 0.5rem 0.6rem; 
+        vertical-align: middle;
+        white-space: nowrap;
+    } 
+    .custom-table td:first-child,
+    .custom-table th:first-child {
+        border-top-left-radius: 16px;
+    }
+    .custom-table td:last-child,
+    .custom-table th:last-child {
+        border-top-right-radius: 16px;
+    } 
+    @media (max-width: 576px) {
+        .custom-table {
+        font-size: 0.75rem;  
+        }
+        .custom-table th,
+        .custom-table td {
+        padding: 0.35rem;
+        }
+        .btn-sm {
+        padding: 0.2rem 0.4rem;
+        font-size: 0.75rem;
+        }
+        .badge {
+        font-size: 0.7rem;
+        }
+    }
+</style>

@@ -1,0 +1,484 @@
+{% extends 'base-operation/base.html' %}
+{% block content %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+<div class="content container-fluid py-4">
+
+    {% include 'property/manage/property_header_nav.html' %}
+    <!-- ADVANCED PROPERTY SEARCH -->
+    <div class="card shadow-sm border-0 mb-5">
+        <div class="card-header d-flex align-items-center justify-content-between" style="background: linear-gradient(90deg, #1e3c72 0%, #2a5298 100%); border-radius: 1.25rem 1.25rem 0 0; box-shadow: 0 4px 24px rgba(30,60,114,0.10); padding: 0.75rem 1.25rem;">
+            <div class="d-flex align-items-center gap-2">
+                <span class="d-inline-flex align-items-center justify-content-center rounded-circle shadow" style="background: rgba(255,255,255,0.12); width: 2rem; height: 2rem;">
+                    <i class="bi bi-funnel fs-5 text-white"></i>
+                </span>
+                <h6 class="mb-0 fw-bold text-white" style="letter-spacing: 0.5px;">Advanced Property Search</h6>
+            </div>
+            <button class="btn btn-light btn-sm rounded-circle shadow-sm d-flex align-items-center justify-content-center" type="button" data-bs-toggle="collapse" data-bs-target="#advancedSearchCollapse" aria-expanded="true" aria-controls="advancedSearchCollapse" style="width: 1.75rem; height: 1.75rem; transition: background 0.2s;">
+                <i class="bi bi-chevron-down fs-6 text-primary"></i>
+            </button>
+        </div>
+        <div class="card-body collapse show" id="advancedSearchCollapse">
+            <form class="row g-4" method="get">
+                <!-- ======================================================= --> 
+                <!-- 1. Min Price (Cent) -->
+                <div class="col-md-3">
+                    <div class="form-floating mb-3 position-relative">
+                        <input 
+                            type="number" 
+                            class="form-control border-2 border-primary ps-5 rounded-4 fw-semibold bg-white bg-gradient" 
+                            id="priceCentMin" 
+                            placeholder="Min Price (Cent)" 
+                            name="rent_amount_min"
+                            min="0" 
+                            step="100"
+                            value="{{ request.GET.rent_amount_min }}"
+                            style="transition: box-shadow 0.2s, border-color 0.2s; box-shadow: 0 2px 8px rgba(30,60,114,0.10);" 
+                            autocomplete="off"
+                            onfocus="this.style.boxShadow='0 0 0 0.25rem #4f8cff44'; this.style.borderColor='#0d6efd';" 
+                            onblur="this.style.boxShadow='0 2px 8px rgba(30,60,114,0.10)'; this.style.borderColor='#1e3c72';"
+                        >
+                        <span class="position-absolute top-50 start-0 translate-middle-y ms-3 text-primary-emphasis" style="z-index:2;">
+                            <i class="bi bi-currency-rupee fs-4"></i>
+                        </span>
+                        <label for="priceCentMin" class="text-primary-emphasis ms-4 fw-semibold">
+                            Min Price (Rent)
+                        </label>
+                        <button 
+                            type="button" 
+                            class="btn btn-sm btn-outline-danger position-absolute end-0 top-50 translate-middle-y me-2 py-0 px-1 rounded-circle shadow-sm" 
+                            tabindex="-1" 
+                            style="z-index:2; font-size: 1em; height: 2em; width: 2em; line-height: 1;" 
+                            onclick="document.getElementById('priceCentMin').value=''; document.getElementById('priceCentMin').focus();"
+                            title="Clear"
+                        >
+                            <i class="bi bi-x-circle-fill"></i>
+                        </button>
+                    </div> 
+                </div> 
+                <!-- 2. Max Price (Cent) -->
+                <div class="col-md-3">
+                    <div class="form-floating mb-3 position-relative">
+                        <input type="number" class="form-control border-2 border-primary ps-5 rounded-4 fw-semibold bg-white bg-gradient" 
+                            id="priceCentMax" placeholder="Max Price (Rent)" min="0" step="100"
+                            style="transition: box-shadow 0.2s, border-color 0.2s; box-shadow: 0 2px 8px rgba(30,60,114,0.10);" 
+                            value="{{ request.GET.rent_amount_max }}"
+                            autocomplete="off"
+                            name="rent_amount_max"
+                            onfocus="this.style.boxShadow='0 0 0 0.25rem #4f8cff44'; this.style.borderColor='#0d6efd';" 
+                            onblur="this.style.boxShadow='0 2px 8px rgba(30,60,114,0.10)'; this.style.borderColor='#1e3c72';">
+                        <span class="position-absolute top-50 start-0 translate-middle-y ms-3 text-primary-emphasis" style="z-index:2;">
+                            <i class="bi bi-currency-rupee fs-4"></i>
+                        </span>
+                        <label for="priceCentMax" class="text-primary-emphasis ms-4 fw-semibold">Max Price (Rent)</label>
+                        <button type="button" class="btn btn-sm btn-outline-danger position-absolute end-0 top-50 translate-middle-y me-2 py-0 px-1 rounded-circle shadow-sm" 
+                            tabindex="-1" 
+                            style="z-index:2; font-size: 1em; height: 2em; width: 2em; line-height: 1;" 
+                            onclick="document.getElementById('priceCentMax').value=''; document.getElementById('priceCentMax').focus();" 
+                            title="Clear">
+                            <i class="bi bi-x-circle-fill"></i>
+                        </button>
+                    </div>
+                </div> 
+             
+                <!-- Rental Type === -->
+                <div class="col-md-4">
+                    <div class="form-floating mb-3 position-relative">
+                      <div class="w-100">
+                        <select id="rental_type" name="rental_type"
+                                class="form-select border-2 border-primary ps-5 rounded-4 fw-semibold bg-white bg-gradient">
+                          <option value="">Select Rental Type</option>
+                          {% for key, value in rental_land.model.RENTAL_TYPE_CHOICES %}
+                            <option value="{{ key }}" {% if request.GET.rental_type == key %}selected{% endif %}>
+                              {{ value }}
+                            </option>
+                          {% endfor %}
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  
+                <!-- Address Fields Styled Like Max Cent -->
+                <div class="col-12">
+                    <div class="form-section-title">Land Fields</div>
+                </div> 
+                
+                <div class="col-md-4">
+                    <div class="form-floating mb-3 position-relative">
+                        <div class="w-100">
+                            <select id="land_category_type" name="land_category_type"
+                            class="form-select border-2 border-primary ps-5 rounded-4 fw-semibold bg-white bg-gradient">
+                                <option value="">Select Land Category</option>
+                                {% for key, value in rental_land.model.LandCategory.choices %}
+                                <option value="{{ key }}" {% if request.GET.land_category_type == key %}selected{% endif %}>
+                                    {{ value }}
+                                </option>
+                                {% endfor %}
+                            </select> 
+                        </div> 
+                    </div>
+                </div> 
+                <!-- Types of Land --> 
+                <div class="col-md-4">
+                    <div class="form-floating mb-3 position-relative">
+                        <div class="w-100">
+                            <select id="types_of_land" name="types_of_land"
+                            
+                                    class="form-select border-2 border-primary ps-5 rounded-4 fw-semibold bg-white bg-gradient"> 
+                                    <option value="" selected disabled>Type of Land</option >
+                                        {% for t in types_of_land %}
+                                        <option value="{{ t.id }}" {% if t.id|stringformat:"s" in selected_types %}selected{% endif %}>
+                                            {{ t.name }}
+                                        </option>
+                                    {% endfor %}
+                            </select>
+                        </div> 
+                    </div>
+                </div>
+
+                <!-- Scope of Land --> 
+                <div class="col-md-4">
+                    <div class="form-floating mb-3 position-relative">
+                        <div class="w-100">
+                            <select id="scope_of_land" name="scope_of_land"
+                                    class="form-select border-2 border-primary ps-5 rounded-4 fw-semibold bg-white bg-gradient">
+                                    <option value="" selected disabled>Scope of land</option>
+                                {% for s in scopes_of_land %}
+                                    <option value="{{ s.id }}" {% if s.id|stringformat:"s" in selected_scopes %}selected{% endif %}>
+                                        {{ s.name }}
+                                    </option>
+                                {% endfor %} 
+                            </select>
+                        </div> 
+                    </div>
+                </div>
+
+                <!-- Address Fields Styled Like Max Cent -->
+                <div class="col-12">
+                    <div class="form-section-title">Address</div>
+                </div>
+                <div class="row">
+                    <!-- Place -->
+                    <div class="col-md-2">
+                        <div class="form-floating mb-3 position-relative">
+                            <input type="text" class="form-control border-2 border-primary ps-5 rounded-4 fw-semibold bg-white bg-gradient" 
+                                id="place" placeholder="Place"
+                                style="transition: box-shadow 0.2s, border-color 0.2s; box-shadow: 0 2px 8px rgba(30,60,114,0.10);" 
+                                autocomplete="off"
+                                name="place" value="{{ request.GET.place }}" 
+                                onfocus="this.style.boxShadow='0 0 0 0.25rem #4f8cff44'; this.style.borderColor='#0d6efd';" 
+                                onblur="this.style.boxShadow='0 2px 8px rgba(30,60,114,0.10)'; this.style.borderColor='#1e3c72';">
+                            <span class="position-absolute top-50 start-0 translate-middle-y ms-3 text-primary-emphasis">
+                                <i class="bi bi-geo-alt fs-5"></i>
+                            </span>
+                            <label for="place" class="text-primary-emphasis ms-4 fw-semibold">Place</label>
+                            <button type="button" class="btn btn-sm btn-outline-danger position-absolute end-0 top-50 translate-middle-y me-2 py-0 px-1 rounded-circle shadow-sm" 
+                                tabindex="-1" style="z-index:2;" 
+                                onclick="document.getElementById('place').value=''; document.getElementById('place').focus();" 
+                                title="Clear">
+                                <i class="bi bi-x-circle-fill"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Post -->
+                    <div class="col-md-2">
+                        <div class="form-floating mb-3 position-relative">
+                            <input type="text" class="form-control border-2 border-primary ps-5 rounded-4 fw-semibold bg-white bg-gradient" 
+                                id="post" placeholder="Post"
+                                style="transition: box-shadow 0.2s, border-color 0.2s; box-shadow: 0 2px 8px rgba(30,60,114,0.10);" 
+                                autocomplete="off"
+                                name="post" value="{{ request.GET.post }}" 
+                                onfocus="this.style.boxShadow='0 0 0 0.25rem #4f8cff44'; this.style.borderColor='#0d6efd';" 
+                                onblur="this.style.boxShadow='0 2px 8px rgba(30,60,114,0.10)'; this.style.borderColor='#1e3c72';">
+                            <span class="position-absolute top-50 start-0 translate-middle-y ms-3 text-primary-emphasis">
+                                <i class="bi bi-mailbox fs-5"></i>
+                            </span>
+                            <label for="post" class="text-primary-emphasis ms-4 fw-semibold">Post</label>
+                            <button type="button" class="btn btn-sm btn-outline-danger position-absolute end-0 top-50 translate-middle-y me-2 py-0 px-1 rounded-circle shadow-sm" 
+                                tabindex="-1" style="z-index:2;" 
+                                onclick="document.getElementById('post').value=''; document.getElementById('post').focus();" 
+                                title="Clear">
+                                <i class="bi bi-x-circle-fill"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Panchayat  -->
+                    <div class="col-md-4">
+                        <div class="form-floating mb-3 position-relative">
+                            <div class="w-100">
+                                <select id="panchayat" name="panchayat"
+                                        class="form-select border-2 border-primary ps-5 rounded-4 fw-semibold bg-white bg-gradient">
+                                        <option value="">Select Panchayat Municipality Corporation</option>
+                                        {% for p in panchayats %}
+                                            <option value="{{ p.id }}" {% if request.GET.panchayat == p.id|stringformat:"s" %}selected{% endif %}>
+                                                {{ p.name }}
+                                            </option>
+                                        {% endfor %} 
+                                </select>
+                            </div> 
+                        </div>
+                    </div>
+                      
+                    <!-- Taluk -->
+                    <div class="col-md-4">
+                        <div class="form-floating mb-3 position-relative">
+                        <div class="w-100">
+                            <select id="taluk" name="taluk"
+                                    class="form-select border-2 border-primary ps-5 rounded-4 fw-semibold bg-white bg-gradient">
+                            <option value="">Select Taluk</option>
+                            {% for t in taluks %}
+                                <option value="{{ t.id }}" {% if request.GET.taluk == t.id|stringformat:"s" %}selected{% endif %}>
+                                {{ t.name }}
+                                </option>
+                            {% endfor %}
+                            </select>
+                        </div> 
+                        </div>
+                    </div> 
+                    <!-- Pincode -->
+                    <div class="col-md-2">
+                        <div class="form-floating mb-3 position-relative">
+                            <input type="number" class="form-control border-2 border-primary ps-5 rounded-4 fw-semibold bg-white bg-gradient" 
+                                id="pincode" placeholder="pincode"
+                                style="transition: box-shadow 0.2s, border-color 0.2s; box-shadow: 0 2px 8px rgba(30,60,114,0.10);" 
+                                autocomplete="off"
+                                name="pincode"
+                                value="{{ request.GET.pincode }}"
+                                onfocus="this.style.boxShadow='0 0 0 0.25rem #4f8cff44'; this.style.borderColor='#0d6efd';" 
+                                onblur="this.style.boxShadow='0 2px 8px rgba(30,60,114,0.10)'; this.style.borderColor='#1e3c72';">
+                            <span class="position-absolute top-50 start-0 translate-middle-y ms-3 text-primary-emphasis">
+                                <i class="bi bi-123 fs-5"></i>
+                            </span>
+                            <label for="pincode" class="text-primary-emphasis ms-4 fw-semibold">Pincode</label>
+                            <button type="button" class="btn btn-sm btn-outline-danger position-absolute end-0 top-50 translate-middle-y me-2 py-0 px-1 rounded-circle shadow-sm" 
+                                tabindex="-1" style="z-index:2;" 
+                                onclick="document.getElementById('pincode').value=''; document.getElementById('pincode').focus();" 
+                                title="Clear">
+                                <i class="bi bi-x-circle-fill"></i>
+                            </button>
+                        </div>
+                    </div> 
+                    
+                    <!-- District -->
+                    <div class="col-md-4">
+                        <div class="form-floating mb-3 position-relative">
+                        <div class="w-100">
+                            <select id="district" name="district" class="form-select border-2 border-primary ps-5 rounded-4 fw-semibold bg-white bg-gradient">
+                                <option value="">Select district</option>
+                                {% for d in districts %}
+                                <option value="{{ d.id }}" {% if request.GET.district == d.id|stringformat:"s" %}selected{% endif %}>
+                                {{ d.name }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div> 
+                        </div>
+                    </div>  
+                    
+                    <!-- State -->
+                    <div class="col-md-4">
+                        <div class="form-floating mb-3 position-relative">
+                            <select class="form-select border-2 border-primary ps-5 rounded-4 fw-semibold bg-white bg-gradient" 
+                                    id="state" name="state" aria-label="Types of Land"
+                                    name="state" 
+                                    style="transition: box-shadow 0.2s, border-color 0.2s; box-shadow: 0 2px 8px rgba(30,60,114,0.10);"
+                                    onfocus="this.style.boxShadow='0 0 0 0.25rem #4f8cff44'; this.style.borderColor='#0d6efd';" 
+                                    onblur="this.style.boxShadow='0 2px 8px rgba(30,60,114,0.10)'; this.style.borderColor='#1e3c72';" multiple>
+                                    <option value="">Select State</option>
+                                    {% for s in states %}
+                                        <option value="{{ s.id }}" {% if request.GET.state == s.id|stringformat:"s" %}selected{% endif %}>
+                                            {{ s.name }}
+                                        </option>
+                                    {% endfor %}  
+                            </select> 
+                        </div>
+                    </div>  
+                </div> 
+                <div class="col-12 text-end mt-4">
+                    <div class="d-inline-flex align-items-center gap-2">
+                        <a type="reset" class="btn btn-outline-danger btn-lg px-4 shadow-sm border-2 border-danger-subtle" style="transition: background 0.2s, color 0.2s;">
+                            <i class="bi bi-x-circle me-1"></i> Reset
+                        </a>
+                        <button type="submit" class="btn btn-lg btn-primary px-5 shadow-sm border-0 fw-semibold" style="background: linear-gradient(90deg, #1e3c72 0%, #2a5298 100%); transition: background 0.2s;">
+                            <i class="bi bi-search me-2"></i> Search Now
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div> 
+    <!-- PROPERTY RESULTS TABLE -->
+    <div class="card shadow-sm border-0 mb-5">
+        <div class="card-header bg-light d-flex align-items-center justify-content-between">
+            <h6 class="mb-0"><i class="bi bi-list-ul me-2"></i>Property Search Results</h6>
+            <div>
+                <button class="btn btn-outline-black-white btn-sm me-2" title="Export to Excel"><i class="bi bi-file-earmark-excel"></i> Export</button>
+                <button class="btn btn-outline-black-white btn-sm" title="Print"><i class="bi bi-printer"></i> Print</button>
+            </div>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <div class="table-responsive rounded-4 shadow-sm border border-1 border-primary-subtle" style="overflow-x:auto;">
+                    <table class="table table-borderless align-middle mb-0" style="min-width:1200px;">
+                        <thead>
+                            <tr style="background: linear-gradient(90deg, #1e3c72 0%, #2a5298 100%);">
+                                <th class="text-white fw-semibold py-3 px-2 small text-center" style="letter-spacing:0.5px;" data-bs-toggle="tooltip" data-bs-placement="top" title="Serial Number">No</th>
+                                <th class="text-white fw-semibold py-3 px-2 small text-center" data-bs-toggle="tooltip" data-bs-placement="top" title="Rental Type">Rental Type</th>
+                                <th class="text-white fw-semibold py-3 px-2 small text-center" data-bs-toggle="tooltip" data-bs-placement="top" title="Rent Amount">Rent Amount</th>
+                                <th class="text-white fw-semibold py-3 px-2 small text-center" data-bs-toggle="tooltip" data-bs-placement="top" title="Panchayat">Panch</th>
+                                <th class="text-white fw-semibold py-3 px-2 small text-center" data-bs-toggle="tooltip" data-bs-placement="top" title="Taluk">Taluk</th>
+                                <th class="text-white fw-semibold py-3 px-2 small text-center" data-bs-toggle="tooltip" data-bs-placement="top" title="Pincode">Pincode</th>
+                                <th class="text-white fw-semibold py-3 px-2 small text-center" data-bs-toggle="tooltip" data-bs-placement="top" title="District">District</th>
+                                <th class="text-white fw-semibold py-3 px-2 small text-center" data-bs-toggle="tooltip" data-bs-placement="top" title="State">State</th>
+                                <th class="text-white fw-semibold py-3 px-2 small text-center" data-bs-toggle="tooltip" data-bs-placement="top" title="Post Office">Post</th>
+                                <th class="text-white fw-semibold py-3 px-2 small text-center" data-bs-toggle="tooltip" data-bs-placement="top" title="Land Type">Land/TY</th>
+                                <th class="text-white fw-semibold py-3 px-2 small text-center" data-bs-toggle="tooltip" data-bs-placement="top" title="Land Category">Land/CT</th>
+                                <th class="text-white fw-semibold py-3 px-2 small text-center" data-bs-toggle="tooltip" data-bs-placement="top" title="Land Scope">Land/SC</th>
+                                <th class="text-white fw-semibold py-3 px-2 small text-end" data-bs-toggle="tooltip" data-bs-placement="top" title="Owner Name">Owner</th>
+                                <th class="text-white fw-semibold py-3 px-2 small text-end" data-bs-toggle="tooltip" data-bs-placement="top" title="Actions">Actions</th>
+                            </tr>
+                        </thead>
+                        <script>
+                            document.addEventListener('DOMContentLoaded', function () {
+                                var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                                tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                                    new bootstrap.Tooltip(tooltipTriggerEl)
+                                })
+                            });
+                        </script>
+                        <tbody>
+                            {% for land in rental_land %}
+                            <tr class="bg-white border-bottom border-1 border-primary-subtle">
+                                <td class="text-center py-2 px-2 small text-secondary"><a href="{% url 'rental_land_edit' land.id %}">{{forloop.counter}}</a></td>
+                                <td class="text-center py-2 px-2 small">{% if land.rental_type %}{{land.rental_type}}{% else %}❌{% endif %}</td>
+                                <td class="text-center py-2 px-2 small">{% if land.rent_amount %}{{land.rent_amount}}{% else %}❌{% endif %}</td>
+                                <td class="text-center py-2 px-2 small">{% if land.panchayat_or_municipality_or_corporation %}{{land.panchayat_or_municipality_or_corporation}}{% else %}❌{% endif %}</td>
+                                <td class="text-center py-2 px-2 small">{% if land.taluk %}{{land.taluk}}{% else %}❌{% endif %}</td>
+                                <td class="text-center py-2 px-2 small">{% if land.pincode %}{{land.pincode}}{% else %}❌{% endif %}</td>
+                                <td class="text-center py-2 px-2 small">{% if land.district %}{{land.district}}{% else %}❌{% endif %}</td>
+                                <td class="text-center py-2 px-2 small">{% if land.state %}{{land.state}}{% else %}❌{% endif %}</td>
+                                <td class="text-center py-2 px-2 small">{% if land.post %}{{land.post}}{% else %}❌{% endif %}</td> 
+                                <td class="text-center py-2 px-2 small">
+                                    {% if land.land_category_type %}
+                                        {{ land.get_land_category_type_display }}
+                                    {% else %}
+                                        ❌
+                                    {% endif %}
+                                </td> 
+                                <td class="text-center py-2 px-2 small">
+                                    {% if land.scope_of_land.all %}
+                                        {{ land.scope_of_land.all|join:", " }}
+                                    {% else %}
+                                        ❌
+                                    {% endif %}
+                                </td> 
+                                <td class="text-center py-2 px-2 small">
+                                    {% if land.types_of_land.all %}
+                                        {{ land.types_of_land.all|join:", " }}
+                                    {% else %}
+                                        ❌
+                                    {% endif %}
+                                </td> 
+                                <td class="text-center py-2 px-2 small">{% if land.owner_full_name %}{{land.owner_full_name}}{% else %}❌{% endif %}</td>
+                                <td class="text-end py-2 px-2">
+                                    <a href="{% url 'rental_land_view' land.id %}" class="btn btn-sm btn-light border-0 shadow-none me-1 px-2 py-1" title="View" style="color:#1e3c72;">
+                                        <i class="bi bi-eye"></i>
+                                    </a> 
+                                </td>
+                            </tr> 
+                            {% endfor %} 
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div> 
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/tom-select/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/tom-select/dist/js/tom-select.complete.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        new TomSelect('#taluk', {
+            plugins: ['remove_button'],
+            placeholder: 'Select Taluk',
+            persist: false,
+            create: false
+        }); 
+        new TomSelect('#panchayat', {
+            plugins: ['remove_button'],
+            placeholder: 'Select Panchayat Municipality Corporation ',
+            persist: false,
+            create: false
+        }); 
+        new TomSelect('#district', {
+            plugins: ['remove_button'],
+            placeholder: 'Select District',
+            persist: false,
+            create: false
+        }); 
+        new TomSelect('#state', {
+            plugins: ['remove_button'],
+            placeholder: 'Select State',
+            persist: false,
+            create: false
+        }); 
+        new TomSelect('#types_of_land', {
+            plugins: ['remove_button'],
+            placeholder: 'Select Type of Land',
+            persist: false,
+            create: false
+        }); 
+        new TomSelect('#scope_of_land', {
+            plugins: ['remove_button'],
+            placeholder: 'Select Scope of Land',
+            persist: false,
+            create: false
+        }); 
+        new TomSelect('#land_category', {
+            plugins: ['remove_button'],
+            placeholder: 'Select Land Category',
+            persist: false,
+            create: false
+        }); 
+        new TomSelect('#rental_type', {
+            plugins: ['remove_button'],
+            placeholder: 'Select Rental Type',
+            persist: false,
+            create: false
+        }); 
+        new TomSelect('#land_category_type', {
+            plugins: ['remove_button'],
+            placeholder: 'Select Land Category',
+            persist: false,
+            create: false
+        }); 
+    });
+</script>
+<style> 
+    .card-header {
+        min-height: 3.2rem;
+        border-bottom: none !important; 
+    }
+    
+    .card ul li {
+        border-bottom: 1px solid #e3e6ed;
+        padding-bottom: 0.5rem;
+    }
+    .card ul li:last-child {
+        border-bottom: none;
+    }
+    .badge {
+        font-size: 1.1em;
+        box-shadow: 0 1.5px 6px rgba(30, 60, 114, 0.10);
+    }
+    @media (max-width: 991.98px) {
+        .card-header, .card-body {
+            border-radius: 1.25rem !important;
+        }
+    }
+</style> 
+{% endblock %}

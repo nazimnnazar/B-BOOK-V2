@@ -1,0 +1,40 @@
+{% url 'pb_sell_land_property' as sell_land_url %}
+{% url 'pb_sell_residential_building' as residential_building_url %}
+{% url 'pb_sell_commercial_building' as commercial_building_url %}
+
+<div class="row justify-content-center">
+  <div class="col-lg-10 col-md-12">
+    <div class="card shadow-sm border-0 rounded-4">
+      <div class="card-body p-4">
+
+        <!-- Header -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="card-title fw-bold text-secondary mb-0">
+            <i class="bi bi-grid-3x3-gap-fill me-2 text-primary"></i> Navigations
+          </h5>
+          <a href="javascript:history.back()" class="btn btn-outline-secondary btn-sm rounded-pill shadow-sm">
+            <i class="bi bi-arrow-left me-1"></i> Back
+          </a>
+        </div>
+
+        <!-- Buttons -->
+        <div class="d-flex flex-wrap gap-2">
+          <a href="{{ sell_land_url }}" 
+             class="btn {% if request.path == sell_land_url %}btn-danger{% else %}btn-outline-dark{% endif %} rounded-pill shadow-sm px-3 py-2">
+             🏞 Resi Land
+          </a>
+          <a href="{{ residential_building_url }}" 
+             class="btn {% if request.path == residential_building_url %}btn-danger{% else %}btn-outline-dark{% endif %} rounded-pill shadow-sm px-3 py-2">
+             🏠 Building
+          </a>
+          <a href="{{ commercial_building_url }}" 
+             class="btn {% if request.path == commercial_building_url %}btn-danger{% else %}btn-outline-dark{% endif %} rounded-pill shadow-sm px-3 py-2">
+             🏢 Com Building
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+<br>

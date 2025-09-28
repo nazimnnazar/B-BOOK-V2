@@ -1,0 +1,607 @@
+{% extends 'base-operation/base.html' %}
+{% block content %}
+<div class="content container-fluid py-4">
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card border-0 shadow-lg bg-gradient position-relative" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 20px; overflow: hidden; min-height: 280px;">
+                <!-- Animated background particles -->
+                <div class="position-absolute w-100 h-100" style="z-index: 1;">
+                    <div class="position-absolute animate__animated animate__pulse animate__infinite" style="top: 10%; left: 10%; width: 8px; height: 8px; background: rgba(255,255,255,0.3); border-radius: 50%;"></div>
+                    <div class="position-absolute animate__animated animate__pulse animate__infinite animate__delay-1s" style="top: 20%; right: 15%; width: 6px; height: 6px; background: rgba(255,255,255,0.2); border-radius: 50%;"></div>
+                    <div class="position-absolute animate__animated animate__pulse animate__infinite animate__delay-2s" style="bottom: 25%; left: 20%; width: 10px; height: 10px; background: rgba(255,255,255,0.1); border-radius: 50%;"></div>
+                    <div class="position-absolute animate__animated animate__pulse animate__infinite animate__delay-3s" style="bottom: 15%; right: 25%; width: 4px; height: 4px; background: rgba(255,255,255,0.4); border-radius: 50%;"></div>
+                </div>
+                 
+                <div class="card-body p-5 position-relative" style="z-index: 2;">
+                    <div class="row align-items-center">
+                        <div class="col-lg-12">
+                            <div class="animate__animated animate__fadeInLeft">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="me-3">
+                                        <div class="bg-white bg-opacity-20 rounded-circle p-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-person-check-fill " viewBox="0 0 16 16">
+                                                <path fill-rule="evenodd" d="M15.854 5.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L12.5 7.793l2.646-2.647a.5.5 0 0 1 .708 0z"/>
+                                                <path d="M1 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <h1 class="display-5 fw-bold mb-0 ">
+                                            Welcome Back! 👋
+                                        </h1>
+                                        <h2 class="h4 mb-0 -50">{{ user.administration_profile.full_name }}</h2>
+                                    </div>
+                                </div>
+                                
+                                <p class="lead mb-4 -50" style="font-size: 1.1rem; line-height: 1.6;">
+                                    Take control of your real estate empire with our comprehensive admin dashboard. Monitor performance, manage properties, and drive growth with advanced analytics and insights.
+                                </p>  
+                                <div class="d-flex gap-3 flex-wrap">  
+                                    <div class="badge bg-warning bg-opacity-20 backdrop-blur px-4 py-3 rounded-pill border border-warning border-opacity-30" style="backdrop-filter: blur(10px);">
+                                        <div class="d-flex align-items-center">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" class="bi bi-lightning-fill me-2 text-warning" viewBox="0 0 16 16">
+                                                <path d="M5.52.359A.5.5 0 0 1 6 0h4a.5.5 0 0 1 .474.658L8.694 6H12.5a.5.5 0 0 1 .395.807l-7 9a.5.5 0 0 1-.873-.454L6.823 9.5H3.5a.5.5 0 0 1-.48-.641l2.5-8.5z"/>
+                                            </svg>
+                                            <span class=" small fw-medium">Last login: {{ user.last_login|date:"d M Y H:i" }}</span>
+                                        </div>
+                                    </div>  
+                                    <div class="badge bg-success bg-opacity-20 backdrop-blur px-4 py-3 rounded-pill border border-success border-opacity-30" style="backdrop-filter: blur(10px);">
+                                        <div class="d-flex align-items-center">
+                                            <div class="bg-success rounded-circle me-2 animate__animated animate__pulse animate__infinite" style="width: 8px; height: 8px;"></div>
+                                            <span class=" small fw-medium">System Status: Optimal</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Top Indicators -->
+    <div class="row g-4">
+        <!-- Stat Card 1: Users -->
+        <div class="col-md-2 col-sm-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body d-flex align-items-center">
+                    <div class="me-3">
+                        <span class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 34px; height: 34px;">
+                            <!-- Changed icon to user-check and added SVG -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" class="bi bi-person-check-fill" viewBox="0 0 16 16">
+                            <path d="M15.854 5.146a.5.5 0 0 0-.708 0l-2 2a.5.5 0 0 0 .708.708l1.646-1.647 1.646 1.647a.5.5 0 0 0 .708-.708l-2-2z"/>
+                            <path d="M1 14s-1 0-1-1 1-4 7-4 7 3 7 4-1 1-1 1H1zm7-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <div>
+                        <h5 class="card-title mb-1">Users</h5>
+                        <h3 class="fw-bold mb-0">{{ user_count  }}</h3>
+                         <div>
+                            <a href="#" class="text-decoration-none small">View All</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Stat Card 2: Properties -->
+        <div class="col-md-3 col-sm-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body d-flex align-items-center">
+                    <div class="me-3">
+                        <span class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 38px; height: 38px;">
+                            <!-- SVG icon for building -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" class="bi bi-building" viewBox="0 0 16 16">
+                            <path d="M6.5.5v1h-2v-1a.5.5 0 0 1 1 0v1h1v-1a.5.5 0 0 1 1 0zm-2 2v1h-1v-1a.5.5 0 0 1 1 0zm2 0v1h-1v-1a.5.5 0 0 1 1 0zm2 0v1h-1v-1a.5.5 0 0 1 1 0zm2 0v1h-1v-1a.5.5 0 0 1 1 0zm2 0v1h-1v-1a.5.5 0 0 1 1 0z"/>
+                            <path fill-rule="evenodd" d="M15 15V2a1 1 0 0 0-1-1H2a1 1 0 0 0-1 1v13H0v1h16v-1h-1zm-1 0H2V2h12v13zM4 4h1v1H4V4zm2 0h1v1H6V4zm2 0h1v1H8V4zm2 0h1v1h-1V4zm-6 2h1v1H4V6zm2 0h1v1H6V6zm2 0h1v1H8V6zm2 0h1v1h-1V6zm-6 2h1v1H4V8zm2 0h1v1H6V8zm2 0h1v1H8V8zm2 0h1v1h-1V8zm-6 2h1v1H4v-1zm2 0h1v1H6v-1zm2 0h1v1H8v-1zm2 0h1v1h-1v-1zm-6 2h1v1H4v-1zm2 0h1v1H6v-1zm2 0h1v1H8v-1zm2 0h1v1h-1v-1z"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <div>
+                        <h5 class="card-title mb-1">Sell Properties</h5>
+                        <h3 class="fw-bold mb-0">{{ sell_property_count }}</h3> 
+                        <div>
+                            <a href="{% url 'all_land' %}" class="text-decoration-none small">View</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Stat Card 3: Rental Properties -->
+        <div class="col-md-3 col-sm-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body d-flex align-items-center">
+                    <div class="me-3">
+                        <span class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 38px; height: 38px;">
+                            <!-- SVG icon for building -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" class="bi bi-building" viewBox="0 0 16 16">
+                            <path d="M6.5.5v1h-2v-1a.5.5 0 0 1 1 0v1h1v-1a.5.5 0 0 1 1 0zm-2 2v1h-1v-1a.5.5 0 0 1 1 0zm2 0v1h-1v-1a.5.5 0 0 1 1 0zm2 0v1h-1v-1a.5.5 0 0 1 1 0zm2 0v1h-1v-1a.5.5 0 0 1 1 0zm2 0v1h-1v-1a.5.5 0 0 1 1 0z"/>
+                            <path fill-rule="evenodd" d="M15 15V2a1 1 0 0 0-1-1H2a1 1 0 0 0-1 1v13H0v1h16v-1h-1zm-1 0H2V2h12v13zM4 4h1v1H4V4zm2 0h1v1H6V4zm2 0h1v1H8V4zm2 0h1v1h-1V4zm-6 2h1v1H4V6zm2 0h1v1H6V6zm2 0h1v1H8V6zm2 0h1v1h-1V6zm-6 2h1v1H4V8zm2 0h1v1H6V8zm2 0h1v1H8V8zm2 0h1v1h-1V8zm-6 2h1v1H4v-1zm2 0h1v1H6v-1zm2 0h1v1H8v-1zm2 0h1v1h-1v-1zm-6 2h1v1H4v-1zm2 0h1v1H6v-1zm2 0h1v1H8v-1zm2 0h1v1h-1v-1z"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <div>
+                        <h5 class="card-title mb-1">Rental Properties</h5>
+                        <h3 class="fw-bold mb-0">{{ rental_property_count }}</h3> 
+                        <div>
+                            <a href="" class="text-decoration-none small">View</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Stat Card 4: Enquiries -->
+        <div class="col-md-2 col-sm-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body d-flex align-items-center">
+                    <div class="me-3">
+                        <span class="bg-danger text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 38px; height: 38px;">
+                            <!-- SVG icon for envelope-fill -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" class="bi bi-envelope-fill" viewBox="0 0 16 16">
+                            <path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414.05 3.555ZM0 4.697v7.104l5.803-3.558L0 4.697ZM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.143l-6.57-4.027L8 9.586l-1.239-.757ZM16 4.697l-5.803 3.546L16 11.801V4.697Z"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <div>
+                        <h5 class="card-title mb-1">Enquiries</h5>
+                        <h3 class="fw-bold mb-0">{{enquiry_count}}</h3> 
+                        <div>
+                            <a href=" " class="text-decoration-none small">See All</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>  
+        <!-- Stat Card 6: Online Users -->
+        <div class="col-md-2 col-sm-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body d-flex align-items-center">
+                    <div class="me-3">
+                        <span class="bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 38px; height: 38px;">
+                            <!-- SVG icon for wifi -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" class="bi bi-wifi" viewBox="0 0 16 16">
+                            <path d="M8 13a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm-2.93-2.36a.5.5 0 0 1 .7.07A3.001 3.001 0 0 1 8 11c.89 0 1.707.39 2.23 1.01a.5.5 0 1 1-.76.65A2.001 2.001 0 0 0 8 12a2.001 2.001 0 0 0-1.47.66.5.5 0 0 1-.7-.07zm-2.12-2.12a.5.5 0 0 1 .7.07A6.978 6.978 0 0 1 8 9c1.93 0 3.68.78 4.85 2.07a.5.5 0 1 1-.76.65A5.978 5.978 0 0 0 8 10a5.978 5.978 0 0 0-4.09 1.72.5.5 0 0 1-.7-.07zm-2.12-2.12a.5.5 0 0 1 .7.07A10.978 10.978 0 0 1 8 7c3.04 0 5.8 1.23 7.47 3.22a.5.5 0 1 1-.76.65A9.978 9.978 0 0 0 8 8a9.978 9.978 0 0 0-6.71 2.94.5.5 0 0 1-.7-.07z"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <div>
+                        <h5 class="card-title mb-1">Online</h5>
+                        <h3 class="fw-bold mb-0">{{ online_users|default:"12" }}</h3>
+                        <small class="text-success">active now</small>
+                        <div>
+                            <a href="#" class="text-decoration-none small" data-bs-toggle="modal" data-bs-target="#onlineUsersModal">See Users</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> 
+    <!-- Recent Activity Table & To-Do List -->
+    <div class="row mt-4">
+        <!-- =========Recent Activities========== -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-gradient-primary text-white d-flex align-items-center">
+                    <h5 class="mb-0 fw-semibold flex-grow-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-activity me-2" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M6 2a.5.5 0 0 1 .47.33L10 12.036l1.53-4.208A.5.5 0 0 1 12 7.5h3.5a.5.5 0 0 1 0 1H12.721l-1.813 4.971a.5.5 0 0 1-.908.064L6.57 3.85L4.5 9.5A.5.5 0 0 1 4 10H.5a.5.5 0 0 1 0-1H3.721L5.53 4.308A.5.5 0 0 1 6 2Z"/>
+                        </svg>Recent Activities
+                    </h5> 
+                </div>
+                
+                <div class="card-body p-0">
+                    <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+                        <table class="table table-hover mb-0 align-middle">
+                            <thead class="table-light sticky-top">
+                                <tr>
+                                    <th scope="col" class=" border-0 py-2" style="font-size: 0.85rem;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clock me-1" viewBox="0 0 16 16">
+                                            <path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71V3.5z"/>
+                                            <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0z"/>
+                                        </svg>Time
+                                    </th> 
+                                    <th scope="col" class=" border-0 py-2" style="font-size: 0.85rem;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-activity me-1" viewBox="0 0 16 16">
+                                            <path fill-rule="evenodd" d="M6 2a.5.5 0 0 1 .47.33L10 12.036l1.53-4.208A.5.5 0 0 1 12 7.5h3.5a.5.5 0 0 1 0 1H12.721l-1.813 4.971a.5.5 0 0 1-.908.064L6.57 3.85L4.5 9.5A.5.5 0 0 1 4 10H.5a.5.5 0 0 1 0-1H3.721L5.53 4.308A.5.5 0 0 1 6 2Z"/>
+                                        </svg>Activity
+                                    </th> 
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for act in activities|slice:":10" %}
+                                <tr class="border-0" style="border-bottom: 1px solid #f0f0f0 !important;">
+                                    <td class="py-2 px-3" style="width: 25%;">
+                                        <div class="d-flex flex-column">
+                                            <span class="fw-medium text-dark" style="font-size: 0.75rem;">{{ act.timestamp|date:"M d" }}</span>
+                                            <small class="text-muted" style="font-size: 0.7rem;">{{ act.timestamp|date:"H:i" }}</small>
+                                        </div>
+                                    </td>
+                                    <td class="py-2 px-3">
+                                        <span class="badge bg-primary bg-opacity-10 text-primary px-2 py-1 rounded-pill" style="font-size: 0.7rem; font-weight: 500;">
+                                            {{ act.action }}
+                                        </span>
+                                    </td> 
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="2" class="text-center py-4">
+                                        <div class="text-muted">
+                                            <i class="bi bi-inbox display-1 d-block mb-2 opacity-25"></i>
+                                            <p class="mb-0 small">No recent activity</p>
+                                            <small class="text-muted opacity-75">Activities will appear here</small>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% if activities|length > 10 %}
+                    <div class="card-footer bg-transparent text-center border-0 py-2">
+                        <a href="#" class="btn btn-link btn-sm text-decoration-none p-1" data-bs-toggle="modal" data-bs-target="#allActivitiesModal" style="font-size: 0.75rem;">
+                            <i class="bi bi-plus-circle me-1"></i>View {{ activities|length|add:"-10" }} more
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>  
+        <!-- ============SystemHealth========= -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-light border-0 d-flex align-items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-heart-pulse me-2 text-success" viewBox="0 0 16 16">
+                        <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053.918 3.998.78 5.323 1.508 7H.43c-.424 0-.764.336-.764.76C.016 9.596 1.84 10.017 8 10.017c6.624 0 8.02-.421 8.083-2.502.016-.424-.324-.76-.758-.76h-1.095c.728-1.677.59-3.002.108-3.947C13.486.878 10.4.28 8.717 2.01L8 2.748ZM2.212 10h-.671C.641 10 .016 9.596 0 8.76c0-.424.336-.76.76-.76h.932c.803 0 1.539-.481 1.843-1.234.318-.794.045-1.671-.65-2.205a.5.5 0 0 1 .118-.786l2.745-1.251c.636-.29 1.407-.29 2.043 0l2.745 1.25a.5.5 0 0 1 .118.787c-.695.534-.968 1.41-.65 2.205.304.753 1.04 1.234 1.843 1.234h.932c.424 0 .76.336.76.76C16 9.596 15.359 10 14.459 10h-.671c-.803 0-1.539.481-1.843 1.234-.318.794-.045 1.671.65 2.205a.5.5 0 0 1-.118.786l-2.745 1.251c-.636.29-1.407.29-2.043 0L5.944 14.225a.5.5 0 0 1-.118-.786c.695-.534.968-1.411.65-2.205C6.172 10.481 5.436 10 4.633 10h-.671Z"/>
+                        <path d="M6.797 7.471c-.192-.027-.436 0-.643.107-.171.088-.306.283-.193.493l.06.03c.017-.004.062-.009.11-.012.053-.004.112-.004.171.010.06.014.118.037.172.06.054.023.106.054.148.08.044.023.08.041.111.041.031 0 .067-.018.111-.041.042-.026.094-.057.148-.08.054-.023.112-.046.172-.06.059-.014.118-.014.171-.01.048.003.093.008.11.012l.06-.03c.113-.21-.022-.405-.193-.493-.207-.107-.451-.134-.643-.107Z"/>
+                    </svg>
+                    <h6 class="mb-0 fw-semibold">System Health</h6>
+                </div>
+                <div class="card-body p-0">
+                    <div class="list-group list-group-flush">
+                        <div class="list-group-item d-flex align-items-center border-0 py-3 px-4">
+                            <div class="d-flex align-items-center me-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-cpu text-info me-2" viewBox="0 0 16 16">
+                                    <path d="M5 0a.5.5 0 0 1 .5.5V2h1V.5a.5.5 0 0 1 1 0V2h1V.5a.5.5 0 0 1 1 0V2h1V.5a.5.5 0 0 1 1 0V2A2.5 2.5 0 0 1 14 4.5h1.5a.5.5 0 0 1 0 1H14v1h1.5a.5.5 0 0 1 0 1H14v1h1.5a.5.5 0 0 1 0 1H14v1h1.5a.5.5 0 0 1 0 1H14a2.5 2.5 0 0 1-2.5 2.5v1.5a.5.5 0 0 1-1 0V14h-1v1.5a.5.5 0 0 1-1 0V14h-1v1.5a.5.5 0 0 1-1 0V14h-1v1.5a.5.5 0 0 1-1 0V14A2.5 2.5 0 0 1 2 11.5H.5a.5.5 0 0 1 0-1H2v-1H.5a.5.5 0 0 1 0-1H2v-1H.5a.5.5 0 0 1 0-1H2v-1H.5a.5.5 0 0 1 0-1H2A2.5 2.5 0 0 1 4.5 2V.5A.5.5 0 0 1 5 0zm-.5 3A1.5 1.5 0 0 0 3 4.5v7A1.5 1.5 0 0 0 4.5 13h7a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 11.5 3h-7zM5 6.5A1.5 1.5 0 0 1 6.5 5h3A1.5 1.5 0 0 1 11 6.5v3A1.5 1.5 0 0 1 9.5 11h-3A1.5 1.5 0 0 1 5 9.5v-3zM6.5 6a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3z"/>
+                                </svg>
+                                <span class="fw-medium" style="font-size: 0.9rem;">CPU Usage</span>
+                            </div>
+                            <div class="ms-auto d-flex align-items-center">
+                                <div class="progress me-2" style="width: 60px; height: 6px;">
+                                    <div class="progress-bar bg-info" role="progressbar" style="width: 12%" aria-valuenow="12" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                                <span class="badge bg-info bg-opacity-10 text-info fw-bold" style="font-size: 0.75rem;">{{ system_health.cpu|default:"12%" }}</span>
+                            </div>
+                        </div>
+                        <div class="list-group-item d-flex align-items-center border-0 py-3 px-4">
+                            <div class="d-flex align-items-center me-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-memory text-success me-2" viewBox="0 0 16 16">
+                                    <path d="M1 3a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h4.586a1 1 0 0 0 .707-.293l.707-.707a1 1 0 0 1 1.414 0l.707.707a1 1 0 0 0 .707.293H15a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1H1zm13.5 1a.5.5 0 0 1 .5.5v8a.5.5 0 0 1-.5.5h-3.793a.5.5 0 0 1-.354-.146l-.707-.708a1.5 1.5 0 0 0-2.122 0l-.707.708a.5.5 0 0 1-.354.146H1.5a.5.5 0 0 1-.5-.5v-8a.5.5 0 0 1 .5-.5h13z"/>
+                                    <path d="M3 5.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1H6.707l.146.146a.5.5 0 0 1-.707.708L5.5 6.207 4.854 6.854a.5.5 0 1 1-.708-.708L4.293 6H3.5a.5.5 0 0 1-.5-.5zm0 2a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1H6.707l.146.146a.5.5 0 0 1-.707.708L5.5 8.207 4.854 8.854a.5.5 0 1 1-.708-.708L4.293 8H3.5a.5.5 0 0 1-.5-.5zm0 2a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1H6.707l.146.146a.5.5 0 0 1-.707.708L5.5 10.207l-.646.647a.5.5 0 1 1-.708-.708L4.293 10H3.5a.5.5 0 0 1-.5-.5z"/>
+                                </svg>
+                                <span class="fw-medium" style="font-size: 0.9rem;">Memory Usage</span>
+                            </div>
+                            <div class="ms-auto d-flex align-items-center">
+                                <div class="progress me-2" style="width: 60px; height: 6px;">
+                                    <div class="progress-bar bg-success" role="progressbar" style="width: 65%" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                                <span class="badge bg-success bg-opacity-10 text-success fw-bold" style="font-size: 0.75rem;">{{ system_health.memory|default:"65%" }}</span>
+                            </div>
+                        </div>
+                        <div class="list-group-item d-flex align-items-center border-0 py-3 px-4">
+                            <div class="d-flex align-items-center me-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-wifi text-warning me-2" viewBox="0 0 16 16">
+                                    <path d="M15.384 6.115a.485.485 0 0 0-.047-.736A12.444 12.444 0 0 0 8 3C5.259 3 2.723 3.882.663 5.379a.485.485 0 0 0-.048.736.518.518 0 0 0 .668.05A11.448 11.448 0 0 1 8 4c2.507 0 4.827.802 6.716 2.164.205.148.49.13.668-.049z"/>
+                                    <path d="M13.229 8.271a.482.482 0 0 0-.063-.745A9.455 9.455 0 0 0 8 6c-1.905 0-3.68.56-5.166 1.526a.48.48 0 0 0-.063.745.525.525 0 0 0 .652.065A8.46 8.46 0 0 1 8 7a8.46 8.46 0 0 1 4.576 1.336c.206.132.48.108.653-.065zm-2.183 2.183c.226-.226.185-.605-.1-.75A6.473 6.473 0 0 0 8 9c-1.06 0-2.062.254-2.946.704-.285.145-.326.524-.1.75l.015.015c.16.16.407.19.611.09A5.478 5.478 0 0 1 8 10c.868 0 1.69.201 2.42.56.203.1.45.07.61-.091l.016-.015zM9.06 12.44c.196-.196.198-.52-.04-.66A1.99 1.99 0 0 0 8 11.5a1.99 1.99 0 0 0-1.02.28c-.238.14-.236.464-.04.66l.706.706a.5.5 0 0 0 .708 0l.707-.707z"/>
+                                </svg>
+                                <span class="fw-medium" style="font-size: 0.9rem;">Network</span>
+                            </div>
+                            <div class="ms-auto">
+                                <span class="badge bg-warning bg-opacity-10 text-warning fw-bold" style="font-size: 0.75rem;">{{ system_health.network|default:"Stable" }}</span>
+                            </div>
+                        </div>
+                        <div class="list-group-item d-flex align-items-center border-0 py-3 px-4">
+                            <div class="d-flex align-items-center me-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-shield-check text-success me-2" viewBox="0 0 16 16">
+                                    <path d="M5.338 1.59a61.44 61.44 0 0 0-2.837.856.481.481 0 0 0-.328.39c-.554 4.157.726 7.19 2.253 9.188a10.725 10.725 0 0 0 2.287 2.233c.346.244.652.42.893.533.12.057.218.095.293.118a.55.55 0 0 0 .101.025.615.615 0 0 0 .1-.025c.076-.023.174-.061.294-.118.24-.113.547-.29.893-.533a10.726 10.726 0 0 0 2.287-2.233c1.527-1.997 2.807-5.031 2.253-9.188a.48.48 0 0 0-.328-.39c-.651-.213-1.75-.56-2.837-.855C9.552 1.29 8.531 1.067 8 1.067c-.53 0-1.552.223-2.662.524zM5.072.56C6.157.265 7.31 0 8 0s1.843.265 2.928.56c1.11.3 2.229.655 2.887.87a1.54 1.54 0 0 1 1.044 1.262c.596 4.477-.787 7.795-2.465 9.99a11.775 11.775 0 0 1-2.517 2.453 7.159 7.159 0 0 1-1.048.625c-.28.132-.581.24-.829.24s-.548-.108-.829-.24a7.158 7.158 0 0 1-1.048-.625 11.777 11.777 0 0 1-2.517-2.453C1.928 10.487.545 7.169 1.141 2.692A1.54 1.54 0 0 1 2.185 1.43 62.456 62.456 0 0 1 5.072.56z"/>
+                                    <path d="M10.854 5.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 7.793l2.646-2.647a.5.5 0 0 1 .708 0z"/>
+                                </svg>
+                                <span class="fw-medium" style="font-size: 0.9rem;">Security</span>
+                            </div>
+                            <div class="ms-auto">
+                                <span class="badge bg-success bg-opacity-10 text-success fw-bold" style="font-size: 0.75rem;">{{ system_health.security|default:"All Good" }}</span>
+                            </div>
+                        </div>
+                        <div class="list-group-item d-flex align-items-center border-0 py-3 px-4">
+                            <div class="d-flex align-items-center me-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clock-history text-secondary me-2" viewBox="0 0 16 16">
+                                    <path d="M8.515 1.019A7 7 0 0 0 8 1V0a8 8 0 0 1 .589.022l-.074.997zm2.004.45a7.003 7.003 0 0 0-.985-.299l.219-.976c.383.086.76.2 1.126.342l-.36.933zm1.37.71a7.01 7.01 0 0 0-.439-.27l.493-.87a8.025 8.025 0 0 1 .979.654l-.615.789a6.996 6.996 0 0 0-.418-.302zm1.834 1.79a6.99 6.99 0 0 0-.653-.796l.724-.69c.27.285.52.59.747.91l-.818.576zm.744 1.352a7.08 7.08 0 0 0-.214-.468l.893-.45a7.976 7.976 0 0 1 .45 1.088l-.45.212-.679-.382zm.53 2.507a6.991 6.991 0 0 0-.1-1.025l.985-.17c.067.386.106.778.116 1.17l-1.001.025zm-.131 1.538c.033-.17.06-.339.081-.51l.993.123a7.957 7.957 0 0 1-.23 1.155l-.844-.768zm-.7 1.404a7.002 7.002 0 0 0 .168-.403l.957.291a7.996 7.996 0 0 1-.41 1.005l-.715-.893zm-1.332 1.904c.086-.164.164-.330.233-.500l.917.395a7.99 7.99 0 0 1-.64 1.139l-.51-.934z"/>
+                                    <path d="M8 1a7 7 0 1 0 4.95 11.95l.707.707A8.001 8.001 0 1 1 8 0v1z"/>
+                                    <path d="M7.5 3a.5.5 0 0 1 .5.5v5.21l3.248 1.856a.5.5 0 0 1-.496.868l-3.5-2A.5.5 0 0 1 7 9V3.5a.5.5 0 0 1 .5-.5z"/>
+                                </svg>
+                                <span class="fw-medium" style="font-size: 0.9rem;">Last Backup</span>
+                            </div>
+                            <div class="ms-auto">
+                                <span class="badge bg-secondary bg-opacity-10 text-secondary fw-bold" style="font-size: 0.75rem;">{{ system_health.last_backup|default:"2 hours ago" }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- ===========Online Staff========== -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-light border-0 d-flex align-items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-people-fill me-2 text-success" viewBox="0 0 16 16">
+                        <path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1H7Zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-5.784 6A2.238 2.238 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.325 6.325 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1h4.216ZM4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/>
+                    </svg>
+                    <h6 class="mb-0 fw-semibold">Online Staff</h6>
+                </div>
+                <div class="card-body p-0">
+                    <div class="list-group list-group-flush">
+                        <div class="list-group-item d-flex align-items-center border-0 py-2 px-3">
+                            <div class="position-relative me-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-person-circle text-primary" viewBox="0 0 16 16">
+                                    <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>
+                                    <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z"/>
+                                </svg>
+                                <span class="position-absolute top-0 start-100 translate-middle p-1 bg-success border border-light rounded-circle">
+                                    <span class="visually-hidden">Online</span>
+                                </span>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="fw-medium" style="font-size: 0.85rem;">Rajesh Kumar</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">Kozhikode Panchayath</div>
+                            </div>
+                        </div>
+                        <div class="list-group-item d-flex align-items-center border-0 py-2 px-3">
+                            <div class="position-relative me-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-person-circle text-info" viewBox="0 0 16 16">
+                                    <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>
+                                    <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z"/>
+                                </svg>
+                                <span class="position-absolute top-0 start-100 translate-middle p-1 bg-success border border-light rounded-circle">
+                                    <span class="visually-hidden">Online</span>
+                                </span>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="fw-medium" style="font-size: 0.85rem;">Priya Nair</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">Thiruvananthapuram Panchayath</div>
+                            </div>
+                        </div>
+                        <div class="list-group-item d-flex align-items-center border-0 py-2 px-3">
+                            <div class="position-relative me-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-person-circle text-warning" viewBox="0 0 16 16">
+                                    <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>
+                                    <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z"/>
+                                </svg>
+                                <span class="position-absolute top-0 start-100 translate-middle p-1 bg-success border border-light rounded-circle">
+                                    <span class="visually-hidden">Online</span>
+                                </span>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="fw-medium" style="font-size: 0.85rem;">Mohammed Ali</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">Malappuram Panchayath</div>
+                            </div>
+                        </div>
+                        <div class="list-group-item d-flex align-items-center border-0 py-2 px-3">
+                            <div class="position-relative me-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-person-circle text-success" viewBox="0 0 16 16">
+                                    <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>
+                                    <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z"/>
+                                </svg>
+                                <span class="position-absolute top-0 start-100 translate-middle p-1 bg-success border border-light rounded-circle">
+                                    <span class="visually-hidden">Online</span>
+                                </span>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="fw-medium" style="font-size: 0.85rem;">Lakshmi Menon</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">Kottayam Panchayath</div>
+                            </div>
+                        </div>
+                        <div class="list-group-item d-flex align-items-center border-0 py-2 px-3">
+                            <div class="position-relative me-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-person-circle text-danger" viewBox="0 0 16 16">
+                                    <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>
+                                    <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z"/>
+                                </svg>
+                                <span class="position-absolute top-0 start-100 translate-middle p-1 bg-success border border-light rounded-circle">
+                                    <span class="visually-hidden">Online</span>
+                                </span>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="fw-medium" style="font-size: 0.85rem;">Suresh Babu</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">Ernakulam Panchayath</div>
+                            </div>
+                        </div>
+                        <div class="list-group-item d-flex align-items-center border-0 py-2 px-3">
+                            <div class="position-relative me-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-person-circle text-secondary" viewBox="0 0 16 16">
+                                    <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>
+                                    <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z"/>
+                                </svg>
+                                <span class="position-absolute top-0 start-100 translate-middle p-1 bg-success border border-light rounded-circle">
+                                    <span class="visually-hidden">Online</span>
+                                </span>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="fw-medium" style="font-size: 0.85rem;">Anjali Thomas</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">Thrissur Panchayath</div>
+                            </div>
+                        </div>
+                        <div class="list-group-item d-flex align-items-center border-0 py-2 px-3">
+                            <div class="position-relative me-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-person-circle text-dark" viewBox="0 0 16 16">
+                                    <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>
+                                    <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z"/>
+                                </svg>
+                                <span class="position-absolute top-0 start-100 translate-middle p-1 bg-success border border-light rounded-circle">
+                                    <span class="visually-hidden">Online</span>
+                                </span>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="fw-medium" style="font-size: 0.85rem;">Ravi Krishnan</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">Palakkad Panchayath</div>
+                            </div>
+                        </div> 
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> 
+    <!-- Quick Actions -->
+    {% include 'dashboard/sections/dash_quick_actions.html' %}
+
+    <!-- Charts Row -->
+    <div class="row mt-4">
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-light">
+                    <h6 class="mb-0 fw-semibold">User Registrations (Last 6 Months)</h6>
+                </div>
+                <div class="card-body">
+                    <canvas id="userRegistrationsChart" height="180"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-light">
+                    <h6 class="mb-0 fw-semibold">Revenue Trend (This Year)</h6>
+                </div>
+                <div class="card-body">
+                    <canvas id="revenueTrendChart" height="180"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-light">
+                    <h6 class="mb-0 fw-semibold">System Usage Overview</h6>
+                </div>
+                <div class="card-body">
+                    <canvas id="systemUsageChart" height="180"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<!-- Modals for enhanced features (placeholders for demonstration) -->
+<div class="modal fade" id="revenueReportModal" tabindex="-1" aria-labelledby="revenueReportModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="revenueReportModalLabel">Revenue Report</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p>Advanced revenue analytics and export options coming soon.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="tasksModal" tabindex="-1" aria-labelledby="tasksModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="tasksModalLabel">All Tasks</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p>Task management features coming soon.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="onlineUsersModal" tabindex="-1" aria-labelledby="onlineUsersModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="onlineUsersModalLabel">Online Users</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p>Live user tracking coming soon.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Add more modals as needed for other quick actions -->
+
+<!-- Chart.js for dashboard charts -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+    // User Registrations Chart
+    var ctx1 = document.getElementById('userRegistrationsChart').getContext('2d');
+    var userRegistrationsChart = new Chart(ctx1, {
+        type: 'line',
+        data: {
+            labels: {{ user_registrations.labels|default:"['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']" }},
+            datasets: [{
+                label: 'Registrations',
+                data: {{ user_registrations.data|default:"[50, 80, 65, 120, 90, 140]" }},
+                backgroundColor: 'rgba(13,110,253,0.1)',
+                borderColor: 'rgba(13,110,253,1)',
+                borderWidth: 2,
+                fill: true,
+                tension: 0.4
+            }]
+        },
+        options: {
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+
+    // Revenue Trend Chart
+    var ctx2 = document.getElementById('revenueTrendChart').getContext('2d');
+    var revenueTrendChart = new Chart(ctx2, {
+        type: 'bar',
+        data: {
+            labels: {{ revenue_trend.labels|default:"['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']" }},
+            datasets: [{
+                label: 'Revenue (₹)',
+                data: {{ revenue_trend.data|default:"[40000, 50000, 45000, 60000, 55000, 65000]" }},
+                backgroundColor: 'rgba(255,193,7,0.7)',
+                borderColor: 'rgba(255,193,7,1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+
+    // System Usage Chart (CPU, Memory, Network)
+    var ctx3 = document.getElementById('systemUsageChart').getContext('2d');
+    var systemUsageChart = new Chart(ctx3, {
+        type: 'doughnut',
+        data: {
+            labels: ['CPU', 'Memory', 'Network'],
+            datasets: [{
+                data: [
+                    parseInt('{{ system_health.cpu|default:"12" }}'),
+                    parseInt('{{ system_health.memory|default:"65" }}'),
+                    100 // Assume network is always 100 for demo
+                ],
+                backgroundColor: [
+                    'rgba(13,110,253,0.7)',
+                    'rgba(25,135,84,0.7)',
+                    'rgba(255,193,7,0.7)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            plugins: { legend: { position: 'bottom' } }
+        }
+    });
+});
+</script>
+
+{% endblock %}

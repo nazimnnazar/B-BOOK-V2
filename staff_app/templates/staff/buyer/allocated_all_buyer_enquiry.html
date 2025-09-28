@@ -1,0 +1,126 @@
+{% extends 'staff-base/base.html' %}
+{% block content %}      
+<div class="content container-fluid">
+    <!-- Page Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <h2 class="page-title">Allocated Enquiry</h2>
+                <div>
+                    <a href="{% url 'staff_create_buyer_enquiry' %}" class="btn btn-primary me-2">Add new enquiry</a>
+                    <a href="{% url 'staff_my_entriess' %}" class="btn btn-outline-primary">My Enquiry List</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card shadow-sm border-0 mb-5">
+        <div class="card-header bg-light d-flex align-items-center justify-content-between">
+            <h6 class="mb-0"><i class="bi bi-list-ul me-2"></i>Property Search Results</h6>
+            <div>
+                <button class="btn btn-outline-black-white btn-sm me-2" title="Export to Excel"><i class="bi bi-file-earmark-excel"></i> Export</button>
+                <button class="btn btn-outline-black-white btn-sm" title="Print"><i class="bi bi-printer"></i> Print</button>
+            </div>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <div class="table-responsive rounded-4 shadow-sm border border-1 border-primary-subtle" style="overflow-x:auto;">
+                    <table class="table table-borderless align-middle mb-0" style="min-width:1200px;">
+                        <thead>
+                            <tr style="background: linear-gradient(90deg, #1e3c72 0%, #2a5298 100%);">
+                                <th class="text-white fw-semibold py-3 px-2 small text-center" style="letter-spacing:0.5px;" data-bs-toggle="tooltip" data-bs-placement="top" title="Serial Number">No</th>
+                                <th class="text-white fw-semibold py-3 px-2 small text-center" data-bs-toggle="tooltip" data-bs-placement="top" title="Enquiry Purpose">Purpose</th>
+                                <th class="text-white fw-semibold py-3 px-2 small text-center" data-bs-toggle="tooltip" data-bs-placement="top" title="Property Type">Type</th>
+                                <th class="text-white fw-semibold py-3 px-2 small text-center" data-bs-toggle="tooltip" data-bs-placement="top" title="Category/Subtype">Category</th>
+                                <th class="text-white fw-semibold py-3 px-2 small text-center" data-bs-toggle="tooltip" data-bs-placement="top" title="Specifications">Specs</th>
+                                <th class="text-white fw-semibold py-3 px-2 small text-center" data-bs-toggle="tooltip" data-bs-placement="top" title="Cent">Cent</th>
+                                <th class="text-white fw-semibold py-3 px-2 small text-center" data-bs-toggle="tooltip" data-bs-placement="top" title="Panchayat">Panch</th>
+                                <th class="text-white fw-semibold py-3 px-2 small text-center" data-bs-toggle="tooltip" data-bs-placement="top" title="Taluk">Taluk</th>
+                                <th class="text-white fw-semibold py-3 px-2 small text-center" data-bs-toggle="tooltip" data-bs-placement="top" title="Place">Place</th>
+                                <th class="text-white fw-semibold py-3 px-2 small text-center" data-bs-toggle="tooltip" data-bs-placement="top" title="Post Office">Post</th>
+                                <th class="text-white fw-semibold py-3 px-2 small text-center" data-bs-toggle="tooltip" data-bs-placement="top" title="Buyer Name">Buyer</th>
+                                <th class="text-white fw-semibold py-3 px-2 small text-end" data-bs-toggle="tooltip" data-bs-placement="top" title="Actions">Actions</th>
+                            </tr>
+                        </thead>
+                        <script>
+                            document.addEventListener('DOMContentLoaded', function () {
+                                var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                                tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+                                    new bootstrap.Tooltip(tooltipTriggerEl)
+                                })
+                            });
+                        </script>
+                        <tbody>
+                            {% for buyer_list in allocated_enquiry %}
+                            <tr class="bg-white border-bottom border-1 border-primary-subtle">
+                                <td class="text-center py-2 px-2 small text-secondary"><a href=" ">{{forloop.counter}}</a></td>
+                                <td class="text-center py-2 px-2 small">
+                                    {% if buyer_list.enquiry_purpose %}
+                                        {{ buyer_list.get_enquiry_purpose_display }}
+                                    {% else %}
+                                        ❌
+                                    {% endif %}
+                                </td>
+                                <td class="text-center py-2 px-2 small">
+                                    {% if buyer_list.land_category %}
+                                        Land
+                                    {% elif buyer_list.residential_building %}
+                                        Residential
+                                    {% elif buyer_list.commercial_building %}
+                                        Commercial
+                                    {% else %}
+                                        ❌
+                                    {% endif %}
+                                </td>
+                                <td class="text-center py-2 px-2 small">
+                                    {% if buyer_list.land_category and buyer_list.land_category_type %}
+                                        {{ buyer_list.get_land_category_type_display }}
+                                    {% elif buyer_list.residential_building and buyer_list.residential_building_type %}
+                                        {{ buyer_list.get_residential_building_type_display }}
+                                    {% elif buyer_list.commercial_building and buyer_list.commercial_building_type %}
+                                        {{ buyer_list.get_commercial_building_type_display }}
+                                    {% else %}
+                                        ❌
+                                    {% endif %}
+                                </td>
+                                <td class="text-center py-2 px-2 small">
+                                    {% if buyer_list.land_category %}
+                                        {% if buyer_list.types_of_land.all or buyer_list.scope_of_land.all %}
+                                            {% if buyer_list.types_of_land.all %}{{ buyer_list.types_of_land.all|join:", " }}{% endif %}
+                                            {% if buyer_list.types_of_land.all and buyer_list.scope_of_land.all %} | {% endif %}
+                                            {% if buyer_list.scope_of_land.all %}{{ buyer_list.scope_of_land.all|join:", " }}{% endif %}
+                                        {% else %}
+                                            ❌
+                                        {% endif %}
+                                    {% elif buyer_list.residential_building %}
+                                        {% if buyer_list.bedrooms or buyer_list.bathrooms or buyer_list.kitchens %}
+                                            {% if buyer_list.bedrooms %}{{ buyer_list.bedrooms }}BR{% endif %}
+                                            {% if buyer_list.bathrooms %} {{ buyer_list.bathrooms }}BA{% endif %}
+                                            {% if buyer_list.kitchens %} {{ buyer_list.kitchens }}KT{% endif %}
+                                        {% else %}
+                                            ❌
+                                        {% endif %}
+                                    {% else %}
+                                        ❌
+                                    {% endif %}
+                                </td>
+                                <td class="text-center py-2 px-2 small">{% if buyer_list.cent %}{{buyer_list.cent|slice:":4"}}{% else %}❌{% endif %}</td>
+                                <td class="text-center py-2 px-2 small">{% if buyer_list.panchayat_or_municipality_or_corporation %}{{buyer_list.panchayat_or_municipality_or_corporation}}{% else %}❌{% endif %}</td>
+                                <td class="text-center py-2 px-2 small">{% if buyer_list.taluk %}{{buyer_list.taluk}}{% else %}❌{% endif %}</td>
+                                <td class="text-center py-2 px-2 small">{% if buyer_list.place %}{{buyer_list.place}}{% else %}❌{% endif %}</td>
+                                <td class="text-center py-2 px-2 small">{% if buyer_list.post %}{{buyer_list.post}}{% else %}❌{% endif %}</td>
+                                <td class="text-center py-2 px-2 small">{% if buyer_list.buyer_full_name %}{{buyer_list.buyer_full_name}}{% else %}❌{% endif %}</td>
+                                <td class="text-end py-2 px-2">
+                                    <a href="{% url 'staff_buyer_enquiry_detail' buyer_list.id %}" class="btn btn-sm btn-light border-0 shadow-none me-1 px-2 py-1" title="View" style="color:#1e3c72;">
+                                        <i class="bi bi-eye"></i>
+                                    </a> 
+                                </td>
+                            </tr> 
+                            {% endfor %}  
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

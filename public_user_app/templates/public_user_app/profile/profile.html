@@ -1,0 +1,205 @@
+{% extends 'public-user-base/user-base-app.html' %}
+{% load static %}
+{% block content %} 
+<div class="content container-fluid">
+    <div class="row justify-content-lg-center">
+        <div class="col-lg-10">
+            {% include 'public_user_app/profile/profile-head.html' %}
+            <div class="row">
+                <div class="col-lg-3">
+                    <!-- Card -->
+                    <div class="card card-body mb-3 mb-lg-5">
+                        <h5>Complete your profile</h5> 
+                        <!-- Progress -->
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="progress flex-grow-1">
+                                <div class="progress-bar bg-primary" role="progressbar" 
+                                     style="width: {{ completion_percentage }}%" 
+                                     aria-valuenow="{{ completion_percentage }}" aria-valuemin="0" aria-valuemax="100">
+                                </div>
+                            </div>
+                            <span class="ms-4">{{ completion_percentage }}%</span>
+                        </div> 
+                    </div> 
+                    <!-- Sticky Block Start Point -->
+                    <div id="accountSidebarNav"></div> 
+                        <!-- Card -->
+                    <div class="js-sticky-block card mb-3 mb-lg-5">
+                        <!-- Header -->
+                        <div class="card-header">
+                            <h4 class="card-header-title">Profile</h4>
+                        </div> 
+                        <!-- Body -->
+                        <div class="card-body">
+                            <ul class="list-unstyled list-py-2 text-dark mb-0">
+                                <li class="pb-0"><span class="card-subtitle">About</span></li>
+                                <li><i class="bi-person dropdown-item-icon"></i> {{ user.public_profile.full_name }}</li> 
+                            </ul>
+                        </div> 
+                    </div> 
+                </div> 
+                <div class="col-lg-9">
+                    <div class="d-grid gap-3 gap-lg-5">
+                       <!-- Profile Details Card -->
+                        <div class="card">
+                            <!-- Header -->
+                            <div class="card-header">
+                                <h4 class="card-header-title">Profile Information</h4>
+                            </div>
+                            <!-- End Header -->
+
+                            <!-- Body -->
+                            <div class="card-body">
+                                <div class="row g-2">
+                                    <div class="col-6 col-sm-6">
+                                        <label class="form-label">👤 Full Name</label>
+                                        <p class="form-control-plaintext">{{ user.public_profile.full_name|default:"Not provided" }}</p>
+                                    </div>
+                                    <div class="col-6 col-sm-6">
+                                        <label class="form-label">⚧️ Gender</label>
+                                        <p class="form-control-plaintext">{{ user.public_profile.gender|capfirst|default:"Not provided" }}</p>
+                                    </div>
+                                    <div class="col-6 col-sm-6">
+                                        <label class="form-label">📅 Date of Birth</label>
+                                        <p class="form-control-plaintext">{{ user.public_profile.date_of_birth|default:"Not provided" }}</p>
+                                    </div>
+                                    <div class="col-6 col-sm-6">
+                                        <label class="form-label">🆔 User Role</label>
+                                        <p class="form-control-plaintext">{{ user.public_profile.user_role|capfirst|default:"Not provided" }}</p>
+                                    </div>
+                                    <div class="col-6 col-sm-6">
+                                        <label class="form-label">📞 Phone</label>
+                                        <p class="form-control-plaintext">{{ user.public_profile.phone|default:"Not provided" }}</p>
+                                    </div>
+                                    <div class="col-6 col-sm-6">
+                                        <label class="form-label">📱 WhatsApp Contact</label>
+                                        <p class="form-control-plaintext">{{ user.public_profile.whatsapp_contact|default:"Not provided" }}</p>
+                                    </div>
+                                    <div class="col-6 col-sm-6">
+                                        <label class="form-label">✉️ Email</label>
+                                        <p class="form-control-plaintext">{{ user.email|default:"Not provided" }}</p>
+                                    </div>
+                                </div>
+                            </div> 
+                        </div>
+                        <!-- End Profile Details Card -->
+
+
+                        <!-- Address Information Card -->
+                        <div class="card">
+                            <!-- Header -->
+                            <div class="card-header">
+                                <h4 class="card-header-title">Address Information</h4>
+                            </div>
+
+
+                            <!-- Body -->
+                            <div class="card-body">
+                                <div class="row g-2">
+                                    <div class="col-6 col-sm-6">
+                                        <label class="form-label">📍 Place</label>
+                                        <p class="form-control-plaintext">{{ user.public_profile.place|default:"Not provided" }}</p>
+                                    </div>
+                                    <div class="col-6 col-sm-6">
+                                        <label class="form-label">✉️ Post</label>
+                                        <p class="form-control-plaintext">{{ user.public_profile.post|default:"Not provided" }}</p>
+                                    </div>
+
+                                    <div class="col-6 col-sm-6">
+                                        <label class="form-label">📮 Pincode</label>
+                                        <p class="form-control-plaintext">{{ user.public_profile.pincode|default:"Not provided" }}</p>
+                                    </div>
+                                    <div class="col-6 col-sm-6">
+                                        <label class="form-label">📌 Landmark</label>
+                                        <p class="form-control-plaintext">{{ user.public_profile.landmark|default:"Not provided" }}</p>
+                                    </div>
+
+                                    <div class="col-6 col-sm-6">
+                                        <label class="form-label">🌾 Land Name</label>
+                                        <p class="form-control-plaintext">{{ user.public_profile.land_name|default:"Not provided" }}</p>
+                                    </div>
+                                    <div class="col-6 col-sm-6">
+                                        <label class="form-label">🌍 Country</label>
+                                        <p class="form-control-plaintext">{{ user.public_profile.country.name|default:"Not provided" }}</p>
+                                    </div>
+
+                                    <div class="col-6 col-sm-6">
+                                        <label class="form-label">🏛️ State</label>
+                                        <p class="form-control-plaintext">{{ user.public_profile.state.name|default:"Not provided" }}</p>
+                                    </div>
+                                    <div class="col-6 col-sm-6">
+                                        <label class="form-label">🏙️ District</label>
+                                        <p class="form-control-plaintext">{{ user.public_profile.district.name|default:"Not provided" }}</p>
+                                    </div>
+
+                                    <div class="col-6 col-sm-6">
+                                        <label class="form-label">🗺️ Taluk</label>
+                                        <p class="form-control-plaintext">{{ user.public_profile.taluk.name|default:"Not provided" }}</p>
+                                    </div>
+                                    <div class="col-6 col-sm-6">
+                                        <label class="form-label">🏘️ Panchayat/</label>
+                                        <p class="form-control-plaintext">{{ user.public_profile.panchayat_or_municipality_or_corporation.name|default:"Not provided" }}</p>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <label class="form-label">📫 Address</label>
+                                        <p class="form-control-plaintext">{{ user.public_profile.address|default:"Not provided" }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- End Body -->
+                        </div>
+                        <!-- End Address Information Card -->
+ 
+
+                        <!-- Account Status Card -->
+                                                <!-- Account Status Card -->
+                        <div class="card">
+                            <!-- Header -->
+                            <div class="card-header">
+                                <h4 class="card-header-title">🔒 Account Status</h4>
+                            </div>
+                            <!-- End Header -->
+
+                            <!-- Body -->
+                            <div class="card-body">
+                                <div class="row g-2">
+                                    <div class="col-6 col-sm-6">
+                                        <label class="form-label">📅 Join Date</label>
+                                        <p class="form-control-plaintext">{{ user.public_profile.join_date|default:"Not provided" }}</p>
+                                    </div>
+                                    <div class="col-6 col-sm-6">
+                                        <label class="form-label">⏱️ Last Active</label>
+                                        <p class="form-control-plaintext">{{ user.public_profile.last_active|default:"Not provided" }}</p>
+                                    </div>
+
+                                    <div class="col-6 col-sm-6">
+                                        <label class="form-label">⚡ Status</label>
+                                        <p class="form-control-plaintext">
+                                            <span class="badge bg-{% if user.public_profile.status == 'active' %}success{% elif user.public_profile.status == 'inactive' %}secondary{% else %}warning{% endif %}">
+                                                {{ user.public_profile.status|capfirst|default:"Not provided" }}
+                                            </span>
+                                        </p>
+                                    </div>
+
+                                    {% if user.public_profile.last_seen %}
+                                    <div class="col-6 col-sm-6">
+                                        <label class="form-label">👀 Last Seen</label>
+                                        <p class="form-control-plaintext">{{ user.public_profile.last_seen|default:"Not provided" }}</p>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <!-- End Body -->
+                        </div>
+                        <!-- End Account Status Card -->
+
+                    </div> 
+                    <!-- Sticky Block End Point -->
+                    <div id="stickyBlockEndPoint"></div>
+                </div>
+            </div> 
+        </div> 
+    </div> 
+</div> 
+{% endblock %}

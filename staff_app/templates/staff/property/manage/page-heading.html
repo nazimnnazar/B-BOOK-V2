@@ -1,0 +1,70 @@
+<div class="page-header">
+    <div class="row align-items-center">
+        <div class="col-sm mb-2 mb-sm-0">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb breadcrumb-no-gutter">
+                    <li class="breadcrumb-item">
+                        <a class="breadcrumb-link" href="{% url 'staff_dashboard' %}">Back To Dash</a>
+                    </li>
+                    <li class="breadcrumb-item active" aria-current="page">
+                        <b><a href="{% url 'staff_property_selection' %}">Create New Property</a></b>
+                    </li>
+                </ol>
+            </nav>
+        </div>
+        <div class="col-sm-auto">
+            <div class="col-12">
+                <div class="d-flex flex-wrap gap-2 justify-content-center"> 
+                    <!-- Allocated Property -->
+                    <a href="{% url 'staff_land_property_list' %}" 
+                        class="btn btn-primary d-flex align-items-center px-3 py-2 shadow-sm flex-grow-1 flex-sm-grow-0"
+                        style="border-radius: 12px; font-weight: 500; min-width: 150px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                            fill="currentColor" viewBox="0 0 24 24" class="me-2">
+                            <path d="M3 5h18v2H3V5zm0 6h18v2H3v-2zm0 6h18v2H3v-2z"/>
+                        </svg>
+                        <span class="d-none d-sm-inline">Allocated Property</span>
+                        <span class="d-inline d-sm-none">Allocated</span>
+                        <span class="badge bg-light text-primary ms-2 shadow-sm"
+                                style="font-size: 0.7rem; border-radius: 10px;">
+                            {{ allocated_property_count }}
+                        </span>
+                    </a> 
+                    <!-- My Entries -->
+                    <a href="{% url 'staff_entry_list_land' %}" 
+                        class="btn btn-success d-flex align-items-center px-3 py-2 shadow-sm flex-grow-1 flex-sm-grow-0"
+                        style="border-radius: 12px; font-weight: 500; min-width: 150px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                            fill="currentColor" viewBox="0 0 24 24" class="me-2">
+                            <path d="M19 3H5c-1.1 0-2 .9-2 
+                                    2v14c0 1.1.9 2 2 2h14c1.1 
+                                    0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 
+                                    14h-2v-4H6v-2h4V7h2v4h4v2h-4v4z"/>
+                        </svg>
+                        <span class="d-none d-sm-inline">My Entries</span>
+                        <span class="d-inline d-sm-none">Entries</span>
+                        <span class="badge bg-light text-success ms-2 shadow-sm"
+                                style="font-size: 0.7rem; border-radius: 10px;">
+                            {{ staff_entry_count }}
+                        </span>
+                    </a> 
+                    <!-- Allocated Property -->
+                    <a href="{% url 'staff_land_property_list' %}" 
+                        class="btn btn-danger d-flex align-items-center px-3 py-2 shadow-sm flex-grow-1 flex-sm-grow-0"
+                        style="border-radius: 12px; font-weight: 500; min-width: 150px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                            fill="currentColor" viewBox="0 0 24 24" class="me-2">
+                            <path d="M3 5h18v2H3V5zm0 6h18v2H3v-2zm0 6h18v2H3v-2z"/>
+                        </svg>
+                        <span class="d-none d-sm-inline">Unverified Alert</span>
+                        <span class="d-inline d-sm-none">Unverified Alert</span>
+                        <span class="badge bg-light text-danger ms-2 shadow-sm"
+                                style="font-size: 0.7rem; border-radius: 10px;">
+                            {{verification_pending_count}}
+                        </span>
+                    </a> 
+                </div>
+            </div>  
+        </div>
+    </div>
+</div> 

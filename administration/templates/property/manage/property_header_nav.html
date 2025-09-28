@@ -1,0 +1,146 @@
+<style>
+    .quick-action-btn {
+        font-size: 0.92rem !important;
+        padding: 0.5rem 0.75rem !important;
+        border-radius: 0.7rem !important;
+        color: #fff !important;
+        background: linear-gradient(145deg, rgba(30,30,30,0.9), rgba(50,50,50,0.85)) !important;
+        border: none !important;
+        box-shadow: 0 4px 18px rgba(0,0,0,0.2), 0 2px 6px rgba(0,0,0,0.12) !important;
+        backdrop-filter: blur(4px);
+        transition: all 0.2s ease-in-out;
+        font-weight: 600;
+        text-shadow: 0 1px 3px rgba(0,0,0,0.15);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        position: relative;
+        text-decoration: none !important;
+        min-height: 3rem;
+    }
+    .quick-action-btn:hover, .quick-action-btn:focus {
+        box-shadow: 0 8px 24px rgba(0,0,0,0.25), 0 3px 10px rgba(0,0,0,0.15) !important;
+        transform: translateY(-2px) scale(1.04);
+        background: linear-gradient(145deg, rgba(20,20,20,0.95), rgba(40,40,40,0.9)) !important;
+    }
+    .quick-action-btn:active {
+        box-shadow: 0 2px 8px rgba(0,0,0,0.15) !important;
+        transform: translateY(1px) scale(0.98);
+    }
+    .quick-action-btn svg {
+        width: 1.2rem;
+        height: 1.2rem;
+        fill: #fff;
+        flex-shrink: 0;
+    }
+    .quick-action-btn .count-badge {
+        background: #007bff;
+        color: #fff;
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 0.2rem 0.5rem;
+        border-radius: 1rem;
+        line-height: 1;
+        min-width: 1.5rem;
+        text-align: center;
+    }
+    .quick-action-btn:hover .count-badge {
+        background: #0056b3;
+    } 
+    .collapse-toggle svg {
+        transition: transform 0.3s ease;
+    }
+    .collapse-toggle[aria-expanded="true"] svg {
+        transform: rotate(180deg);
+    }
+    .row.g-3 {
+        margin: -0.5rem;
+    }
+    .row.g-3 > div {
+        padding: 0.5rem;
+    }
+</style>
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-light d-flex align-items-center">
+                <h5 class="mb-0 fw-semibold flex-grow-1">Quick Actions</h5>
+                <button class="btn btn-sm btn-outline-secondary collapse-toggle" data-bs-toggle="collapse" data-bs-target="#quickActionsCollapse" aria-expanded="true" aria-controls="quickActionsCollapse">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="#222" viewBox="0 0 16 16">
+                        <path d="M1.646 5.646a.5.5 0 0 1 .708 0L8 11.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="collapse show" id="quickActionsCollapse">
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-2 col-6">
+                            <a href="{% url 'all_land' %}" class="quick-action-btn w-100">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zm-1.5 0a7.5 7.5 0 1 0-15 0 7.5 7.5 0 0 0 15 0zm-3-4.5l-4.5 4.5-3-3-1.5 1.5 4.5 4.5 6-6-1.5-1.5z"/></svg>
+                                Land
+                                <span class="count-badge">{{ land_count }}</span>
+                            </a>
+                        </div>
+                        <div class="col-md-2 col-6">
+                            <a href="{% url 'all_residential_building' %}" class="quick-action-btn w-100">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2L3 9v12h18V9l-9-7zm0 2.83l6 4.67v9.5h-3v-6h-6v6H6v-9.5l6-4.67z"/></svg>
+                                Residential
+                                <span class="count-badge">{{residential_count}}</span>
+                            </a>
+                        </div>
+                        <div class="col-md-2 col-6">
+                            <a href="{% url 'all_commercial_building' %}" class="quick-action-btn w-100">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 3H4v18h16V3zm-2 16H6v-8h12v8zm0-10H6V5h12v4z"/></svg>
+                                Commercial
+                                <span class="count-badge">{{commercial_count}}</span>
+                            </a>
+                        </div>
+                        <!-- <div class="col-md-2 col-6">
+                            <a href="#" class="quick-action-btn w-100">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2l10 7v13H2V9l10-7zm0 2.83L5 9.5v9h14v-9l-7-4.67zM9 15h6v3H9v-3z"/></svg>
+                                Special
+                                <span class="count-badge">0</span>
+                            </a>
+                        </div>
+                        <div class="col-md-2 col-6">
+                            <a href="#" class="quick-action-btn w-100">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 3H4v18h16V3zm-2 16H6v-6h12v6zm0-8H6V5h12v6z"/></svg>
+                                Industrial
+                                <span class="count-badge">0</span>
+                            </a>
+                        </div>
+                        <div class="col-md-2 col-6">
+                            <a href="#" class="quick-action-btn w-100">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2l9 6v13H3V8l9-6zm0 2.83L6 8.5v9.67h12V8.5l-6-3.67zM9 14h6v4H9v-4z"/></svg>
+                                Institutional
+                                <span class="count-badge">0</span>
+                            </a>
+                        </div> -->
+                        <div class="col-md-2 col-6">
+                            <a href="{% url 'all_rental_land' %}" class="quick-action-btn w-100">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zm-1.5 0a7.5 7.5 0 1 0-15 0 7.5 7.5 0 0 0 15 0zm-3-4.5l-4.5 4.5-3-3-1.5 1.5 4.5 4.5 6-6-1.5-1.5z"/></svg>
+                                Rental Land
+                                <span class="count-badge">{{rental_count}}</span>
+                            </a>
+                        </div>
+                        <div class="col-md-2 col-6">
+                            <a href="{% url 'all_rental_residential_building' %}" class="quick-action-btn w-100">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2L3 9v12h18V9l-9-7zm0 2.83l6 4.67v9.5h-3v-6h-6v6H6v-9.5l6-4.67z"/></svg>
+                                Res. Rent
+                                <span class="count-badge">{{residential_rental_count}}</span>
+                            </a>
+                        </div>
+                        <div class="col-md-2 col-6">
+                            <a href="{% url 'all_rental_commercial_building' %}" class="quick-action-btn w-100">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 3H4v18h16V3zm-2 16H6v-8h12v8zm0-10H6V5h12v4z"/></svg>
+                                Com. Rent
+                                <span class="count-badge">{{commercial_rental_count}}</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

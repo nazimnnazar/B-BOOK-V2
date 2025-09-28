@@ -1,0 +1,971 @@
+{% extends 'base-operation/base.html' %}
+{% block content %}     
+
+<div class="content container-fluid py-4">
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h3 mb-1 text-dark fw-semibold">Staff Control Dashboard</h1>
+                    <p class="text-muted mb-0">Manage your team members and monitor performance</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Quick Stats Cards -->
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="avatar avatar-lg avatar-soft-primary avatar-circle">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-people" viewBox="0 0 16 16">
+                                    <path d="M15 14s1 0 1-1-1-4-5-4-5 3-5 4 1 1 1 1h8zm-7.978-1A.261.261 0 0 1 7 12.996c.001-.264.167-1.03.76-1.72C8.312 10.629 9.282 10 11 10c1.717 0 2.687.63 3.24 1.276.593.69.758 1.457.76 1.72l-.008.002a.274.274 0 0 1-.014.002H7.022zM11 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm3-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM6.936 9.28a5.88 5.88 0 0 0-1.23-.247A7.35 7.35 0 0 0 5 9c-4 0-5 3-5 4 0 .667.333 1 1 1h4.216A2.238 2.238 0 0 1 5 13c0-1.01.377-2.042 1.09-2.904.243-.294.526-.569.846-.816zM4.92 10A5.493 5.493 0 0 0 4 13H1c0-.26.164-1.03.76-1.724.545-.636 1.492-1.256 3.16-1.275zM1.5 5.5a3 3 0 1 1 6 0 3 3 0 0 1-6 0zm3-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <div class="row align-items-center gx-2">
+                                <div class="col">
+                                    <h6 class="text-uppercase text-muted mb-1" style="font-size: 0.75rem;">Total Staff</h6>
+                                    <span class="h2 mb-0">147</span>
+                                </div>
+                                <div class="col-auto">
+                                    <span class="badge bg-soft-success text-success">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" class="bi bi-arrow-up" viewBox="0 0 16 16">
+                                            <path fill-rule="evenodd" d="M8 15a.5.5 0 0 0 .5-.5V2.707l3.146 3.147a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 1 0 .708.708L7.5 2.707V14.5a.5.5 0 0 0 .5.5z"/>
+                                        </svg>
+                                        12%
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="avatar avatar-lg avatar-soft-success avatar-circle">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-person-check" viewBox="0 0 16 16">
+                                    <path d="M12.5 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm1.679-4.493-1.335 2.226a.75.75 0 0 1-1.174.144l-.774-.773a.5.5 0 0 1 .708-.708l.547.548 1.17-1.951a.5.5 0 1 1 .858.514ZM11 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM8 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/>
+                                    <path d="M8.256 14a4.474 4.474 0 0 1-.229-1.004H3c.001-.246.154-.986.832-1.664C4.484 10.68 5.711 10 8 10c.26 0 .507.009.74.025.226-.341.496-.65.804-.918C9.077 9.038 8.564 9 8 9c-5 0-6 3-6 4s1 1 1 1h5.256Z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <div class="row align-items-center gx-2">
+                                <div class="col">
+                                    <h6 class="text-uppercase text-muted mb-1" style="font-size: 0.75rem;">Active Staff</h6>
+                                    <span class="h2 mb-0">132</span>
+                                </div>
+                                <div class="col-auto">
+                                    <span class="badge bg-soft-success text-success">
+                                        <span class="blinking-dot me-1"></span>
+                                        Online
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="avatar avatar-lg avatar-soft-warning avatar-circle">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-clock-history" viewBox="0 0 16 16">
+                                    <path d="M8.515 1.019A7 7 0 0 0 8 1V0a8 8 0 0 1 .589.022l-.074.997zm2.004.45a7.003 7.003 0 0 0-.985-.299l.219-.976c.383.086.76.2 1.126.342l-.36.933zm1.37.71a7.01 7.01 0 0 0-.439-.27l.493-.87a8.025 8.025 0 0 1 .979.654l-.615.789a6.996 6.996 0 0 0-.418-.302zm1.834 1.79a6.99 6.99 0 0 0-.653-.796l.724-.69c.27.285.52.59.747.91l-.818.576zm.744 1.352a7.08 7.08 0 0 0-.214-.468l.893-.45a7.976 7.976 0 0 1 .45 1.088l-.95.313a7.023 7.023 0 0 0-.179-.483zm.53 2.507a6.991 6.991 0 0 0-.1-1.025l.985-.17c.067.386.106.778.116 1.17l-1.001.025zm-.131 1.538c.033-.17.06-.339.081-.51l.993.123a7.957 7.957 0 0 1-.23 1.155l-.964-.267c.046-.165.086-.332.12-.501zm-.952 2.379c.184-.29.346-.594.486-.908l.914.405c-.16.36-.345.706-.555 1.038l-.845-.535zm-.964 1.205c.122-.122.239-.248.35-.378l.758.653a8.073 8.073 0 0 1-.401.432l-.707-.707z"/>
+                                    <path d="M8 1a7 7 0 1 0 4.95 11.95l.707.707A8.001 8.001 0 1 1 8 0v1z"/>
+                                    <path d="M7.5 3a.5.5 0 0 1 .5.5v5.21l3.248 1.856a.5.5 0 0 1-.496.868l-3.5-2A.5.5 0 0 1 7 9V3.5a.5.5 0 0 1 .5-.5z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <div class="row align-items-center gx-2">
+                                <div class="col">
+                                    <h6 class="text-uppercase text-muted mb-1" style="font-size: 0.75rem;">On Leave</h6>
+                                    <span class="h2 mb-0">15</span>
+                                </div>
+                                <div class="col-auto">
+                                    <span class="badge bg-soft-warning text-warning">Temporary</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="avatar avatar-lg avatar-soft-info avatar-circle">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-trophy" viewBox="0 0 16 16">
+                                    <path d="M2.5.5A.5.5 0 0 1 3 0h10a.5.5 0 0 1 .5.5c0 .538-.012 1.05-.034 1.536a3 3 0 1 1-1.133 5.89c-.79 1.865-1.878 2.777-2.833 3.011v2.173l1.425.356c.194.048.377.135.537.255L13.3 15.1a.5.5 0 0 1-.3.9H3a.5.5 0 0 1-.3-.9l1.838-1.379c.16-.12.343-.207.537-.255L6.5 13.11v-2.173c-.955-.234-2.043-1.146-2.833-3.012a3 3 0 1 1-1.132-5.89A33.076 33.076 0 0 1 2.5.5zm.099 2.54a2 2 0 0 0 .72 3.935c-.333-1.05-.588-2.346-.72-3.935zm10.083 3.935a2 2 0 0 0 .72-3.935c-.133 1.59-.388 2.885-.72 3.935z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <div class="row align-items-center gx-2">
+                                <div class="col">
+                                    <h6 class="text-uppercase text-muted mb-1" style="font-size: 0.75rem;">Top Performer</h6>
+                                    <span class="h2 mb-0">98%</span>
+                                </div>
+                                <div class="col-auto">
+                                    <span class="badge bg-soft-info text-info">Excellence</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions & Controls -->
+    <div class="row mb-4">
+        <div class="col-md-8 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-light border-0">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0 fw-semibold">Quick Actions</h5>
+                        <div class="dropdown">
+                            <button class="btn btn-ghost-secondary btn-icon btn-sm" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-three-dots-vertical" viewBox="0 0 16 16">
+                                    <path d="M9.5 13a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"/>
+                                </svg>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="#">Configure Actions</a></li>
+                                <li><a class="dropdown-item" href="#">Reset Layout</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="d-grid">
+                                <a href="{% url 'register_staff' %}" type="button" class="btn btn-primary btn-lg">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-person-plus me-2" viewBox="0 0 16 16">
+                                        <path d="M6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm4 8c0 1-1 1-1 1H1s-1 0-1-1 1-4 6-4 6 3 6 4zm-1-.004c-.001-.246-.154-.986-.832-1.664C9.516 10.68 8.289 10 6 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664h10z"/>
+                                        <path fill-rule="evenodd" d="M13.5 5a.5.5 0 0 1 .5.5V6h.5a.5.5 0 0 1 0 1H14v.5a.5.5 0 0 1-1 0V7h-.5a.5.5 0 0 1 0-1h.5V5.5a.5.5 0 0 1 .5-.5z"/>
+                                    </svg>
+                                    Create Staff Account
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-grid">
+                                <a href="{% url 'staff_list' %}" type="button" class="btn btn-outline-primary btn-lg">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-list-ul me-2" viewBox="0 0 16 16">
+                                        <path fill-rule="evenodd" d="M5 11.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5zm-3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm0 4a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm0 4a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/>
+                                    </svg>
+                                    View Staff List
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-grid">
+                                <button type="button" class="btn btn-outline-success btn-lg">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-people-fill me-2" viewBox="0 0 16 16">
+                                        <path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1H7zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+                                        <path fill-rule="evenodd" d="M5.216 14A2.238 2.238 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.325 6.325 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1h4.216z"/>
+                                        <path d="M4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/>
+                                    </svg>
+                                    <span class="blinking-dot me-1"></span>
+                                    Online Staff
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-grid">
+                                <button type="button" class="btn btn-outline-warning btn-lg">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-graph-up-arrow me-2" viewBox="0 0 16 16">
+                                        <path fill-rule="evenodd" d="M0 0h1v15h15v1H0V0Zm10 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-1 0V4.9l-3.613 4.417a.5.5 0 0 1-.74.037L7.06 6.767l-3.656 5.027a.5.5 0 0 1-.808-.588l4-5.5a.5.5 0 0 1 .758-.06l2.609 2.61L13.445 4H10.5a.5.5 0 0 1-.5-.5Z"/>
+                                    </svg>
+                                    Performance Reports
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-light border-0">
+                    <h5 class="mb-0 fw-semibold">System Status</h5>
+                </div>
+                <div class="card-body">
+                    <div class="list-group list-group-flush">
+                        <div class="list-group-item d-flex justify-content-between align-items-center border-0 px-0">
+                            <div class="d-flex align-items-center">
+                                <span class="blinking-dot me-2"></span>
+                                <span class="fw-medium">Server Status</span>
+                            </div>
+                            <span class="badge bg-success">Online</span>
+                        </div>
+                        <div class="list-group-item d-flex justify-content-between align-items-center border-0 px-0">
+                            <div class="d-flex align-items-center">
+                                <span class="blinking-dot me-2"></span>
+                                <span class="fw-medium">Database</span>
+                            </div>
+                            <span class="badge bg-success">Connected</span>
+                        </div>
+                        <div class="list-group-item d-flex justify-content-between align-items-center border-0 px-0">
+                            <div class="d-flex align-items-center">
+                                <div class="avatar avatar-xs avatar-circle bg-warning me-2">
+                                    <span class="avatar-initials">!</span>
+                                </div>
+                                <span class="fw-medium">Backup Status</span>
+                            </div>
+                            <span class="badge bg-warning">Pending</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Department Management & Staff Analytics -->
+    <div class="row mb-4">
+        <div class="col-md-6 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-light border-0">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0 fw-semibold">Department Overview</h5>
+                        <button type="button" class="btn btn-ghost-secondary btn-sm">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-gear" viewBox="0 0 16 16">
+                                <path d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492zM5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0z"/>
+                                <path d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52l-.094-.319zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873 1.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.184l-.291-.159a1.873 1.873 0 0 0-2.693 1.116l-.094.318c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.291A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115l.094-.319z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="text-center p-3 border rounded">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-briefcase text-primary mb-2" viewBox="0 0 16 16">
+                                    <path d="M6.5 1A1.5 1.5 0 0 0 5 2.5V3H1.5A1.5 1.5 0 0 0 0 4.5v8A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 14.5 3H11v-.5A1.5 1.5 0 0 0 9.5 1h-3zm0 1h3a.5.5 0 0 1 .5.5V3H6v-.5a.5.5 0 0 1 .5-.5zm1.886 6.914L15 7.151V12.5a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5V7.15l6.614 1.764a1.5 1.5 0 0 0 .772 0zM1.5 4h13a.5.5 0 0 1 .5.5v1.616L8.129 7.948a.5.5 0 0 1-.258 0L1 6.116V4.5a.5.5 0 0 1 .5-.5z"/>
+                                </svg>
+                                <div class="h5 mb-1">Sales</div>
+                                <div class="text-muted">45 Members</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="text-center p-3 border rounded">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-tools text-success mb-2" viewBox="0 0 16 16">
+                                    <path d="M1 0 0 1l2.2 3.081a1 1 0 0 0 .815.419h.07a1 1 0 0 1 .708.293L2.434 6.152a.5.5 0 0 0 .708.708L4.5 5.5a1 1 0 0 1 .293-.707l.914-.914A6.004 6.004 0 0 1 8 2c1.5 0 2.896.542 3.965 1.442l-2.129 2.129a.5.5 0 0 0 .708.708l2.129-2.129A6.004 6.004 0 0 1 14 8c0 1.5-.542 2.896-1.442 3.965l-2.129-2.129a.5.5 0 0 0-.708.708l2.129 2.129A6.004 6.004 0 0 1 8 14c-1.5 0-2.896-.542-3.965-1.442l2.129-2.129a.5.5 0 0 0-.708-.708L3.327 12.85A6.004 6.004 0 0 1 2 8c0-1.5.542-2.896 1.442-3.965l2.129 2.129a.5.5 0 0 0 .708-.708L4.15 3.327A6.004 6.004 0 0 1 8 2c1.5 0 2.896.542 3.965 1.442l-2.129 2.129a.5.5 0 0 0 .708.708l2.129-2.129A6.004 6.004 0 0 1 14 8c0 1.5-.542 2.896-1.442 3.965l-2.129-2.129a.5.5 0 0 0-.708.708l2.129 2.129A6.004 6.004 0 0 1 8 14c-1.5 0-2.896-.542-3.965-1.442l2.129-2.129a.5.5 0 0 0-.708-.708L3.327 12.85z"/>
+                                </svg>
+                                <div class="h5 mb-1">Technical</div>
+                                <div class="text-muted">32 Members</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="text-center p-3 border rounded">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-headset text-warning mb-2" viewBox="0 0 16 16">
+                                    <path d="M8 1a5 5 0 0 0-5 5v1h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a6 6 0 1 1 12 0v6a2.5 2.5 0 0 1-2.5 2.5H9.366a1 1 0 0 1-.866-.5l-1.732-3A1 1 0 0 1 7.634 9H8a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h.366l1.732 3c.096.165.259.26.434.26H11.5A1.5 1.5 0 0 0 13 11.5V6a5 5 0 0 0-5-5z"/>
+                                </svg>
+                                <div class="h5 mb-1">Support</div>
+                                <div class="text-muted">28 Members</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="text-center p-3 border rounded">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-clipboard-data text-info mb-2" viewBox="0 0 16 16">
+                                    <path d="M4 11a1 1 0 1 1 2 0v1a1 1 0 1 1-2 0v-1zm6-4a1 1 0 1 1 2 0v5a1 1 0 1 1-2 0V7zM7 9a1 1 0 0 1 2 0v3a1 1 0 1 1-2 0V9z"/>
+                                    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+                                    <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+                                </svg>
+                                <div class="h5 mb-1">Admin</div>
+                                <div class="text-muted">42 Members</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-light border-0">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0 fw-semibold">Staff Analytics</h5>
+                        <select class="form-select form-select-sm" style="width: auto;">
+                            <option>This Week</option>
+                            <option>This Month</option>
+                            <option>This Quarter</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="text-muted">Average Performance</span>
+                                <span class="fw-semibold">92.3%</span>
+                            </div>
+                            <div class="progress" style="height: 8px;">
+                                <div class="progress-bar bg-success" role="progressbar" style="width: 92%"></div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="text-muted">Task Completion Rate</span>
+                                <span class="fw-semibold">87.5%</span>
+                            </div>
+                            <div class="progress" style="height: 8px;">
+                                <div class="progress-bar bg-primary" role="progressbar" style="width: 87%"></div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="text-muted">Attendance Rate</span>
+                                <span class="fw-semibold">95.2%</span>
+                            </div>
+                            <div class="progress" style="height: 8px;">
+                                <div class="progress-bar bg-info" role="progressbar" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="text-muted">Training Completion</span>
+                                <span class="fw-semibold">73.8%</span>
+                            </div>
+                            <div class="progress" style="height: 8px;">
+                                <div class="progress-bar bg-warning" role="progressbar" style="width: 74%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Attendance Management & Leave Requests -->
+    <div class="row mb-4">
+        <div class="col-md-8 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-light border-0">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0 fw-semibold">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-calendar-check me-2 text-primary" viewBox="0 0 16 16">
+                                <path d="M10.854 7.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 9.793l2.646-2.647a.5.5 0 0 1 .708 0z"/>
+                                <path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5zM1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4H1z"/>
+                            </svg>
+                            Attendance Management
+                        </h5>
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-outline-primary btn-sm">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-calendar-event" viewBox="0 0 16 16">
+                                    <path d="M11 6.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1z"/>
+                                    <path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5zM1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4H1z"/>
+                                </svg>
+                                View Calendar
+                            </button>
+                            <button type="button" class="btn btn-primary btn-sm">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus" viewBox="0 0 16 16">
+                                    <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z"/>
+                                </svg>
+                                Mark Attendance
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-nowrap table-align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Present</th>
+                                    <th>Late</th>
+                                    <th>Absent</th>
+                                    <th>Percentage</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="fw-medium">Today</td>
+                                    <td><span class="badge bg-success">132</span></td>
+                                    <td><span class="badge bg-warning">8</span></td>
+                                    <td><span class="badge bg-danger">7</span></td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="me-2">89.8%</span>
+                                            <div class="progress flex-grow-1" style="height: 6px; width: 60px;">
+                                                <div class="progress-bar bg-success" style="width: 89.8%"></div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-medium">Yesterday</td>
+                                    <td><span class="badge bg-success">138</span></td>
+                                    <td><span class="badge bg-warning">5</span></td>
+                                    <td><span class="badge bg-danger">4</span></td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="me-2">93.9%</span>
+                                            <div class="progress flex-grow-1" style="height: 6px; width: 60px;">
+                                                <div class="progress-bar bg-success" style="width: 93.9%"></div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-medium">Mon, Dec 11</td>
+                                    <td><span class="badge bg-success">141</span></td>
+                                    <td><span class="badge bg-warning">3</span></td>
+                                    <td><span class="badge bg-danger">3</span></td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <span class="me-2">95.9%</span>
+                                            <div class="progress flex-grow-1" style="height: 6px; width: 60px;">
+                                                <div class="progress-bar bg-success" style="width: 95.9%"></div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-light border-0">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0 fw-semibold">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-clock me-2 text-warning" viewBox="0 0 16 16">
+                                <path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71V3.5z"/>
+                                <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0z"/>
+                            </svg>
+                            Leave Requests
+                        </h5>
+                        <span class="badge bg-warning">7 Pending</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="list-group list-group-flush">
+                        <div class="list-group-item d-flex align-items-start border-0 px-0 py-2">
+                            <div class="avatar avatar-xs avatar-circle bg-primary me-2">
+                                <span class="avatar-initials">SJ</span>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="fw-medium" style="font-size: 0.85rem;">Sarah Johnson</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">Sick Leave - 2 days</div>
+                                <div class="text-muted" style="font-size: 0.7rem;">Dec 15-16, 2023</div>
+                            </div>
+                            <div class="dropdown">
+                                <button class="btn btn-ghost-secondary btn-sm" data-bs-toggle="dropdown">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-three-dots" viewBox="0 0 16 16">
+                                        <path d="M3 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/>
+                                    </svg>
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li><a class="dropdown-item text-success" href="#">Approve</a></li>
+                                    <li><a class="dropdown-item text-danger" href="#">Reject</a></li>
+                                    <li><a class="dropdown-item" href="#">View Details</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="list-group-item d-flex align-items-start border-0 px-0 py-2">
+                            <div class="avatar avatar-xs avatar-circle bg-success me-2">
+                                <span class="avatar-initials">MC</span>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="fw-medium" style="font-size: 0.85rem;">Michael Chen</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">Annual Leave - 5 days</div>
+                                <div class="text-muted" style="font-size: 0.7rem;">Dec 20-24, 2023</div>
+                            </div>
+                            <div class="dropdown">
+                                <button class="btn btn-ghost-secondary btn-sm" data-bs-toggle="dropdown">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-three-dots" viewBox="0 0 16 16">
+                                        <path d="M3 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/>
+                                    </svg>
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li><a class="dropdown-item text-success" href="#">Approve</a></li>
+                                    <li><a class="dropdown-item text-danger" href="#">Reject</a></li>
+                                    <li><a class="dropdown-item" href="#">View Details</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="list-group-item d-flex align-items-start border-0 px-0 py-2">
+                            <div class="avatar avatar-xs avatar-circle bg-warning me-2">
+                                <span class="avatar-initials">ER</span>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="fw-medium" style="font-size: 0.85rem;">Emma Rodriguez</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">Personal Leave - 1 day</div>
+                                <div class="text-muted" style="font-size: 0.7rem;">Dec 18, 2023</div>
+                            </div>
+                            <div class="dropdown">
+                                <button class="btn btn-ghost-secondary btn-sm" data-bs-toggle="dropdown">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-three-dots" viewBox="0 0 16 16">
+                                        <path d="M3 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/>
+                                    </svg>
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li><a class="dropdown-item text-success" href="#">Approve</a></li>
+                                    <li><a class="dropdown-item text-danger" href="#">Reject</a></li>
+                                    <li><a class="dropdown-item" href="#">View Details</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="border-top pt-3 mt-3">
+                        <button type="button" class="btn btn-outline-warning btn-sm w-100">View All Requests</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Training & Payroll Management -->
+    <div class="row mb-4">
+        <div class="col-md-6 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-light border-0">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0 fw-semibold">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-book me-2 text-info" viewBox="0 0 16 16">
+                                <path d="M1 2.828c.885-.37 2.154-.769 3.388-.893 1.33-.134 2.458.063 3.112.752v9.746c-.935-.53-2.12-.603-3.213-.493-1.18.12-2.37.461-3.287.811V2.828zm7.5-.141c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.923c-.918-.35-2.107-.692-3.287-.81-1.094-.111-2.278-.039-3.213.492V2.687zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783z"/>
+                            </svg>
+                            Training Programs
+                        </h5>
+                        <button type="button" class="btn btn-outline-info btn-sm">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus" viewBox="0 0 16 16">
+                                <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z"/>
+                            </svg>
+                            New Program
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="list-group list-group-flush">
+                        <div class="list-group-item d-flex align-items-center border-0 px-0 py-3">
+                            <div class="avatar avatar-sm avatar-circle bg-info me-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-laptop text-white" viewBox="0 0 16 16">
+                                    <path d="M13.5 3a.5.5 0 0 1 .5.5V11H2V3.5a.5.5 0 0 1 .5-.5h11zm-11-1A1.5 1.5 0 0 0 1 3.5V12h14V3.5A1.5 1.5 0 0 0 13.5 2h-11zM0 12.5h16a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 12.5z"/>
+                                </svg>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="fw-medium">Digital Marketing Mastery</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">32 enrolled • 8 completed</div>
+                                <div class="progress mt-2" style="height: 4px;">
+                                    <div class="progress-bar bg-info" style="width: 25%"></div>
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <div class="text-muted" style="font-size: 0.75rem;">25% Complete</div>
+                            </div>
+                        </div>
+                        <div class="list-group-item d-flex align-items-center border-0 px-0 py-3">
+                            <div class="avatar avatar-sm avatar-circle bg-success me-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-shield-check text-white" viewBox="0 0 16 16">
+                                    <path d="M5.338 1.59a61.44 61.44 0 0 0-2.837.856.481.481 0 0 0-.328.39c-.554 4.157.726 7.19 2.253 9.188a10.725 10.725 0 0 0 2.287 2.233c.346.244.652.42.893.533.12.057.218.095.293.118a.55.55 0 0 0 .101.025.615.615 0 0 0 .1-.025c.076-.023.174-.061.294-.118.24-.113.547-.29.893-.533a10.726 10.726 0 0 0 2.287-2.233c1.527-1.997 2.807-5.031 2.253-9.188a.48.48 0 0 0-.328-.39c-.651-.213-1.75-.56-2.837-.855C9.552 1.29 8.531 1.067 8 1.067c-.53 0-1.552.223-2.662.524zM5.072.56C6.157.265 7.31 0 8 0s1.843.265 2.928.56c1.11.3 2.229.655 2.887.87a1.54 1.54 0 0 1 1.044 1.262c.596 4.477-.787 7.795-2.465 9.99a11.775 11.775 0 0 1-2.517 2.453 7.159 7.159 0 0 1-1.048.625c-.28.132-.581.24-.829.24s-.548-.108-.829-.24a7.158 7.158 0 0 1-1.048-.625 11.777 11.777 0 0 1-2.517-2.453C1.928 10.487.545 7.169 1.141 2.692A1.54 1.54 0 0 1 2.185 1.43 62.456 62.456 0 0 1 5.072.56z"/>
+                                    <path d="M10.854 5.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 7.793l2.646-2.647a.5.5 0 0 1 .708 0z"/>
+                                </svg>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="fw-medium">Cybersecurity Fundamentals</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">28 enrolled • 28 completed</div>
+                                <div class="progress mt-2" style="height: 4px;">
+                                    <div class="progress-bar bg-success" style="width: 100%"></div>
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <div class="text-success" style="font-size: 0.75rem;">100% Complete</div>
+                            </div>
+                        </div>
+                        <div class="list-group-item d-flex align-items-center border-0 px-0 py-3">
+                            <div class="avatar avatar-sm avatar-circle bg-warning me-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-people text-white" viewBox="0 0 16 16">
+                                    <path d="M15 14s1 0 1-1-1-4-5-4-5 3-5 4 1 1 1 1h8zm-7.978-1A.261.261 0 0 1 7 12.996c.001-.264.167-1.03.76-1.72C8.312 10.629 9.282 10 11 10c1.717 0 2.687.63 3.24 1.276.593.69.758 1.457.76 1.72l-.008.002a.274.274 0 0 1-.014.002H7.022zM11 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm3-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM6.936 9.28a5.88 5.88 0 0 0-1.23-.247A7.35 7.35 0 0 0 5 9c-4 0-5 3-5 4 0 .667.333 1 1 1h4.216A2.238 2.238 0 0 1 5 13c0-1.01.377-2.042 1.09-2.904.243-.294.526-.569.846-.816zM4.92 10A5.493 5.493 0 0 0 4 13H1c0-.26.164-1.03.76-1.724.545-.636 1.492-1.256 3.16-1.275zM1.5 5.5a3 3 0 1 1 6 0 3 3 0 0 1-6 0zm3-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/>
+                                </svg>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="fw-medium">Leadership Development</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">15 enrolled • 9 completed</div>
+                                <div class="progress mt-2" style="height: 4px;">
+                                    <div class="progress-bar bg-warning" style="width: 60%"></div>
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <div class="text-muted" style="font-size: 0.75rem;">60% Complete</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-light border-0">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0 fw-semibold">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-cash-stack me-2 text-success" viewBox="0 0 16 16">
+                                <path d="M1 3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1H1zm7 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/>
+                                <path d="M0 5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V5zm3 0a2 2 0 0 1-2 2v4a2 2 0 0 1 2 2h10a2 2 0 0 1 2-2V7a2 2 0 0 1-2-2H3z"/>
+                            </svg>
+                            Payroll Overview
+                        </h5>
+                        <select class="form-select form-select-sm" style="width: auto;">
+                            <option>December 2023</option>
+                            <option>November 2023</option>
+                            <option>October 2023</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3 mb-4">
+                        <div class="col-6">
+                            <div class="text-center p-3 border rounded">
+                                <div class="h4 mb-1 text-success">$2.4M</div>
+                                <div class="text-muted">Total Payroll</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="text-center p-3 border rounded">
+                                <div class="h4 mb-1 text-primary">$16.3K</div>
+                                <div class="text-muted">Average Salary</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="list-group list-group-flush">
+                        <div class="list-group-item d-flex justify-content-between align-items-center border-0 px-0">
+                            <div>
+                                <div class="fw-medium">Salaries Processed</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">147 employees</div>
+                            </div>
+                            <span class="badge bg-success">100%</span>
+                        </div>
+                        <div class="list-group-item d-flex justify-content-between align-items-center border-0 px-0">
+                            <div>
+                                <div class="fw-medium">Overtime Hours</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">Total: 245 hours</div>
+                            </div>
+                            <span class="badge bg-warning">$7,350</span>
+                        </div>
+                        <div class="list-group-item d-flex justify-content-between align-items-center border-0 px-0">
+                            <div>
+                                <div class="fw-medium">Bonuses Paid</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">32 recipients</div>
+                            </div>
+                            <span class="badge bg-info">$48,500</span>
+                        </div>
+                        <div class="list-group-item d-flex justify-content-between align-items-center border-0 px-0">
+                            <div>
+                                <div class="fw-medium">Tax Deductions</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">Federal & State</div>
+                            </div>
+                            <span class="badge bg-secondary">$576K</span>
+                        </div>
+                    </div>
+                    <div class="border-top pt-3 mt-3">
+                        <button type="button" class="btn btn-outline-success btn-sm w-100">View Detailed Reports</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Online Staff & Top Performers -->
+    <div class="row mb-4">
+        <div class="col-md-6 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-light border-0">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0 fw-semibold">
+                            <span class="blinking-dot me-2"></span>
+                            Online Staff Members
+                        </h5>
+                        <span class="badge bg-success">24 Online</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="list-group list-group-flush">
+                        <div class="list-group-item d-flex align-items-center border-0 py-2 px-0">
+                            <div class="position-relative me-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-person-circle text-primary" viewBox="0 0 16 16">
+                                    <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>
+                                    <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z"/>
+                                </svg>
+                                <span class="position-absolute top-0 start-100 translate-middle p-1 bg-success border border-light rounded-circle">
+                                    <span class="visually-hidden">Online</span>
+                                </span>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="fw-medium" style="font-size: 0.85rem;">Sarah Johnson</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">Customer Service Manager</div>
+                            </div>
+                            <div class="text-end">
+                                <div class="text-muted" style="font-size: 0.7rem;">2h 15m</div>
+                            </div>
+                        </div>
+                        <div class="list-group-item d-flex align-items-center border-0 py-2 px-0">
+                            <div class="position-relative me-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-person-circle text-success" viewBox="0 0 16 16">
+                                    <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>
+                                    <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z"/>
+                                </svg>
+                                <span class="position-absolute top-0 start-100 translate-middle p-1 bg-success border border-light rounded-circle">
+                                    <span class="visually-hidden">Online</span>
+                                </span>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="fw-medium" style="font-size: 0.85rem;">Michael Chen</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">Technical Support Lead</div>
+                            </div>
+                            <div class="text-end">
+                                <div class="text-muted" style="font-size: 0.7rem;">45m</div>
+                            </div>
+                        </div>
+                        <div class="list-group-item d-flex align-items-center border-0 py-2 px-0">
+                            <div class="position-relative me-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-person-circle text-info" viewBox="0 0 16 16">
+                                    <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>
+                                    <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z"/>
+                                </svg>
+                                <span class="position-absolute top-0 start-100 translate-middle p-1 bg-success border border-light rounded-circle">
+                                    <span class="visually-hidden">Online</span>
+                                </span>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="fw-medium" style="font-size: 0.85rem;">Emma Rodriguez</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">Sales Executive</div>
+                            </div>
+                            <div class="text-end">
+                                <div class="text-muted" style="font-size: 0.7rem;">1h 30m</div>
+                            </div>
+                        </div>
+                        <div class="list-group-item d-flex align-items-center border-0 py-2 px-0">
+                            <div class="position-relative me-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-person-circle text-warning" viewBox="0 0 16 16">
+                                    <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>
+                                    <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z"/>
+                                </svg>
+                                <span class="position-absolute top-0 start-100 translate-middle p-1 bg-success border border-light rounded-circle">
+                                    <span class="visually-hidden">Online</span>
+                                </span>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="fw-medium" style="font-size: 0.85rem;">David Kumar</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">Operations Specialist</div>
+                            </div>
+                            <div class="text-end">
+                                <div class="text-muted" style="font-size: 0.7rem;">3h 45m</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="border-top pt-3 mt-3">
+                        <a href="#" class="btn btn-outline-primary btn-sm w-100">View All Online Staff</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-light border-0">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0 fw-semibold">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-trophy me-2 text-warning" viewBox="0 0 16 16">
+                                <path d="M2.5.5A.5.5 0 0 1 3 0h10a.5.5 0 0 1 .5.5c0 .538-.012 1.05-.034 1.536a3 3 0 1 1-1.133 5.89c-.79 1.865-1.878 2.777-2.833 3.011v2.173l1.425.356c.194.048.377.135.537.255L13.3 15.1a.5.5 0 0 1-.3.9H3a.5.5 0 0 1-.3-.9l1.838-1.379c.16-.12.343-.207.537-.255L6.5 13.11v-2.173c-.955-.234-2.043-1.146-2.833-3.012a3 3 0 1 1-1.132-5.89A33.076 33.076 0 0 1 2.5.5zm.099 2.54a2 2 0 0 0 .72 3.935c-.333-1.05-.588-2.346-.72-3.935zm10.083 3.935a2 2 0 0 0 .72-3.935c-.133 1.59-.388 2.885-.72 3.935z"/>
+                            </svg>
+                            Top Performers
+                        </h5>
+                        <span class="badge bg-warning">This Month</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="list-group list-group-flush">
+                        <div class="list-group-item d-flex align-items-center border-0 py-2 px-0">
+                            <div class="me-3">
+                                <div class="avatar avatar-sm avatar-circle bg-warning">
+                                    <span class="avatar-initials text-white fw-bold">1</span>
+                                </div>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="fw-medium" style="font-size: 0.85rem;">Alex Thompson</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">Sales Manager</div>
+                            </div>
+                            <div class="text-end">
+                                <div class="fw-semibold text-warning">98.5%</div>
+                                <div class="text-muted" style="font-size: 0.7rem;">Efficiency</div>
+                            </div>
+                        </div>
+                        <div class="list-group-item d-flex align-items-center border-0 py-2 px-0">
+                            <div class="me-3">
+                                <div class="avatar avatar-sm avatar-circle bg-secondary">
+                                    <span class="avatar-initials text-white fw-bold">2</span>
+                                </div>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="fw-medium" style="font-size: 0.85rem;">Lisa Wang</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">Customer Success</div>
+                            </div>
+                            <div class="text-end">
+                                <div class="fw-semibold text-success">96.2%</div>
+                                <div class="text-muted" style="font-size: 0.7rem;">Satisfaction</div>
+                            </div>
+                        </div>
+                        <div class="list-group-item d-flex align-items-center border-0 py-2 px-0">
+                            <div class="me-3">
+                                <div class="avatar avatar-sm avatar-circle bg-dark">
+                                    <span class="avatar-initials text-white fw-bold">3</span>
+                                </div>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="fw-medium" style="font-size: 0.85rem;">James Wilson</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">Technical Lead</div>
+                            </div>
+                            <div class="text-end">
+                                <div class="fw-semibold text-info">94.8%</div>
+                                <div class="text-muted" style="font-size: 0.7rem;">Quality Score</div>
+                            </div>
+                        </div>
+                        <div class="list-group-item d-flex align-items-center border-0 py-2 px-0">
+                            <div class="me-3">
+                                <div class="avatar avatar-sm avatar-circle bg-light border">
+                                    <span class="avatar-initials text-dark fw-bold">4</span>
+                                </div>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="fw-medium" style="font-size: 0.85rem;">Maria Garcia</div>
+                                <div class="text-muted" style="font-size: 0.75rem;">Project Coordinator</div>
+                            </div>
+                            <div class="text-end">
+                                <div class="fw-semibold text-primary">92.1%</div>
+                                <div class="text-muted" style="font-size: 0.7rem;">Delivery Rate</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="border-top pt-3 mt-3">
+                        <a href="#" class="btn btn-outline-warning btn-sm w-100">View Full Rankings</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activities -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-light border-0">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0 fw-semibold">Recent Staff Activities</h5>
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-ghost-secondary btn-sm">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-funnel" viewBox="0 0 16 16">
+                                    <path d="M1.5 1.5A.5.5 0 0 1 2 1h12a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.128.334L10 8.692V13.5a.5.5 0 0 1-.342.474l-3 1A.5.5 0 0 1 6 14.5V8.692L1.628 3.834A.5.5 0 0 1 1.5 3.5v-2zm1 .5v1.308l4.372 4.858A.5.5 0 0 1 7 8.5v5.306l2-.666V8.5a.5.5 0 0 1 .128-.334L13.5 3.308V2h-11z"/>
+                                </svg>
+                                Filter
+                            </button>
+                            <button type="button" class="btn btn-ghost-secondary btn-sm">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-clockwise" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2v1z"/>
+                                    <path d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466z"/>
+                                </svg>
+                                Refresh
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-nowrap table-align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Staff Member</th>
+                                    <th>Activity</th>
+                                    <th>Department</th>
+                                    <th>Time</th>
+                                    <th>Status</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="avatar avatar-xs avatar-circle bg-primary me-2">
+                                                <span class="avatar-initials">SJ</span>
+                                            </div>
+                                            <span class="fw-medium">Sarah Johnson</span>
+                                        </div>
+                                    </td>
+                                    <td>Completed customer support ticket #1247</td>
+                                    <td><span class="badge bg-soft-primary text-primary">Customer Service</span></td>
+                                    <td class="text-muted">2 minutes ago</td>
+                                    <td><span class="badge bg-success">Completed</span></td>
+                                    <td class="text-end">
+                                        <button type="button" class="btn btn-ghost-secondary btn-sm">View</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="avatar avatar-xs avatar-circle bg-success me-2">
+                                                <span class="avatar-initials">MC</span>
+                                            </div>
+                                            <span class="fw-medium">Michael Chen</span>
+                                        </div>
+                                    </td>
+                                    <td>Updated system documentation</td>
+                                    <td><span class="badge bg-soft-info text-info">Technical</span></td>
+                                    <td class="text-muted">15 minutes ago</td>
+                                    <td><span class="badge bg-success">Completed</span></td>
+                                    <td class="text-end">
+                                        <button type="button" class="btn btn-ghost-secondary btn-sm">View</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="avatar avatar-xs avatar-circle bg-warning me-2">
+                                                <span class="avatar-initials">ER</span>
+                                            </div>
+                                            <span class="fw-medium">Emma Rodriguez</span>
+                                        </div>
+                                    </td>
+                                    <td>Generated monthly sales report</td>
+                                    <td><span class="badge bg-soft-warning text-warning">Sales</span></td>
+                                    <td class="text-muted">1 hour ago</td>
+                                    <td><span class="badge bg-warning">In Progress</span></td>
+                                    <td class="text-end">
+                                        <button type="button" class="btn btn-ghost-secondary btn-sm">View</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

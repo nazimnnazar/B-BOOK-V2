@@ -1,0 +1,62 @@
+{% extends 'public-user-base/user-base-app.html' %}
+{% load static %}
+{% block content %} 
+<div class="content container-fluid">
+    <div class="row justify-content-lg-center">
+        <div class="col-lg-10">
+            {% include 'public_user_app/profile/profile-head.html' %}
+          <div class="row">
+            <div class="col-12">
+              <div class="card">
+                <div class="card-body">
+                  <h2 class="mb-4">Terms and Conditions</h2>
+                  
+                  <div class="mb-4">
+                    <h3>Company Information</h3>
+                    <p><strong>Company Name:</strong> TAL REALITY VENTURES LLP</p>
+                    <p><strong>Business Type:</strong> Real Estate</p>
+                  </div>
+
+                  <div class="mb-4">
+                    <h3>User Types and Roles</h3>
+                    <p>This platform serves the following user categories:</p>
+                    <ul>
+                      <li><strong>Agent:</strong> Licensed real estate professionals who facilitate property transactions</li>
+                      <li><strong>Seller:</strong> Property owners looking to sell their real estate</li>
+                      <li><strong>Buyer:</strong> Individuals or entities seeking to purchase real estate</li>
+                      <li><strong>Other:</strong> Additional stakeholders in real estate transactions</li>
+                    </ul>
+                  </div>
+
+                  <div class="mb-4">
+                    <h3>General Terms</h3>
+                    <p>By using this platform, you agree to comply with all applicable laws and regulations related to real estate transactions. TAL REALITY VENTURES LLP provides this platform as a service to facilitate connections between buyers, sellers, and real estate professionals.</p>
+                  </div>
+
+                  <div class="mb-4">
+                    <h3>User Responsibilities</h3>
+                    <ul>
+                      <li>Provide accurate and truthful information</li>
+                      <li>Comply with all local, state, and federal real estate laws</li>
+                      <li>Respect the rights and privacy of other users</li>
+                      <li>Use the platform only for legitimate real estate purposes</li>
+                    </ul>
+                  </div>
+
+                  <div class="mb-4">
+                    <h3>Limitation of Liability</h3>
+                    <p>TAL REALITY VENTURES LLP acts as a platform facilitator and is not responsible for the accuracy of listings, the conduct of users, or the outcome of real estate transactions conducted through this platform.</p>
+                  </div>
+
+                  <div class="mb-4">
+                    <h3>Contact Information</h3>
+                    <p>For questions regarding these terms and conditions, please contact TAL REALITY VENTURES LLP through the appropriate channels provided on this platform.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div> 
+    </div> 
+</div> 
+{% endblock %}

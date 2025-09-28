@@ -1,0 +1,51 @@
+<div class="row">
+    <!-- Country -->
+    <div class="col-sm-6 col-lg-2 mb-3">
+        <a class="card card-hover-shadow" href="{% url 'location_add' %}">
+            <div class="card-body text-center">
+                <h6 class="card-subtitle mb-2">Country</h6>
+                <h2 class="card-title text-inherit">{{country_count}}</h2>
+            </div>
+        </a>
+    </div>
+
+    <!-- State -->
+    <div class="col-sm-6 col-lg-2 mb-3">
+        <a class="card card-hover-shadow" href="{% url 'state_add' %}">
+            <div class="card-body text-center">
+                <h6 class="card-subtitle mb-2">State</h6>
+                <h2 class="card-title text-inherit">{{state_count}}</h2>
+            </div>
+        </a>
+    </div>
+
+    <!-- District -->
+    <div class="col-sm-6 col-lg-2 mb-3">
+        <a class="card card-hover-shadow" href="{% url 'district_add' %}">
+            <div class="card-body text-center">
+                <h6 class="card-subtitle mb-2">District</h6>
+                <h2 class="card-title text-inherit">{{districts_count}}</h2>
+            </div>
+        </a>
+    </div>
+
+    <!-- Taluk -->
+    <div class="col-sm-6 col-lg-2 mb-3">
+        <a class="card card-hover-shadow" href="{% url 'taluk_add' %}">
+            <div class="card-body text-center">
+                <h6 class="card-subtitle mb-2">Taluk</h6>
+                <h2 class="card-title text-inherit">{{taluks_count}}</h2>
+            </div>
+        </a>
+    </div>
+
+    <!-- Panchayat / Municipality / Corporation -->
+    <div class="col-sm-6 col-lg-2 mb-3">
+        <a class="card card-hover-shadow" href="{% url 'panchayat_add' %}">
+            <div class="card-body text-center">
+                <h6 class="card-subtitle mb-2">Panch/Muni/Corpo</h6>
+                <h2 class="card-title text-inherit">{{panchayats_count}}</h2>
+            </div>
+        </a>
+    </div>
+</div> 

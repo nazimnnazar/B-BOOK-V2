@@ -1,0 +1,127 @@
+{% extends 'public-user-base/user-base-app.html' %}
+{% block content %}  
+{% load static %}
+<br>
+<div class="container mt-2">
+    <div class="card">
+        <div class="card-header" style="font-size: 0.8rem;">
+            👋 Hey {{ user.public_profile.full_name }}, pick your property type
+        </div>
+        <div class="card-body">
+            {% include 'public_user_app/entries_list/property_types_select.html' %}
+        </div>
+    </div>
+</div> 
+<!-- <div class="container mt-2">
+    <div class="card">
+        <div class="card-header" style="font-size: 0.8rem;">
+            Search Land Property
+        </div>
+        <div class="card-body">
+            <div class="row g-1">
+                <div class="col-6">
+                    <div class="form-floating mb-2">
+                        <input type="text" class="form-control" id="searchProperty" placeholder="Search by property name">
+                        <label for="searchProperty">Search Property</label>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="form-floating mb-2">
+                        <input type="text" class="form-control" id="location" placeholder="Enter location">
+                        <label for="location">Location</label>
+                    </div>
+                </div> 
+            </div>
+        </div>
+    </div>
+</div> --> 
+<div class="container mt-4">
+    <div class="card shadow-xl border-0 ">
+        <div class="card-body bg-gradient"> 
+            <div class="table-responsive">
+                <table class="table custom-table mb-0">
+                    <thead>
+                        <tr>
+                            <th class="text-uppercase text-white">Sl</th> 
+                            <th class="text-uppercase text-white">Status</th>
+                            <th class="text-uppercase text-white">Price</th>
+                            <th class="text-uppercase text-white">Land Type</th>
+                            <th class="text-uppercase text-white">Date</th>
+                            <th class="text-uppercase text-white">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for land in page_obj %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>
+                                {% if land.approvals == 'VERIFICATION_PENDING' %}
+                                    <span class="badge bg-warning text-dark">{{ land.approvals_display }}</span>
+                                {% else %}
+                                    <span class="badge bg-success text-dark">{{ land.approvals_display }}</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ land.property_total_price|default:"❌" }}</td>
+                            <td>{{ land.land_category_type_display|default:"❌" }}</td>
+                            <td>{{ land.created_at|date:"d M Y" }}</td>
+                            <td>
+                                <div class="btn-group">
+                                    <a class="btn btn-outline-success btn-sm" href="{% url 'sell_propperty_land_details' land.id %}">
+                                        <i class="bi-eye"></i> View
+                                    </a>
+                                    <div class="btn-group">
+                                    <button type="button" class="btn btn-outline-secondary btn-sm dropdown-toggle" data-bs-toggle="dropdown"></button>
+                                        <ul class="dropdown-menu dropdown-menu-end">
+                                            <li><span class="dropdown-header">Options</span></li>
+                                            <li>
+                                                <a class="dropdown-item text-warning" href="{% url 'sell_propperty_land_edit' land.id %}">
+                                                    <i class="bi-pencil"></i> Edit
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item text-danger" href="#">
+                                                    <i class="bi-trash"></i> Delete
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </td> 
+                        </tr>
+                        {% endfor %} 
+                    </tbody>
+                </table>
+                <hr>
+                <!-- ✅ Pagination Controls -->
+                <nav aria-label="Page navigation">
+                    <ul class="pagination pagination-sm justify-content-center">
+                    {% if page_obj.has_previous %}
+                        <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a>
+                        </li>
+                    {% else %}
+                        <li class="page-item disabled"><span class="page-link">Previous</span></li>
+                    {% endif %}
+                
+                    {% for num in page_obj.paginator.page_range %}
+                        {% if page_obj.number == num %}
+                        <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                        {% else %}
+                        <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+                        {% endif %}
+                    {% endfor %}
+                
+                    {% if page_obj.has_next %}
+                        <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a>
+                        </li>
+                    {% else %}
+                        <li class="page-item disabled"><span class="page-link">Next</span></li>
+                    {% endif %}
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

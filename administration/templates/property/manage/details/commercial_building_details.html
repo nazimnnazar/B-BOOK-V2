@@ -1,0 +1,1063 @@
+{% extends 'base-operation/base.html' %}
+{% block content %}
+
+<div class="content container-fluid py-4">
+    <div class="row">
+        <div class="col-lg-12">
+            <!-- Card -->
+            <div class="card mb-3 mb-lg-5">
+                <!-- Header -->
+                <div class="card-header card-header-content-between">
+                    <h4 class="card-header-title">Media</h4>
+                </div> 
+                <!-- Body -->
+                <div class="card-body">
+                    <!-- Gallery -->
+                    <div id="fancyboxGallery" class="js-fancybox row justify-content-sm-center gx-3"> 
+                        {% for img in property_images %}
+                            {% if img %}
+                                <div class="col-6 col-sm-4 col-md-3 mb-3 mb-lg-5">
+                                    <!-- Card -->
+                                    <div class="card card-sm">
+                                        <img class="card-img-top img-fluid rounded" 
+                                             src="{{ img.url }}" 
+                                             alt="Property Image"
+                                             style="height: 200px; object-fit: cover;">
+                                        <div class="card-body p-2">
+                                            <div class="row text-center gx-0">
+                                                <div class="col">
+                                                    <a class="text-body" href="{{ img.url }}" 
+                                                       data-bs-toggle="tooltip" 
+                                                       data-bs-placement="top" 
+                                                       title="View" 
+                                                       data-fslightbox="gallery">
+                                                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye" viewBox="0 0 16 16">
+                                                            <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13 13 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5s3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5s-3.879-1.168-5.168-2.457A13 13 0 0 1 1.172 8z"/>
+                                                            <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0"/>
+                                                        </svg>
+                                                    </a>
+                                                </div>  
+                                            </div> 
+                                        </div> 
+                                    </div> 
+                                </div>
+                            {% endif %}
+                        {% endfor %} 
+                    </div>  
+                </div> 
+            </div>
+        </div>
+         
+        <div class="card mb-3 mb-lg-5">
+            <div class="card-header">
+                <h4 class="card-header-title">Property Advertising</h4>
+            </div>
+            <div class="card-body">
+                <div class="row g-3"> 
+                    <!-- Title -->
+                    <div class="col-6">
+                        <label class="form-label fw-semibold text-muted small">Title</label>
+                        <div class="fs-5 fw-bold text-dark">{{ residential_building.title|default:"-" }}</div>
+                    </div> 
+                    <!-- Indications -->
+                    <div class="col-6">
+                        <label class="form-label fw-semibold text-muted small">Indications</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {% for item in residential_building.indication.all %}
+                                <span class="badge bg-info me-1">{{ item }}</span>
+                            {% empty %}
+                                -
+                            {% endfor %}
+                        </div>
+                    </div>
+                        <!-- Description -->
+                        <div class="col-12">
+                        <label class="form-label fw-semibold text-muted small">Description</label>
+                        <div class="fs-5 fw-bold text-dark">{{ residential_building.description|default:"-" }}</div>
+                    </div>
+        
+                </div>
+            </div>
+        </div>
+        <div class="card mb-3 mb-lg-5">
+            <div class="card-header">
+                <h4 class="card-header-title">Commercial Building Details</h4>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <!-- residential_building Category -->
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Commercial Building Type</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {{ commercial_building.get_commercial_building_type_display }}
+                        </div>
+                    </div>
+                </div><br>
+                <div class="row g-3">
+                    <h5 class="text-decoration-underline">Office & Workspaces</h5>
+                    <!-- Office Rooms -->
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Office Rooms</label>
+                        <div class="fs-5 fw-bold text-dark">{{ commercial_building.office_rooms|default:"-" }}</div>
+                    </div>
+                    
+                    <!-- Conference Rooms -->
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Conference Rooms</label>
+                        <div class="fs-5 fw-bold text-dark">{{ commercial_building.conference_rooms|default:"-" }}</div>
+                    </div>
+                    
+                    <!-- Meeting Rooms -->
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Meeting Rooms</label>
+                        <div class="fs-5 fw-bold text-dark">{{ commercial_building.meeting_rooms|default:"-" }}</div>
+                    </div>
+                    
+                    <!-- Cafeteria Available -->
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Cafeteria Available</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {% if commercial_building.cafeteria_available %}✅{% else %}❌{% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- Reception Area -->
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Reception Area</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {% if commercial_building.reception_area %}✅{% else %}❌{% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- Storage Room -->
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Storage Room</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {% if commercial_building.storage_room %}✅{% else %}❌{% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- Break Out Area -->
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Break Out Area</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {% if commercial_building.break_out_area %}✅{% else %}❌{% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- Training Room -->
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Training Room</label>
+                        <div class="fs-5 fw-bold text-dark">{{ commercial_building.training_room|default:"-" }}</div>
+                    </div>
+                    
+                    <!-- Private Cabins -->
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Private Cabins</label>
+                        <div class="fs-5 fw-bold text-dark">{{ commercial_building.private_cabins|default:"-" }}</div>
+                    </div>
+                    
+                    <!-- Workstations -->
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Workstations</label>
+                        <div class="fs-5 fw-bold text-dark">{{ commercial_building.workstations|default:"-" }}</div>
+                    </div>
+                    
+                    <!-- Restroom Count -->
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Restroom Count</label>
+                        <div class="fs-5 fw-bold text-dark">{{ commercial_building.restroom_count|default:"-" }}</div>
+                    </div>
+                </div>
+                <div class="row g-3">
+                    <h5 class="text-decoration-underline">Hotels/Resorts</h5>
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Total Rooms</label>
+                        <div class="fs-5 fw-bold text-dark">{{ commercial_building.total_rooms|default:"-" }}</div>
+                    </div>
+                    
+                    <!-- Swimming Pool -->
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Swimming Pool</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {% if commercial_building.swimming_pool %}✅{% else %}❌{% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- Gym Fitness Center -->
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Gym Fitness Center</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {% if commercial_building.gym_fitness_center %}✅{% else %}❌{% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- Spa Wellness Center -->
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Spa Wellness Center</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {% if commercial_building.spa_wellness_center %}✅{% else %}❌{% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- Star Rating -->
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Star Rating</label>
+                        <div class="fs-5 fw-bold text-dark">{{ commercial_building.star_rating|default:"-" }}</div>
+                    </div>
+                    
+                    <!-- Room Service -->
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Room Service</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {% if commercial_building.room_service %}✅{% else %}❌{% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- Conference Facility -->
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Conference Facility</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {% if commercial_building.conference_facility %}✅{% else %}❌{% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- Laundry Service -->
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Laundry Service</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {% if commercial_building.laundry_service %}✅{% else %}❌{% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- Valet Parking -->
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Valet Parking</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {% if commercial_building.valet_parking %}✅{% else %}❌{% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- Airport Shuttle -->
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Airport Shuttle</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {% if commercial_building.airport_shuttle %}✅{% else %}❌{% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- Pets Allowed -->
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Pets Allowed</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {% if commercial_building.pets_allowed %}✅{% else %}❌{% endif %}
+                        </div>
+                    </div>
+                </div> 
+                <div class="row g-3">
+                    <h5 class="text-decoration-underline">Retail Spaces</h5>
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Total Shops</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {{ commercial_building.total_shops|default:"-" }}
+                        </div>
+                    </div>
+                </div> 
+                <div class="row g-3">
+                    <h5 class="text-decoration-underline">commercial building</h5>
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Total Floors</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {{ commercial_building.cb_total_floors }}
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Floor Number</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {{ commercial_building.cb_floor_number }}
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Building Age</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {{ commercial_building.cb_building_age }}
+                        </div>
+                    </div>
+                </div> 
+                <div class="row g-3">
+                    <h5 class="text-decoration-underline">Facilities & Amenities</h5>
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Has Parking</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {% if commercial_building.has_parking %}✅{% else %}❌{% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Elevator Available</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {% if commercial_building.elevator_available %}✅{% else %}❌{% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Has Security</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {% if commercial_building.has_security %}✅{% else %}❌{% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Power Backup</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {% if commercial_building.power_backup %}✅{% else %}❌{% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Fire Safety</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {% if commercial_building.fire_safety %}✅{% else %}❌{% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Internet Connectivity</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {% if commercial_building.internet_connectivity %}✅{% else %}❌{% endif %}
+                        </div>
+                    </div>
+                </div> 
+            </div>
+        </div>
+        
+        <div class="card mb-3 mb-lg-5">
+            <div class="card-header">
+                <h4 class="card-header-title">Price</h4>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Price Per Cent</label>
+                            <div class="fs-5 fw-bold text-dark">{{ residential_building.property_price_per_cent|default:"-" }}</div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Total Price</label>
+                            <div class="fs-5 fw-bold text-dark">{{ residential_building.property_total_price|default:"-" }}</div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Negotiable</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% if residential_building.property_price_negotiable %}
+                                    <span class="badge bg-success">Yes</span>
+                                {% elif residential_building.property_price_negotiable == False %}
+                                    <span class="badge bg-danger">No</span>
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-3 mb-lg-5">
+            <div class="card-header">
+                <h4 class="card-header-title">Measurement</h4>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Cent</label>
+                            <div class="fs-5 fw-bold text-dark">{{ residential_building.cent|default:"-" }}</div>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Acre</label>
+                            <div class="fs-5 fw-bold text-dark">{{ residential_building.acre|default:"-" }}</div>
+                        </div>
+                    </div> 
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Hectare</label>
+                            <div class="fs-5 fw-bold text-dark">{{ residential_building.hectare|default:"-" }}</div>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Ares</label>
+                            <div class="fs-5 fw-bold text-dark">{{ residential_building.ares|default:"-" }}</div>
+                        </div>
+                    </div> 
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Square Feet</label>
+                            <div class="fs-5 fw-bold text-dark">{{ residential_building.square_feet|default:"-" }}</div>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Square Meter</label>
+                            <div class="fs-5 fw-bold text-dark">{{ residential_building.square_meter|default:"-" }}</div>
+                        </div>
+                    </div> 
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Square Yard</label>
+                            <div class="fs-5 fw-bold text-dark">{{ residential_building.square_yard|default:"-" }}</div>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Square Mile</label>
+                            <div class="fs-5 fw-bold text-dark">{{ residential_building.square_mile|default:"-" }}</div>
+                        </div>
+                    </div> 
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Road Width (Feet)</label>
+                            <div class="fs-5 fw-bold text-dark">{{ residential_building.road_width_feet|default:"-" }}</div>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Road Width (Meter)</label>
+                            <div class="fs-5 fw-bold text-dark">{{ residential_building.road_width_meter|default:"-" }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-3 mb-lg-5">
+            <div class="card-header">
+                <h4 class="card-header-title">Address</h4>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">residential_building Name</label>
+                            <div class="fs-5 fw-bold text-dark">{{ residential_building.land_name|default:"-" }}</div>
+                        </div>
+                    </div>
+        
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Place</label>
+                            <div class="fs-5 fw-bold text-dark">{{ residential_building.place|default:"-" }}</div>
+                        </div>
+                    </div>
+        
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Post</label>
+                            <div class="fs-5 fw-bold text-dark">{{ residential_building.post|default:"-" }}</div>
+                        </div>
+                    </div>
+        
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Panchayat / Municipality / Corporation</label>
+                            <div class="fs-5 fw-bold text-dark">{{ residential_building.panchayat_or_municipality_or_corporation|default:"-" }}</div>
+                        </div>
+                    </div>
+        
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Taluk</label>
+                            <div class="fs-5 fw-bold text-dark">{{ residential_building.taluk|default:"-" }}</div>
+                        </div>
+                    </div>
+        
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Pincode</label>
+                            <div class="fs-5 fw-bold text-dark">{{ residential_building.pincode|default:"-" }}</div>
+                        </div>
+                    </div>
+        
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">District</label>
+                            <div class="fs-5 fw-bold text-dark">{{ residential_building.district|default:"-" }}</div>
+                        </div>
+                    </div>
+        
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">State</label>
+                            <div class="fs-5 fw-bold text-dark">{{ residential_building.state|default:"-" }}</div>
+                        </div>
+                    </div>
+        
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Country</label>
+                            <div class="fs-5 fw-bold text-dark">{{ residential_building.country|default:"-" }}</div>
+                        </div>
+                    </div>
+        
+                    <div class="col-lg-4 col-md-6 col-sm-12">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Address</label>
+                            <div class="fs-5 fw-bold text-dark">{{ residential_building.address|default:"-" }}</div>
+                        </div>
+                    </div>
+        
+                    <div class="col-lg-4 col-md-6 col-sm-12">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Landmark</label>
+                            <div class="fs-5 fw-bold text-dark">{{ residential_building.landmark|default:"-" }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card mb-3 mb-lg-5">
+            <div class="card-header">
+                <h4 class="card-header-title">Nearby - Bus Stops</h4>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    {% if residential_building.nearest_bus_stop_name_1 or residential_building.nearest_bus_km_1 %}
+                    <div class="col-lg-4 col-md-6 col-sm-12">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Bus Stop 1</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {{ residential_building.nearest_bus_stop_name_1|default:"-" }}
+                                {% if residential_building.nearest_bus_km_1 %}
+                                    <span class="text-muted small">({{ residential_building.nearest_bus_km_1 }} km)</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+        
+                    {% if residential_building.nearest_bus_stop_name_2 or residential_building.nearest_bus_km_2 %}
+                    <div class="col-lg-4 col-md-6 col-sm-12">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Bus Stop 2</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {{ residential_building.nearest_bus_stop_name_2|default:"-" }}
+                                {% if residential_building.nearest_bus_km_2 %}
+                                    <span class="text-muted small">({{ residential_building.nearest_bus_km_2 }} km)</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+        
+                    {% if residential_building.nearest_bus_stop_name_3 or residential_building.nearest_bus_km_3 %}
+                    <div class="col-lg-4 col-md-6 col-sm-12">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Bus Stop 3</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {{ residential_building.nearest_bus_stop_name_3|default:"-" }}
+                                {% if residential_building.nearest_bus_km_3 %}
+                                    <span class="text-muted small">({{ residential_building.nearest_bus_km_3 }} km)</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="card mb-3 mb-lg-5">
+            <div class="card-header">
+                <h4 class="card-header-title">Nearby - Towns</h4>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    {% if residential_building.town_name_1 or residential_building.town_name_km_1 %}
+                    <div class="col-lg-4 col-md-6 col-sm-12">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Town 1</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {{ residential_building.town_name_1|default:"-" }}
+                                {% if residential_building.town_name_km_1 %}
+                                    <span class="text-muted small">({{ residential_building.town_name_km_1 }} km)</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+        
+                    {% if residential_building.town_name_2 or residential_building.town_name_km_2 %}
+                    <div class="col-lg-4 col-md-6 col-sm-12">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Town 2</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {{ residential_building.town_name_2|default:"-" }}
+                                {% if residential_building.town_name_km_2 %}
+                                    <span class="text-muted small">({{ residential_building.town_name_km_2 }} km)</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+        
+                    {% if residential_building.town_name_3 or residential_building.town_name_km_3 %}
+                    <div class="col-lg-4 col-md-6 col-sm-12">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Town 3</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {{ residential_building.town_name_3|default:"-" }}
+                                {% if residential_building.town_name_km_3 %}
+                                    <span class="text-muted small">({{ residential_building.town_name_km_3 }} km)</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="card mb-3 mb-lg-5">
+            <div class="card-header">
+                <h4 class="card-header-title">Amenities within Radius</h4>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+        
+                    {% if residential_building.within_2_km_radius.all %}
+                    <div class="col-4">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Within 2 KM</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% for amenity in residential_building.within_2_km_radius.all %}
+                                    <span class="badge bg-primary me-1">{{ amenity }}</span>
+                                {% empty %}
+                                    -
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+        
+                    {% if residential_building.within_5_km_radius.all %}
+                    <div class="col-4">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Within 5 KM</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% for amenity in residential_building.within_5_km_radius.all %}
+                                    <span class="badge bg-success me-1">{{ amenity }}</span>
+                                {% empty %}
+                                    -
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+        
+                    {% if residential_building.within_10_km_radius.all %}
+                    <div class="col-4">
+                        <div class="form-group">
+                            <label class="form-label fw-semibold text-muted small">Within 10 KM</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% for amenity in residential_building.within_10_km_radius.all %}
+                                    <span class="badge bg-warning text-dark me-1">{{ amenity }}</span>
+                                {% empty %}
+                                    -
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+        
+                </div>
+            </div>
+        </div>
+        <div class="card mb-3 mb-lg-5">
+            <div class="card-header">
+                <h4 class="card-header-title">Property More Details</h4>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+        
+                    <!-- Ward Info -->
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Ward Name</label>
+                        <div class="fs-5 fw-bold text-dark">{{ residential_building.ward_name|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Ward No</label>
+                        <div class="fs-5 fw-bold text-dark">{{ residential_building.ward_no|default:"-" }}</div>
+                    </div>
+        
+                    <!-- Town Info -->
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Town From</label>
+                        <div class="fs-5 fw-bold text-dark">{{ residential_building.town_form|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Town To</label>
+                        <div class="fs-5 fw-bold text-dark">{{ residential_building.town_to|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Town Name</label>
+                        <div class="fs-5 fw-bold text-dark">{{ residential_building.town_name|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Town Radius</label>
+                        <div class="fs-5 fw-bold text-dark">{{ residential_building.town_radius|default:"-" }}</div>
+                    </div>
+        
+                    <!-- Water Source -->
+                    <div class="col-lg-4 col-md-6 col-sm-12">
+                        <label class="form-label fw-semibold text-muted small">Water Source</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {% for source in residential_building.water_source.all %}
+                                <span class="badge bg-info text-dark me-1">{{ source }}</span>
+                            {% empty %}
+                                -
+                            {% endfor %}
+                        </div>
+                    </div>
+        
+                    <!-- Electricity Source -->
+                    <div class="col-lg-4 col-md-6 col-sm-12">
+                        <label class="form-label fw-semibold text-muted small">Electricity Source</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {% for source in residential_building.electricity_source.all %}
+                                <span class="badge bg-warning text-dark me-1">{{ source }}</span>
+                            {% empty %}
+                                -
+                            {% endfor %}
+                        </div>
+                    </div>
+        
+                    <!-- View Point -->
+                    <div class="col-lg-4 col-md-6 col-sm-12">
+                        <label class="form-label fw-semibold text-muted small">View Point</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {% for view in residential_building.view_point.all %}
+                                <span class="badge bg-success me-1">{{ view }}</span>
+                            {% empty %}
+                                -
+                            {% endfor %}
+                        </div>
+                    </div>
+        
+                    <!-- View Details -->
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">View Distance</label>
+                        <div class="fs-5 fw-bold text-dark">{{ residential_building.view_distance|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">View Radius</label>
+                        <div class="fs-5 fw-bold text-dark">{{ residential_building.view_radius|default:"-" }}</div>
+                    </div>
+        
+                    <!-- Boolean Options -->
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Ready for Part Sale</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {% if residential_building.ready_for_part_sale %}✅{% else %}❌{% endif %}
+                        </div>
+                    </div>
+        
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Exchange Cash Part</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {% if residential_building.exchange_cash_part %}✅{% else %}❌{% endif %}
+                        </div>
+                    </div>
+        
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Exchange Property Part</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {% if residential_building.exchange_property_part %}✅{% else %}❌{% endif %}
+                        </div>
+                    </div>
+        
+                    <!-- Other Info -->
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Upcoming Project Name</label>
+                        <div class="fs-5 fw-bold text-dark">{{ residential_building.upcomming_project_name|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Current Sources of Income</label>
+                        <div class="fs-5 fw-bold text-dark">{{ residential_building.current_sources_of_income|default:"-" }}</div>
+                    </div>
+        
+                    <!-- Types of Soil -->
+                    <div class="col-lg-6 col-md-6 col-sm-12">
+                        <label class="form-label fw-semibold text-muted small">Types of Soil</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {% for soil in residential_building.types_of_soil.all %}
+                                <span class="badge bg-secondary me-1">{{ soil }}</span>
+                            {% empty %}
+                                -
+                            {% endfor %}
+                        </div>
+                    </div>
+        
+                </div>
+            </div>
+        </div>
+        <div class="card mb-3 mb-lg-5">
+            <div class="card-header">
+                <h4 class="card-header-title">Owner Details</h4>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+        
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Full Name</label>
+                        <div class="fs-5 fw-bold text-dark">{{ residential_building.owner_full_name|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Phone</label>
+                        <div class="fs-5 fw-bold text-dark">{{ residential_building.owner_phone|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">WhatsApp Number</label>
+                        <div class="fs-5 fw-bold text-dark">{{ residential_building.owner_whatsapp_number|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Email</label>
+                        <div class="fs-5 fw-bold text-dark">{{ residential_building.owner_email|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-4 col-md-6 col-sm-12">
+                        <label class="form-label fw-semibold text-muted small">Address</label>
+                        <div class="fs-5 fw-bold text-dark">{{ residential_building.owner_address|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-4 col-md-6 col-sm-12">
+                        <label class="form-label fw-semibold text-muted small">Home Name</label>
+                        <div class="fs-5 fw-bold text-dark">{{ residential_building.owner_home_name|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-4 col-md-6 col-sm-12">
+                        <label class="form-label fw-semibold text-muted small">Place</label>
+                        <div class="fs-5 fw-bold text-dark">{{ residential_building.owner_place|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Post</label>
+                        <div class="fs-5 fw-bold text-dark">{{ residential_building.owner_post|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-5 col-md-8 col-sm-12">
+                        <label class="form-label fw-semibold text-muted small">Panchayat / Municipality / Corporation</label>
+                        <div class="fs-5 fw-bold text-dark">{{ residential_building.owner_panchayat_or_municipality_or_corporation|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Taluk</label>
+                        <div class="fs-5 fw-bold text-dark">{{ residential_building.owner_taluk|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-3 col-md-6 col-sm-12">
+                        <label class="form-label fw-semibold text-muted small">District</label>
+                        <div class="fs-5 fw-bold text-dark">{{ residential_building.owner_district|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">State</label>
+                        <div class="fs-5 fw-bold text-dark">{{ residential_building.owner_state|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Country</label>
+                        <div class="fs-5 fw-bold text-dark">{{ residential_building.owner_country|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-3 col-md-6 col-sm-12">
+                        <label class="form-label fw-semibold text-muted small">Location</label>
+                        <div class="fs-5 fw-bold text-dark">{{ residential_building.owner_location|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-3 col-md-6 col-sm-12">
+                        <label class="form-label fw-semibold text-muted small">Via</label>
+                        <div class="fs-5 fw-bold text-dark">{{ residential_building.owner_via|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Pincode</label>
+                        <div class="fs-5 fw-bold text-dark">{{ residential_building.owner_pincode|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-4 col-md-6 col-sm-12">
+                        <label class="form-label fw-semibold text-muted small">Authorized/Delegated Name</label>
+                        <div class="fs-5 fw-bold text-dark">{{ residential_building.owner_authorized_delegated_name|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-4 col-md-6 col-sm-12">
+                        <label class="form-label fw-semibold text-muted small">Authorized/Delegated Contact Number</label>
+                        <div class="fs-5 fw-bold text-dark">{{ residential_building.owner_authorized_delegated_contact_number|default:"-" }}</div>
+                    </div>
+        
+                </div>
+            </div>
+        </div>
+        <div class="card mb-3 mb-lg-5">
+            <div class="card-header">
+                <h4 class="card-header-title">Property Location</h4>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+        
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Latitude</label>
+                        <div class="fs-5 fw-bold text-dark">{{ residential_building.latitude|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Longitude</label>
+                        <div class="fs-5 fw-bold text-dark">{{ residential_building.longitude|default:"-" }}</div>
+                    </div>
+        
+                    {% if residential_building.latitude and residential_building.longitude %}
+                    <div class="col-12 mt-3">
+                        <iframe 
+                            class="map-content" 
+                            width="100%" 
+                            height="400" 
+                            style="border-radius:0.5rem; border:0;" 
+                            src="https://www.google.com/maps/embed/v1/place?key=AIzaSyB99swqOyEAPPvcn3CtMuWGWo2DrCEpZRk&q={{ residential_building.latitude }},{{ residential_building.longitude }}" 
+                            allowfullscreen 
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                    {% endif %}
+        
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mb-3 mb-lg-5">
+            <div class="card-header">
+                <h4 class="card-header-title">Common / Administrative Details</h4>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+        
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Hide Property</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {% if residential_building.hide_property %}✅{% else %}❌{% endif %}
+                        </div>
+                    </div>
+        
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Approval Status</label>
+                        <div class="fs-5 fw-bold text-dark">{{ residential_building.approvals|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Property Status</label>
+                        <div class="fs-5 fw-bold text-dark">{{ residential_building.status|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Custom ID</label>
+                        <div class="fs-5 fw-bold text-dark">{{ residential_building.custom_id|default:"-" }}</div>
+                    </div>
+        
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Created At</label>
+                        <div class="fs-5 fw-bold text-dark">{{ residential_building.created_at|date:"d M Y, H:i" }}</div>
+                    </div>
+        
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Updated At</label>
+                        <div class="fs-5 fw-bold text-dark">{{ residential_building.updated_at|date:"d M Y, H:i" }}</div>
+                    </div>
+        
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Active</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {% if residential_building.is_active %}✅{% else %}❌{% endif %}
+                        </div>
+                    </div>
+        
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Deleted</label>
+                        <div class="fs-5 fw-bold text-dark">
+                            {% if residential_building.is_deleted %}✅{% else %}❌{% endif %}
+                        </div>
+                    </div>
+        
+                    {% if residential_building.deleted_at %}
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <label class="form-label fw-semibold text-muted small">Deleted At</label>
+                        <div class="fs-5 fw-bold text-dark">{{ residential_building.deleted_at|date:"d M Y, H:i" }}</div>
+                    </div>
+                    {% endif %}
+        
+                    <div class="col-12">
+                        <label class="form-label fw-semibold text-muted small">Remarks</label>
+                        <div class="fs-5 fw-bold text-dark">{{ residential_building.remarks|default:"-" }}</div>
+                    </div>
+        
+                </div>
+            </div>
+        </div>  
+        <div class="col-lg-12">
+            <!-- Card -->
+            <div class="card mb-3 mb-lg-5">
+                <!-- Header -->
+                <div class="card-header card-header-content-between">
+                    <h4 class="card-header-title">Blueprint / Sketch</h4>
+                </div> 
+                <!-- Body -->
+                <div class="card-body">
+                    <!-- Gallery -->
+                    <div id="fancyboxGallery" class="js-fancybox row justify-content-sm-center gx-3"> 
+                        {% for img in blueprint_sketch %}
+                            {% if img %}
+                                <div class="col-6 col-sm-4 col-md-3 mb-3 mb-lg-5">
+                                    <!-- Card -->
+                                    <div class="card card-sm">
+                                        <img class="card-img-top img-fluid rounded" 
+                                             src="{{ img.url }}" 
+                                             alt="Property Image"
+                                             style="height: 200px; object-fit: cover;">
+                                        <div class="card-body p-2">
+                                            <div class="row text-center gx-0">
+                                                <div class="col">
+                                                    <a class="text-body" href="{{ img.url }}" 
+                                                       data-bs-toggle="tooltip" 
+                                                       data-bs-placement="top" 
+                                                       title="View" 
+                                                       data-fslightbox="gallery">
+                                                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye" viewBox="0 0 16 16">
+                                                            <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13 13 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5s3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5s-3.879-1.168-5.168-2.457A13 13 0 0 1 1.172 8z"/>
+                                                            <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0"/>
+                                                        </svg>
+                                                    </a>
+                                                </div>  
+                                            </div> 
+                                        </div> 
+                                    </div> 
+                                </div>
+                            {% endif %}
+                        {% endfor %} 
+                    </div>  
+                </div> 
+            </div>
+        </div>
+    </div> 
+</div> 
+{% endblock %}

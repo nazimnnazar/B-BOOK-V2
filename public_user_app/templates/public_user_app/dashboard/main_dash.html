@@ -1,0 +1,169 @@
+{% extends 'public-user-base/user-base-app.html' %}
+{% block content %}  
+{% load static %}
+ 
+<div class="bg-dark" style="background-image: url('{% static 'assets/img/header-image.jpeg' %}'); background-size: cover; background-position: center;">
+    <div class="content container-fluid" style="height: 25rem;">
+        <!-- Page Header -->
+        <div class="page-header page-header-light position-relative">
+            <div class="row align-items-center">
+                <div class="col"> 
+                    <h1 class="page-header-title display-5 fw-bold text-white mb-2" style="text-shadow: 0 2px 4px rgba(0,0,0,0.3);">
+                        Hello, {{ user.public_profile.full_name }}! 
+                        <i class="bi-emoji-smile text-warning ms-2"></i>
+                    </h1> 
+                </div> 
+            </div> 
+            
+            <!-- Profile Completion Card --> 
+            {% if completion_percentage < 50 %}
+            <div class="card border-0 shadow-lg mb-3 mb-lg-5" style="max-width: 450px; background: rgba(255, 255, 255, 0.412); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.426);">
+                <div class="card-body p-4"> 
+                    <!-- Enhanced Progress -->
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="small text-white fw-medium">Profile completion</span>
+                            <span class="badge bg-dark-soft text-dark fw-bold">{{ completion_percentage }}%</span>
+                        </div>
+                        <div class="progress" style="height: 8px; border-radius: 10px;">
+                            <div class="progress-bar bg-gradient-dark" 
+                                    role="progressbar" 
+                                    style="width: {{ completion_percentage }}%; border-radius: 10px;" 
+                                    aria-valuenow="{{ completion_percentage }}" 
+                                    aria-valuemin="0" 
+                                    aria-valuemax="100">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex gap-2">
+                        <a href="{% url 'pb_user_profile_settings' user.public_profile.id %}" 
+                            class="btn btn-dark btn-sm rounded-pill px-3 flex-grow-1">
+                            <i class="bi-pencil-square me-1"></i>
+                            Complete Profile
+                        </a> 
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+        </div>
+        <!-- End Page Header -->
+    </div>
+</div> 
+
+
+<div class="content container-fluid" style="margin-top: -13rem;">
+    <!-- Card -->
+    <div class="card">
+      <!-- Header -->
+       <div class="card-header card-header-content-sm-between">
+            <h4 class="card-header-title mb-2 mb-sm-0">
+            😊 Hey {{user.public_profile.user_role}}, ready to get started? Let's do this together!
+            </h4>
+        </div> 
+    
+        <!-- Body -->
+        <div class="card-body">
+            <div class="row align-items-sm-center mb-4">
+                <div class="col-12">
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="{% url 'pb_sell_property_select' %}" class="badge bg-info">😊 Add Your Property for Sale</a>
+                        <a href="{% url 'sell_propperty_land_view' %}" class="badge bg-info">🔎 My Listings</a> 
+                    </div>
+                </div>
+            </div> 
+        </div>
+        
+        <!-- Footer with AI Assistance -->
+        <div class="card-footer bg-light border-top">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center">
+                    <i class="bi-robot text-primary me-2" style="font-size: 1.2rem;"></i>
+                    <span class="text-muted small">Need help? Our AI assistant is here to guide you!</span>
+                </div>
+                <button class="btn btn-outline-primary btn-sm rounded-pill" type="button" data-bs-toggle="modal" data-bs-target="#aiAssistanceModal">
+                    <i class="bi-chat-dots me-1"></i>
+                    Ask AI
+                </button>
+            </div>
+        </div>
+    </div> 
+   
+</div>  
+<!-- Top Buyer Views Property -->
+<div class="content container-fluid">
+<div class="row">
+    <!-- Left Section: Top Buyer Views -->
+    <div class="col-lg-9 col-12 mb-4">
+    <div class="card">
+        <div class="card-header">
+        <h4 class="card-header-title">🔥 Top Buyer Views Property</h4>
+        </div>
+        <div class="card-body">
+        <div class="row g-3">
+            <!-- Example Property Card -->
+            <div class="col-md-4 col-sm-6 col-12">
+            <div class="card shadow-sm border-0 h-100">
+                <img src="https://i.pinimg.com/736x/95/8f/1d/958f1da47a87363d203b048bee3b48f4.jpg"
+                    class="card-img-top"
+                    alt="Property Image"
+                    style="height: 200px; object-fit: cover;">
+                <div class="card-body">
+                <h5 class="card-title">🏡 Beautiful Family Home</h5>
+                <p class="card-text">3 Beds · 2 Baths · 1500 sqft</p>
+                <span class="badge bg-success">₹45,00,000</span>
+                </div>
+            </div>
+            </div>
+            <!-- Another property card -->
+            <div class="col-md-4 col-sm-6 col-12">
+            <div class="card shadow-sm border-0 h-100">
+                <img src="https://i.pinimg.com/736x/20/fd/ad/20fdadab7507a6aa5726cc61d6a0b74c.jpg"
+                    class="card-img-top"
+                    alt="Property Image"
+                    style="height: 200px; object-fit: cover;">
+                <div class="card-body">
+                <h5 class="card-title">🌆 Modern Apartment</h5>
+                <p class="card-text">2 Beds · 1 Bath · 950 sqft</p>
+                <span class="badge bg-primary">₹32,00,000</span>
+                </div>
+            </div>
+            </div>  
+        </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- Right Section: Seller Insights -->
+    <div class="col-lg-3 col-12">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-light">
+        <h4 class="card-header-title">
+            📊 Hello {{ user.public_profile.full_name }}!  
+            Here are your {{ user.public_profile.user_role|title }} Insights
+        </h4>
+        </div>
+        <div class="card-body">
+        <ul class="list-unstyled mb-0">
+            <li class="mb-3">🏆 <strong>Your property is in the Top 10%</strong> most viewed this month.</li>
+            <li class="mb-3">💡 <strong>Similar homes in your area</strong> sold 15% faster when listed with photos & videos.</li>
+            <li class="mb-3">⭐ <strong>3 buyers</strong> shortlisted your property yesterday.</li>
+            <li class="mb-0">🎯 Your property reached <strong>1,245 views</strong> this week — that’s 20% higher than last week!</li>
+        </ul>
+        </div>
+    </div>
+    </div>
+</div>
+<br>
+</div>
+
+<style>
+@media (max-width: 768px) {
+    .card-img-top {
+    height: 120px !important;
+    object-fit: cover;
+    }
+}
+</style>  
+{% endblock %}

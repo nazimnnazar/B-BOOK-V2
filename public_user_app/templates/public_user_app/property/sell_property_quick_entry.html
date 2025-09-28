@@ -1,0 +1,400 @@
+{% extends 'public-user-base/user-base-app.html' %}
+{% load static %}
+{% block content %} 
+<style> 
+    input.form-control,
+    textarea.form-control,
+    select.form-select {
+        border: 1px solid #000 !important; /* black border */
+        border-radius: 0.5rem !important;  /* slightly rounded */
+    } 
+    /* Mobile adjustments */
+    @media (max-width: 768px) {
+        input.form-control,
+        textarea.form-control,
+        select.form-select {
+            font-size: 0.8rem; /* smaller font */
+            padding: 0.25rem 0.5rem; /* smaller padding */
+        }
+    } 
+</style>
+<div class="content container-fluid">
+    <!-- Warning Heading -->
+    <div class="alert alert-warning d-flex align-items-center shadow-sm rounded-3" role="alert" style="font-size: 0.7rem;">
+        <div>
+            <strong>
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>Important:</strong> Please provide the maximum possible details.  
+            Our system will automatically calculate and save related fields 
+            (such as <em>total price</em> and <em>location details</em>) based on your input.
+        </div>
+    </div> 
+    
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %} 
+        <div class="row g-3"> 
+            
+            <!-- Property Type Buttons -->
+            <div class="mb-2">
+                <label class="form-label">Choose Property Type</label>
+                <div class="btn-group" role="group" aria-label="Property Type">
+                    <!-- Land Category -->
+                    <input type="checkbox" class="btn-check" id="land_category" name="land_category" value="true" autocomplete="off">
+                    <label class="btn btn-outline-secondary" for="land_category">Land</label>
+            
+                    <!-- Residential Building -->
+                    <input type="checkbox" class="btn-check" id="residential_building" name="residential_building" value="true" autocomplete="off">
+                    <label class="btn btn-outline-secondary" for="residential_building">Residential</label>
+            
+                    <!-- Commercial Building -->
+                    <input type="checkbox" class="btn-check" id="commercial_building" name="commercial_building" value="true" autocomplete="off">
+                    <label class="btn btn-outline-secondary" for="commercial_building">Commercial</label>
+                </div>
+            </div> 
+
+            <!-- Land Category Card -->
+            <div id="landCard" class="card shadow-sm p-3 mb-3" style="display:none;">
+                <h6 class="fw-bold">Land Details</h6>
+                <div class="row g-2">
+                    <div class="col-md-3 col-6">
+                        <div class="form-floating">
+                            {{ form.types_of_land }} 
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="form-floating">
+                            {{ form.scope_of_land }} 
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Residential Building Card -->
+            <div id="residentialCard" class="card shadow-sm p-3 mb-3" style="display:none;">
+                <h6 class="fw-bold">Residential Building Details</h6>
+                <div class="row g-2">
+                    <div class="col-md-3 col-6">
+                        <div class="form-floating">
+                            {{ form.residential_building_type }}
+                            <label class="form-label">Building Type</label>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="form-floating">
+                            {{ form.bhk }}
+                            <label class="form-label">BHK</label>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="form-floating">
+                            {{ form.bedrooms }}
+                            <label class="form-label">bedrooms</label>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="form-floating">
+                            {{ form.bathrooms }}
+                            <label class="form-label">bathrooms</label>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="form-floating">
+                            {{ form.kitchens }}
+                            <label class="form-label">kitchens</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Commercial Building Card -->
+            <div id="commercialCard" class="card shadow-sm p-3 mb-3" style="display:none;">
+                <h6 class="fw-bold">Commercial Building Details</h6>
+                <div class="row g-2">
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            {{ form.commercial_building_type }}
+                            <label class="form-label">Commercial Type</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr>
+            <!-- Other Fields -->
+            <div class="col-md-6 col-12">
+                <div class="form-floating">
+                    {{ form.place }}
+                    <label class="form-label">Place</label>
+                </div>
+            </div>
+            <div class="col-md-6 col-12">
+                <div class="form-floating">
+                    {{ form.panchayat_or_municipality_or_corporation }} 
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="form-floating">
+                    {{ form.property_price_per_cent }}
+                    <label class="form-label">Price per Cent</label>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="form-floating">
+                    {{ form.cent }}
+                    <label class="form-label">Cent</label>
+                </div>
+            </div>
+            <div class="col-12">
+                <div class="form-floating position-relative">
+                    {{ form.more_info_notes }}
+                    <label class="form-label">More Information</label> 
+                    <button type="button" id="micButton" class="btn btn-primary border-0 position-absolute top-50 end-0 translate-middle-y me-2 rounded-circle shadow-lg" style="width: 45px; height: 45px; background-color: #007bff;">
+                        <i class="bi bi-mic-fill text-white"></i>
+                    </button>
+                </div>
+            </div> 
+            <div class="col-12 mt-4">
+                <h5 class="fw-bold mb-3 text-primary d-flex align-items-center">
+                    📸 Property Images
+                </h5>
+            
+                <div id="image-formset" class="d-flex flex-wrap gap-3">
+                    {{ formset.management_form }}
+                    {% for form in formset %}
+                        <div class="image-form p-3 rounded-4 shadow-sm bg-light d-flex align-items-center justify-content-between w-100" 
+                             style="max-width: 320px;">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="fs-5">🖼️</span>
+                                {{ form.image }}
+                            </div>
+                            {% if form.instance.pk %}
+                                <label class="ms-2 text-danger small">{{ form.DELETE }} ❌</label>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            
+                <!-- Hidden empty form template -->
+                <div id="empty-form" class="d-none">
+                    <div class="image-form p-3 rounded-4 shadow-sm bg-light d-flex align-items-center justify-content-between w-100" 
+                         style="max-width: 320px;">
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="fs-5">🖼️</span>
+                            {{ formset.empty_form.image }}
+                        </div>
+                    </div>
+                </div>
+            
+                <!-- Add More Button -->
+                <div class="mt-3">
+                    <button type="button" id="add-image-btn" 
+                    class="btn btn-gradient btn-sm px-3 py-1 rounded-pill shadow-sm d-flex align-items-center gap-1">
+                    <span class="fs-5">➕</span> Add More Images
+                    </button>
+                </div>
+            </div> 
+        </div> 
+
+        <div class="mt-4 text-end">
+            <button type="submit" class="btn btn-success rounded-3 px-4">
+                💾 Save Property
+            </button>
+        </div>
+        
+    </form>
+</div>
+
+
+<!-- TomSelect -->
+<link href="https://cdn.jsdelivr.net/npm/tom-select/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/tom-select/dist/js/tom-select.complete.min.js"></script>    
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const checkboxes = document.querySelectorAll(".btn-check"); 
+        const landCard = document.getElementById("landCard");
+        const residentialCard = document.getElementById("residentialCard");
+        const commercialCard = document.getElementById("commercialCard");
+
+        function hideAllCards() {
+            landCard.style.display = "none";
+            residentialCard.style.display = "none";
+            commercialCard.style.display = "none";
+        }
+
+        function validateCheckboxes() {
+            let anyChecked = false;
+            checkboxes.forEach(cb => {
+                if (cb.checked) anyChecked = true;
+            }); 
+            checkboxes.forEach(cb => {
+                if (!anyChecked) {
+                    cb.setAttribute("required", "required");
+                } else {
+                    cb.removeAttribute("required");
+                }
+            });
+        } 
+
+        checkboxes.forEach(cb => {
+            cb.addEventListener("change", function () { 
+                if (this.checked) {
+                    checkboxes.forEach(other => {
+                        if (other !== this) other.checked = false;
+                    });
+                    hideAllCards();
+                    if (this.id === "land_category") landCard.style.display = "block";
+                    if (this.id === "residential_building") residentialCard.style.display = "block";
+                    if (this.id === "commercial_building") commercialCard.style.display = "block";
+                } else {
+                    hideAllCards();
+                }
+                validateCheckboxes();
+            });
+        }); 
+        validateCheckboxes();  
+    }); 
+
+    document.addEventListener('DOMContentLoaded', function () {
+        new TomSelect('#{{ form.panchayat_or_municipality_or_corporation.id_for_label }}', {
+            plugins: ['remove_button'],
+            placeholder: 'Select panchayat or municipality or corporation...',
+            persist: false,
+            create: false
+        }); 
+        new TomSelect('#{{ form.types_of_land.id_for_label }}', {
+            plugins: ['remove_button'],
+            placeholder: 'Types of land...',
+            persist: false,
+            create: false
+        }); 
+        new TomSelect('#{{ form.scope_of_land.id_for_label }}', {
+            plugins: ['remove_button'],
+            placeholder: 'Scope of land...',
+            persist: false,
+            create: false
+        }); 
+    });
+</script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        {% if messages %}
+            {% for message in messages %}
+                Swal.fire({
+                    toast: true,
+                    position: 'top-end',
+                    icon: '{% if message.tags == "success" %}success{% elif message.tags == "error" %}error{% else %}info{% endif %}',
+                    title: "{{ message|escapejs }}",
+                    showConfirmButton: false,
+                    timer: 4000,
+                    timerProgressBar: true,
+                    background: '#fff',
+                    color: '#333',
+                    customClass: {
+                        popup: 'rounded shadow-lg'
+                    }
+                });
+            {% endfor %}
+        {% endif %}
+    });
+</script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const micButton = document.getElementById("micButton");
+        const notesField = document.getElementById("id_more_info_notes"); // Django auto id for field
+        let recognition;
+        let isListening = false;
+    
+        if ('webkitSpeechRecognition' in window) {
+            recognition = new webkitSpeechRecognition();
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            recognition.lang = "ml-IN"; // default Malayalam (you can change dynamically)
+    
+            recognition.onresult = function(event) {
+                const transcript = event.results[0][0].transcript;
+                notesField.value += (notesField.value ? " " : "") + transcript;
+            };
+    
+            recognition.onerror = function(event) {
+                console.error("Speech recognition error", event);
+            };
+    
+            recognition.onend = function() {
+                isListening = false;
+                micButton.classList.remove("btn-danger");
+                micButton.classList.add("btn-light");
+            };
+        }
+    
+        micButton.addEventListener("click", function () {
+            if (!recognition) {
+                alert("Speech recognition not supported in this browser. Please use Chrome.");
+                return;
+            }
+            if (isListening) {
+                recognition.stop();
+            } else {
+                recognition.start();
+                isListening = true;
+                micButton.classList.remove("btn-light");
+                micButton.classList.add("btn-danger");
+            }
+        });
+    });
+</script>
+   
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    let addButton = document.getElementById("add-image-btn");
+    let formsetDiv = document.getElementById("image-formset");
+    let totalForms = document.getElementById("id_images-TOTAL_FORMS");
+
+    addButton.addEventListener("click", function () {
+        let currentFormCount = parseInt(totalForms.value);
+        let emptyFormDiv = document.getElementById("empty-form").innerHTML;
+
+        // Replace __prefix__ with form index
+        let newFormHtml = emptyFormDiv.replace(/__prefix__/g, currentFormCount);
+
+        // Append new form
+        let tempDiv = document.createElement("div");
+        tempDiv.innerHTML = newFormHtml;
+        formsetDiv.appendChild(tempDiv.firstElementChild);
+
+        // Update management form
+        totalForms.value = currentFormCount + 1;
+    });
+});
+</script>
+
+<style>
+    /* Gradient Button */
+    .btn-gradient {
+        background: linear-gradient(135deg, #007bff, #00c6ff);
+        color: white;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        font-size: 14px;
+    }
+    .btn-gradient:hover {
+        background: linear-gradient(135deg, #0056b3, #0096c7);
+        color: #fff;
+        transform: translateY(-1px);
+    }
+    
+    /* File input smaller on mobile */
+    @media (max-width: 576px) {
+        .image-form input[type="file"] {
+            font-size: 12px;
+            padding: 4px;
+            max-width: 180px;
+        }
+        .image-form {
+            flex-direction: column;
+            align-items: flex-start !important;
+        }
+    }
+    </style>            
+{% endblock %}

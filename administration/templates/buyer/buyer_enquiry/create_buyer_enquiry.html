@@ -1,0 +1,736 @@
+{% extends 'base-operation/base.html' %}
+{% block content %}     
+<div class="content container-fluid">
+    <div class="row"> 
+        <div class="col-12">
+            <div class=" ">
+                <div class="card-header">
+                    <h3 class="card-title">{{ title }}</h3>
+                </div>
+                <div class="card-body">
+                    <form method="post" enctype="multipart/form-data" id="buyerEnquiryForm">
+                        {% csrf_token %} 
+                            {% if form.errors %}
+                                <div class="alert alert-danger">
+                                    <strong>Error!</strong> Please correct the errors below.
+                                    {{ form.errors }}
+                                </div>
+                            {% endif %}  
+                        <!-- Basic Information --> 
+                        <div class="card mb-4 shadow-sm"> 
+                            <div class="card-header py-2 border-bottom d-flex align-items-center justify-content-between" style="background: #f8f9fa; min-height: 52px; border-bottom: 2px solid #e3e6ea;">
+                                <div class="d-flex align-items-center">
+                                    <span class="me-3 d-flex align-items-center justify-content-center shadow-sm" style="background: #2d3e50; border-radius: 8px; width: 38px; height: 38px; box-shadow: 0 2px 8px rgba(45, 62, 80, 0.10);">
+                                        <!-- Changed SVG: now an info-circle icon -->
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#ffffff" class="bi bi-info-circle-fill" viewBox="0 0 16 16">
+                                            <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/>
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <h4 class="card-title mb-0 fw-bold" style="color: #2d3e50; letter-spacing: 0.2px; font-size: 1.15rem; font-family: 'Segoe UI', 'Arial', sans-serif;">Basic Information</h4>
+                                    </div>
+                                </div> 
+                            </div> 
+                            <div class="container my-5">
+                                <div class="row g-4">
+                                    <div class="col-12">
+                                        <h4 class="mb-3 fw-bold text-dark">Choose the Property Type</h4>
+                                        <div class="row g-3">
+                                            <div class="col-md-2">
+                                                <div class="form-floating">
+                                                    {{ form.enquiry_purpose  }}
+                                                    <label class="form-label">{{ form.enquiry_purpose.label }}</label>
+                                                </div>
+                                            </div>
+                                        </div><br>
+                                        <div class="d-flex justify-content-start align-items-center flex-wrap gap-2">
+                                            <input type="hidden" name="property_type_choice" id="property_type_choice" value="{{ form.property_type_choice.value|default_if_none:'' }}">
+                                            <button type="button" 
+                                                    class="btn btn-outline-dark property-type-btn {% if form.property_type_choice.value == 'land' %}active{% endif %}" 
+                                                    data-value="land"
+                                                    style="min-width: 140px; transition: all 0.3s ease;">
+                                                Land
+                                            </button>
+                                            <button type="button" 
+                                                    class="btn btn-outline-dark property-type-btn {% if form.property_type_choice.value == 'residential' %}active{% endif %}" 
+                                                    data-value="residential"
+                                                    style="min-width: 140px; transition: all 0.3s ease;">
+                                                Residential Building
+                                            </button>
+                                            <button type="button" 
+                                                    class="btn btn-outline-dark property-type-btn {% if form.property_type_choice.value == 'commercial' %}active{% endif %}" 
+                                                    data-value="commercial"
+                                                    style="min-width: 140px; transition: all 0.3s ease;">
+                                                Commercial Building
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            
+                                <!-- Card Sections -->
+                                <div class="row g-4 mt-4">
+                                    <div class="col-12">
+                                        <!-- Land Details------ -->
+                                        <div id="land-card" class="card p-4 {% if form.property_type_choice.value != 'land' %}d-none{% endif %}" style="border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                                            <h5 class="card-title fw-bold">
+                                                Land Details
+                                                <span class="badge bg-info text-dark ms-2" style="font-size: 0.9em;">Required for land enquiries</span>
+                                            </h5>
+                                            <p class="card-text">
+                                                Please select the land type and specify all relevant categories for accurate matching.
+                                            </p>
+                                            <div class="row g-3">
+                                                <div class="col-md-4">
+                                                    <div class="form-floating">
+                                                        {{ form.land_category_type }} 
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="form-floating">
+                                                        {{ form.types_of_land }} 
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="form-floating">
+                                                        {{ form.scope_of_land }} 
+                                                    </div>
+                                                </div>
+                                            </div> 
+                                        </div>
+                                        <!-- Residential Building Details------ -->
+                                        <div id="residential-card" class="card p-4 {% if form.property_type_choice.value != 'residential' %}d-none{% endif %}" style="border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                                            <h5 class="card-title fw-bold">Residential Building Details</h5>
+                                            <p class="card-text">Provide details about the residential building, including number of bedrooms, bathrooms, and amenities.</p>
+                                            <div class="row g-3">
+                                                <div class="col-md-4">
+                                                    <div class="form-floating">
+                                                        {{ form.residential_building_type }} 
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="form-floating">
+                                                        {{ form.bhk }}
+                                                        <label class="form-label">{{ form.bhk.label }}</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="form-floating">
+                                                        {{ form.bedrooms }}
+                                                        <label class="form-label">{{ form.bedrooms.label }}</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="form-floating">
+                                                        {{ form.bathrooms }}
+                                                        <label class="form-label">{{ form.bathrooms.label }}</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="form-floating">
+                                                        {{ form.kitchens }}
+                                                        <label class="form-label">{{ form.kitchens.label }}</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="form-floating">
+                                                        {{ form.furnishing }}
+                                                        <label class="form-label">{{ form.furnishing.label }}</label>
+                                                    </div>
+                                                </div>  
+                                            </div> 
+                                        </div>
+                                        <div id="commercial-card" class="card p-4 {% if form.property_type_choice.value != 'commercial' %}d-none{% endif %}" style="border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                                            <h5 class="card-title fw-bold">Commercial Building Details</h5>
+                                            <p class="card-text">Specify details for the commercial building, such as office space, retail area, or industrial use.</p>
+                                            <div class="row g-3"> 
+                                                <div class="col-md-4">
+                                                    <div class="form-floating">
+                                                        {{ form.commercial_building_type }} 
+                                                    </div>
+                                                </div> 
+                                            </div> 
+                                        </div>
+                                    </div>
+                                </div>
+                            </div> 
+                        </div> 
+                        <!-- Property Measurement------ -->
+                        <div class="card mb-4 shadow-sm"> 
+                            <div class="card-header py-2 border-bottom d-flex align-items-center justify-content-between" style="background: #f8f9fa; min-height: 52px; border-bottom: 2px solid #e3e6ea;">
+                                <div class="d-flex align-items-center">
+                                    <span class="me-3 d-flex align-items-center justify-content-center shadow-sm" style="background: #2d3e50; border-radius: 8px; width: 38px; height: 38px; box-shadow: 0 2px 8px rgba(45, 62, 80, 0.10);">
+                                        <!-- Measurement SVG Icon -->
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="#fff" viewBox="0 0 24 24">
+                                            <path d="M3 17.25V21h3.75l11.06-11.06-3.75-3.75L3 17.25zm2.92 1.42l-1.59-1.59 9.06-9.06 1.59 1.59-9.06 9.06zM20.71 7.04a1.003 1.003 0 0 0 0-1.42l-2.34-2.34a1.003 1.003 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z"/>
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <h4 class="card-title mb-0 fw-bold" style="color: #2d3e50; letter-spacing: 0.2px; font-size: 1.15rem; font-family: 'Segoe UI', 'Arial', sans-serif;">Property Measurement</h4>
+                                    </div>
+                                </div> 
+                            </div> 
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-md-2">
+                                        <div class="form-floating">
+                                            {{ form.cent }}
+                                            <label class="form-label">{{ form.cent.label }}</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="form-floating">
+                                            {{ form.acre }}
+                                            <label class="form-label">{{ form.acre.label }}</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="form-floating">
+                                            {{ form.hectare }}
+                                            <label class="form-label">{{ form.hectare.label }}</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="form-floating">
+                                            {{ form.ares }}
+                                            <label class="form-label">{{ form.ares.label }}</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="form-floating">
+                                            {{ form.square_feet }}
+                                            <label class="form-label">{{ form.square_feet.label }}</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="form-floating">
+                                            {{ form.square_meter }}
+                                            <label class="form-label">{{ form.square_meter.label }}</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="form-floating">
+                                            {{ form.square_yard }}
+                                            <label class="form-label">{{ form.square_yard.label }}</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="form-floating">
+                                            {{ form.square_mile }}
+                                            <label class="form-label">{{ form.square_mile.label }}</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="form-floating">
+                                            {{ form.road_width_feet }}
+                                            <label class="form-label">{{ form.road_width_feet.label }}</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="form-floating">
+                                            {{ form.road_width_meter }}
+                                            <label class="form-label">{{ form.road_width_meter.label }}</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>  
+                         <!-- Location Details------ -->
+                        <div class="card mb-4 shadow-sm">  
+                            <div class="card-header py-2 border-bottom d-flex align-items-center justify-content-between" style="background: #f8f9fa; min-height: 52px; border-bottom: 2px solid #e3e6ea;">
+                                <div class="d-flex align-items-center">
+                                    <span class="me-3 d-flex align-items-center justify-content-center shadow-sm" style="background: #2d3e50; border-radius: 8px; width: 38px; height: 38px; box-shadow: 0 2px 8px rgba(45, 62, 80, 0.10);">
+                                        <!-- Location SVG Icon -->
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#fff" viewBox="0 0 16 16">
+                                            <path d="M8 16s6-5.686 6-10A6 6 0 1 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/>
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <h4 class="card-title mb-0 fw-bold" style="color: #2d3e50; letter-spacing: 0.2px; font-size: 1.15rem; font-family: 'Segoe UI', 'Arial', sans-serif;">Location Details</h4>
+                                    </div>
+                                </div> 
+                            </div> 
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-md-3">
+                                        <div class="form-floating">
+                                            {{ form.place }}
+                                            <label class="form-label">{{ form.place.label }}</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-floating">
+                                            {{ form.post }}
+                                            <label class="form-label">{{ form.post.label }}</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-floating">
+                                            {{ form.panchayat_or_municipality_or_corporation }} 
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-floating">
+                                            {{ form.taluk }} 
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-floating">
+                                            {{ form.pincode }}
+                                            <label class="form-label">{{ form.pincode.label }}</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-floating">
+                                            {{ form.district }} 
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-floating">
+                                            {{ form.state }} 
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-floating">
+                                            {{ form.country }} 
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                            <div class="card mb-4 shadow-sm">
+                                <div class="card-header bg-white py-3 border-bottom d-flex align-items-center">
+                                    <h4 class="card-title text-dark mb-0">Location More Details</h4>
+                                </div>
+                                <div class="card-body">
+                                    <p class="text-muted mb-4" style="font-size: 0.97em;">
+                                        Please provide accurate location details to help us find the best property options for you.
+                                    </p>
+                                    <div class="row g-3">
+                                        <div class="col-md-3">
+                                            <div class="form-floating">
+                                                {{ form.ward_name }}
+                                                <label class="form-label">{{ form.ward_name.label }}</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-floating">
+                                                {{ form.ward_no }}
+                                                <label class="form-label">{{ form.ward_no.label }}</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-floating">
+                                                {{ form.town_form }}
+                                                <label class="form-label">{{ form.town_form.label }}</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-floating">
+                                                {{ form.town_to }}
+                                                <label class="form-label">{{ form.town_to.label }}</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-floating">
+                                                {{ form.town_name }}
+                                                <label class="form-label">{{ form.town_name.label }}</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-floating">
+                                                {{ form.town_radius }}
+                                                <label class="form-label">{{ form.town_radius.label }}</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-floating">
+                                                {{ form.view_point }} 
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div> 
+                            </div>
+                        </div>
+                         <!-- Property Measurement------ -->
+                         <div class="card mb-4 shadow-sm"> 
+                             
+                            <div class="card-header py-2 border-bottom d-flex align-items-center justify-content-between" style="background: #f8f9fa; min-height: 52px; border-bottom: 2px solid #e3e6ea;">
+                                <div class="d-flex align-items-center">
+                                    <span class="me-3 d-flex align-items-center justify-content-center shadow-sm" style="background: #2d3e50; border-radius: 8px; width: 38px; height: 38px; box-shadow: 0 2px 8px rgba(45, 62, 80, 0.10);">
+                                        <!-- Budget Matching SVG Icon -->
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="#fff" viewBox="0 0 24 24">
+                                            <g>
+                                                <rect x="3" y="5" width="18" height="14" rx="2" fill="#fff" fill-opacity="0.15"/>
+                                                <rect x="3" y="5" width="18" height="14" rx="2" stroke="#fff" stroke-width="1.5"/>
+                                                <path d="M8 12h8M12 9v6" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+                                                <circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="1.5" fill="none"/>
+                                            </g>
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <h4 class="card-title mb-0 fw-bold" style="color: #2d3e50; letter-spacing: 0.2px; font-size: 1.15rem; font-family: 'Segoe UI', 'Arial', sans-serif;">Budget Details</h4>
+                                    </div>
+                                </div> 
+                            </div> 
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <div class="form-floating">
+                                            {{ form.budget_min }}
+                                            <label class="form-label">{{ form.budget_min.label }}</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-floating">
+                                            {{ form.budget_max }}
+                                            <label class="form-label">{{ form.budget_max.label }}</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-floating">
+                                            {{ form.preferred_contact_time }}
+                                            <label class="form-label">{{ form.preferred_contact_time.label }}</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            {{ form.requirements }}
+                                            <label class="form-label">{{ form.requirements.label }}</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            {{ form.additional_requirements }}
+                                            <label class="form-label">{{ form.additional_requirements.label }}</label>
+                                        </div>
+                                    </div>
+                                     
+                                </div>
+                            </div>
+                        </div>  
+                         <!-- Property Measurement------ -->
+                        <div class="card mb-4 shadow-sm"> 
+                            <div class="card-header py-2 border-bottom d-flex align-items-center justify-content-between" style="background: #f8f9fa; min-height: 52px; border-bottom: 2px solid #e3e6ea;">
+                                <div class="d-flex align-items-center">
+                                    <span class="me-3 d-flex align-items-center justify-content-center shadow-sm" style="background: #2d3e50; border-radius: 8px; width: 38px; height: 38px; box-shadow: 0 2px 8px rgba(45, 62, 80, 0.10);">
+                                        <!-- User SVG Icon -->
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="#fff" viewBox="0 0 24 24">
+                                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <h4 class="card-title mb-0 fw-bold" style="color: #2d3e50; letter-spacing: 0.2px; font-size: 1.15rem; font-family: 'Segoe UI', 'Arial', sans-serif;">Buyer Information Section</h4>
+                                    </div>
+                                </div> 
+                            </div> 
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-md-3">
+                                        <div class="form-floating">
+                                            {{ form.buyer_full_name }}
+                                            <label class="form-label">{{ form.buyer_full_name.label }}</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-floating">
+                                            {{ form.buyer_phone }}
+                                            <label class="form-label">{{ form.buyer_phone.label }}</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-floating">
+                                            {{ form.buyer_whatsapp_number }}
+                                            <label class="form-label">{{ form.buyer_whatsapp_number.label }}</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-floating">
+                                            {{ form.buyer_email }}
+                                            <label class="form-label">{{ form.buyer_email.label }}</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            {{ form.buyer_address }}
+                                            <label class="form-label">{{ form.buyer_address.label }}</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-floating">
+                                            {{ form.buyer_home_name }}
+                                            <label class="form-label">{{ form.buyer_home_name.label }}</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-floating">
+                                            {{ form.buyer_place }}
+                                            <label class="form-label">{{ form.buyer_place.label }}</label>
+                                        </div>
+                                    </div> 
+                                </div>
+                            </div>
+                        </div>  
+                        <!-- Referral Details -->
+                        <div class="card mb-4 shadow-sm">
+                            <div class="card-header bg-white py-3 border-bottom">
+                            <h4 class="card-title text-primary mb-0">Referral Details</h4>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <div class="form-floating">
+                                            {{ form.referral_person_name }}
+                                            <label class="form-label"><b>{{ form.referral_person_name.label }}</b></label>
+                                        </div>
+                                    </div>   
+                                    <div class="col-md-4">
+                                        <div class="form-floating">
+                                            {{ form.referral_person_contact_number }}
+                                            <label class="form-label"><b>{{ form.referral_person_contact_number.label }}</b></label>
+                                        </div>
+                                    </div>   
+                                    <div class="col-md-4">
+                                        <div class="form-floating">
+                                            {{ form.referral_by }}
+                                            <label class="form-label"><b>{{ form.referral_by.label }}</b></label>
+                                        </div>
+                                    </div>    
+                                </div>
+                                <hr class="my-4">
+                                <h5 class="text-center text-muted mb-3">Or</h5>
+                                <div class="row g-3 justify-content-center">
+                                    <div class="col-md-6">
+                                        <div class="form-floating">
+                                            {{ form.referral_user }}
+                                        </div>
+                                    </div>   
+                                </div>
+                            </div>
+                        </div>  
+                        <div class="card mb-4 shadow-sm">
+                            <div class="card-body text-center">
+                                <div class="d-flex justify-content-center gap-3">
+                                    <button type="submit" class="btn btn-dark btn-lg px-5 py-2">
+                                        <i class="fas fa-save me-2"></i>Save
+                                    </button>
+                                    <a href="{% url 'select_property' %}" class="btn btn-secondary btn-lg px-5 py-2">
+                                        <i class="fas fa-times me-2"></i>Cancel
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SweetAlert2 CDN -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<!-- ==============Tom Select CSS/JS============== -->
+<link href="https://cdn.jsdelivr.net/npm/tom-select/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/tom-select/dist/js/tom-select.complete.min.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Display success/error messages using SweetAlert
+        {% if messages %}
+            {% for message in messages %}
+                {% if message.tags == 'success' %}
+                    Swal.fire({
+                        title: 'Success!',
+                        text: '{{ message }}',
+                        icon: 'success',
+                        showCancelButton: true,
+                        confirmButtonColor: '#28a745',
+                        cancelButtonColor: '#6c757d',
+                        confirmButtonText: 'Go to Property List',
+                        cancelButtonText: 'Stay Here',
+                        customClass: {
+                            popup: 'swal2-popup-success'
+                        }
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            window.location.href = "{% url 'create_buyer_enquiry' %}";
+                        }
+                        // If cancelled, stay on current page
+                    });
+                {% elif message.tags == 'error' %}
+                    Swal.fire({
+                        title: 'Error!',
+                        text: '{{ message }}',
+                        icon: 'error',
+                        confirmButtonText: 'OK',
+                        confirmButtonColor: '#dc3545',
+                        customClass: {
+                            popup: 'swal2-popup-error'
+                        }
+                    });
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+
+        // Tom Select initialization
+        new TomSelect('#{{ form.land_category_type.id_for_label }}', {
+            plugins: ['remove_button'],
+            placeholder: 'Select Land Category Type',
+            persist: false,
+            create: false
+        }); 
+        
+        new TomSelect('#{{ form.types_of_land.id_for_label }}', {
+            plugins: ['remove_button'],
+            placeholder: 'Select Types of Land',
+            persist: false,
+            create: false
+        }); 
+        
+        new TomSelect('#{{ form.scope_of_land.id_for_label }}', {
+            plugins: ['remove_button'],
+            placeholder: 'Select Scope of Land',
+            persist: false,
+            create: false
+        }); 
+        
+        new TomSelect('#{{ form.residential_building_type.id_for_label }}', {
+            plugins: ['remove_button'],
+            placeholder: 'Select Residential Building Type',
+            persist: false,
+            create: false
+        }); 
+        
+        new TomSelect('#{{ form.commercial_building_type.id_for_label }}', {
+            plugins: ['remove_button'],
+            placeholder: 'Select Commercial Building Type',
+            persist: false,
+            create: false
+        }); 
+        
+        new TomSelect('#{{ form.country.id_for_label }}', {
+            plugins: ['remove_button'],
+            placeholder: 'Select Country',
+            persist: false,
+            create: false
+        }); 
+        
+        new TomSelect('#{{ form.state.id_for_label }}', {
+            plugins: ['remove_button'],
+            placeholder: 'Select State',
+            persist: false,
+            create: false
+        }); 
+        
+        new TomSelect('#{{ form.district.id_for_label }}', {
+            plugins: ['remove_button'],
+            placeholder: 'Select District',
+            persist: false,
+            create: false
+        }); 
+        
+        new TomSelect('#{{ form.taluk.id_for_label }}', {
+            plugins: ['remove_button'],
+            placeholder: 'Select Taluk',
+            persist: false,
+            create: false
+        }); 
+        
+        new TomSelect('#{{ form.panchayat_or_municipality_or_corporation.id_for_label }}', {
+            plugins: ['remove_button'],
+            placeholder: 'Select Panchayat/Municipality/Corporation',
+            persist: false,
+            create: false
+        }); 
+        
+        new TomSelect('#{{ form.referral_user.id_for_label }}', {
+            plugins: ['remove_button'],
+            placeholder: 'Select Referral User',
+            persist: false,
+            create: false,
+            maxItems: null,   
+        }); 
+        
+        new TomSelect('#{{ form.view_point.id_for_label }}', {
+            plugins: ['remove_button'],
+            placeholder: 'Select view points',
+            persist: false,
+            create: false
+        }); 
+        
+    });
+</script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const buttons = document.querySelectorAll('.property-type-btn');
+        const hiddenInput = document.getElementById('property_type_choice');
+        const cards = {
+            'land': document.getElementById('land-card'),
+            'residential': document.getElementById('residential-card'),
+            'commercial': document.getElementById('commercial-card')
+        };
+
+        buttons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Reset all buttons
+                buttons.forEach(b => {
+                    b.classList.remove('active');
+                    b.style.backgroundColor = '#fff';
+                    b.style.color = '#000';
+                });
+
+                // Activate clicked button
+                this.classList.add('active');
+                this.style.backgroundColor = '#000';
+                this.style.color = '#fff';
+
+                // Update hidden input
+                const value = this.getAttribute('data-value');
+                hiddenInput.value = value;
+
+                // Show corresponding card, hide others
+                Object.keys(cards).forEach(key => {
+                    cards[key].classList.add('d-none');
+                });
+                cards[value].classList.remove('d-none');
+            });
+        });
+    });
+</script> 
+
+<style>
+    .property-type-btn {
+        border: 2px solid #000 !important;
+        border-radius: 8px !important;
+        padding: 10px 20px !important;
+        font-weight: 500 !important;
+    }
+    .property-type-btn.active {
+        background-color: #000 !important;
+        color: #fff !important;
+    }
+    .property-type-btn:hover {
+        background-color: #333 !important;
+        color: #fff !important;
+    }
+    .card {
+        transition: opacity 0.3s ease;
+    }
+    
+    /* Custom SweetAlert styles */
+    .swal2-popup-success .swal2-title {
+        color: #28a745 !important;
+    }
+    
+    .swal2-popup-error .swal2-title {
+        color: #dc3545 !important;
+    }
+    
+    .swal2-popup {
+        border-radius: 15px !important;
+        padding: 2rem !important;
+    }
+</style>
+
+{% endblock %}

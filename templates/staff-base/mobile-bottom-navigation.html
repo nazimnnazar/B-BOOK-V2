@@ -1,0 +1,63 @@
+<!-- Rounded Floating Bottom Navbar with Glass Effect + Icon + Name -->
+<nav class="navbar fixed-bottom d-block d-lg-none">
+    <div class="container d-flex justify-content-around py-2">
+        <div class="glass-navbar rounded-pill d-flex justify-content-around align-items-center w-100 p-2" style="margin: 0 10px;">
+ 
+            <!-- Home -->
+            <a href="{% url 'staff_dashboard' %}" class="d-flex flex-column justify-content-center align-items-center text-muted rounded-circle p-2 nav-item">
+                <i class="bi-house-door fs-5"></i>
+                <span class="small">Home</span>
+            </a>
+
+            <!-- Search -->
+            <a href="{% url 'staff_land_property_list' %}" class="d-flex flex-column justify-content-center align-items-center text-muted rounded-circle p-2 nav-item">
+                <i class="bi-search fs-5"></i>
+                <span class="small">Search</span>
+            </a>
+
+            <!-- Users / Buyers -->
+            <a href="{% url 'staff_property_selection' %}" class="d-flex flex-column justify-content-center align-items-center text-muted rounded-circle p-2 nav-item">
+                <i class="bi bi-building-add"></i>
+                <span class="small">Create</span>
+            </a>
+
+            <!-- Notifications -->
+            <a href="{% url 'staff_buyer_management_entry_list_coordinator' %}" class="d-flex flex-column justify-content-center align-items-center text-muted rounded-circle p-2 nav-item">
+                <i class="bi-people fs-5"></i>
+                <span class="small">Buyer</span>
+            </a>
+
+            <!-- Reports -->
+            <a href="{% url 'staff_country_list_add' %}" class="d-flex flex-column justify-content-center align-items-center text-muted rounded-circle p-2 nav-item">
+                <i class="bi bi-geo-alt-fill"></i>
+                <span class="small">Location</span>
+            </a>
+
+            <!-- Profile -->
+            <a href="#" class="d-flex flex-column justify-content-center align-items-center text-muted rounded-circle p-2 nav-item">
+                <i class="bi-person fs-5"></i>
+                <span class="small">Profile</span>
+            </a>
+
+        </div>
+    </div>
+</nav>
+
+<style>
+    .glass-navbar {
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-item i {
+        margin-bottom: 2px;  
+    }
+
+    .nav-item span {
+        font-size: 0.65rem;
+        font-weight: 500;
+    }
+</style>

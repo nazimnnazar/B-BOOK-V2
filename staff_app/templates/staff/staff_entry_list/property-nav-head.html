@@ -1,0 +1,113 @@
+
+<div class="row">  
+    <!-- Land -->
+    <div class="col-lg-2 col-md-4 col-6 mb-3">
+        <div class="card shadow-sm h-100 mobile-card" style="background-color: #e0f7fa;">
+            <div class="card-body text-center p-2">
+                <h6 class="card-title mb-2">Land</h6>
+                <div class="mb-2">
+                    <span class="badge bg-success text-white fs-6 px-3 py-2 mobile-badge">
+                        {{ land_count|default:0 }}
+                    </span>
+                </div>
+                <a href="{% url 'staff_entry_list_land' %}" class="btn btn-outline-success btn-sm px-3 mobile-btn">View</a>
+            </div>
+        </div>
+    </div> 
+    <!-- Residential Building -->
+    <div class="col-lg-2 col-md-4 col-6 mb-3">
+        <div class="card shadow-sm h-100 mobile-card" style="background-color: #f1f8e9;">
+            <div class="card-body text-center p-2">
+                <h6 class="card-title mb-2">Residential</h6>
+                <div class="mb-2">
+                    <span class="badge bg-primary text-white fs-6 px-3 py-2 mobile-badge">
+                        {{ residential_count|default:0 }}
+                    </span>
+                </div>
+                <a href="{% url 'staff_entry_list_residential' %}" class="btn btn-outline-primary btn-sm px-3 mobile-btn">View</a>
+            </div>
+        </div>
+    </div>
+  
+    <!-- Commercial Building -->
+    <div class="col-lg-2 col-md-4 col-6 mb-3">
+        <div class="card shadow-sm h-100 mobile-card" style="background-color: #f3e5f5;">
+            <div class="card-body text-center p-2">
+                <h6 class="card-title mb-2">Commercial</h6>
+                <div class="mb-2">
+                    <span class="badge bg-purple text-white fs-6 px-3 py-2 mobile-badge" style="background-color:#6f42c1 !important;">
+                    {{ commercial_count|default:0 }}
+                    </span>
+                </div>
+                <a href="{% url 'staff_entry_list_commercial' %}" class="btn btn-outline-purple btn-sm px-3 mobile-btn">View</a>
+            </div>
+        </div>
+    </div>
+  
+    <!-- Rental Land -->
+    <div class="col-lg-2 col-md-4 col-6 mb-3">
+        <div class="card shadow-sm h-100 mobile-card" style="background-color: #fff3e0;">
+          <div class="card-body text-center p-2">
+            <h6 class="card-title mb-2">Rental Land</h6>
+            <div class="mb-2">
+              <span class="badge bg-warning text-white fs-6 px-3 py-2 mobile-badge">
+                {{ rental_land_count|default:0 }}
+              </span>
+            </div>
+            <a href="{% url 'staff_entry_list_rental_land' %}" class="btn btn-outline-warning btn-sm px-3 mobile-btn">View</a>
+          </div>
+        </div>
+      </div>
+  
+    <!-- Rental Residential -->
+    <div class="col-lg-2 col-md-4 col-6 mb-3">
+        <div class="card shadow-sm h-100 mobile-card" style="background-color: #ffebee;">
+          <div class="card-body text-center p-2">
+            <h6 class="card-title mb-2">Rental Resi</h6>
+            <div class="mb-2">
+              <span class="badge bg-danger text-white fs-6 px-3 py-2 mobile-badge">
+                {{ rental_residential_count|default:0 }}
+              </span>
+            </div>
+            <a href="{% url 'staff_entry_list_rental_residential' %}" class="btn btn-outline-danger btn-sm px-3 mobile-btn">View</a>
+          </div>
+        </div>
+      </div>
+  
+    <!-- Rental Commercial -->
+    <div class="col-lg-2 col-md-4 col-6 mb-3">
+        <div class="card shadow-sm h-100 mobile-card" style="background-color: #e3f2fd;">
+          <div class="card-body text-center p-2">
+            <h6 class="card-title mb-2">Rental Comm</h6>
+            <div class="mb-2">
+              <span class="badge bg-info text-white fs-6 px-3 py-2 mobile-badge">
+                {{ rental_commercial_count|default:0 }}
+              </span>
+            </div>
+            <a href="{% url 'staff_entry_list_rental_commercial' %}" class="btn btn-outline-info btn-sm px-3 mobile-btn">View</a>
+          </div>
+        </div>
+      </div>
+    </div> 
+  
+  <style>
+  /* Mobile Optimization */
+  @media (max-width: 767.98px) {
+    .mobile-card {
+      border-radius: 10px !important;
+      font-size: 0.8rem;
+    }
+    .mobile-card h6 {
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .mobile-badge {
+      font-size: 0.8rem !important;
+      padding: 4px 8px !important;
+    }
+    .mobile-btn {
+      font-size: 0.7rem !important;
+      padding: 2px 6px !important;
+    }
+  }
+  </style>

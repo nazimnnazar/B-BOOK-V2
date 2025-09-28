@@ -1,0 +1,43 @@
+{% load static %} 
+<!-- Profile Cover -->
+<div class="profile-cover">
+    <div class="profile-cover-img-wrapper">
+        <img class="profile-cover-img" src="{% static 'assets/img/auth-cover/login-head.jpeg' %}" alt="Image Description">
+    </div>
+</div> 
+<!-- Profile Header -->
+<div class="text-center mb-5"> 
+    <div class="avatar avatar-xxl avatar-circle profile-cover-avatar">
+        {% if user.public_profile.profile_photo %}
+            <img class="avatar-img" src="{{ user.public_profile.profile_photo.url }}" alt="{{ user.public_profile.full_name }}">
+        {% else %}
+            <img class="avatar-img" src="{% static 'assets/img/profile/public-user-profile.jpeg' %}" alt="Image Description">
+        {% endif %} 
+        <span class="avatar-status avatar-status-success"></span>
+    </div> 
+    <h1 class="page-header-title">{{ user.public_profile.full_name }} <i class="bi-patch-check-fill fs-2 text-primary" data-bs-toggle="tooltip" data-bs-placement="top" title="Top endorsed"></i></h1>
+</div> 
+<!-- Nav -->
+<div class="js-nav-scroller hs-nav-scroller-horizontal mb-5"> 
+    <ul class="nav nav-tabs align-items-center">
+        <li class="nav-item">
+            <a class="nav-link {% if request.path == '/public-user/user/profile' %}active{% endif %}" href="{% url 'pb_user_profile' %}">Profile</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {% if '/user/profile/settings' in request.path %}active{% endif %}" 
+                href="{% url 'pb_user_profile_settings' user.public_profile.id %}">
+                Settings
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {% if request.path == '/public-user/user/profile/activities' %}active{% endif %}" href="{% url 'pb_user_profile_activities' %}">Activities</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {% if request.path == '/public-user/user/account/tems-and-conditions' %}active{% endif %}" href="{% url 'pb_user_account_tems_and_conditions' %}">Teams</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {% if request.path == '/public-user/user/account/permission/delete' %}active{% endif %}" href="{% url 'pb_user_account_delete' %}">Delete Account</a>
+        </li>
+    </ul>
+</div>
+<!-- End Nav -->

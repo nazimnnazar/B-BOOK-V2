@@ -1,0 +1,75 @@
+<!-- Approval Modal -->
+<div id="approvalModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="approvalModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content shadow-lg border-0 rounded-4">
+            <!-- Header with Top Cover -->
+            <div class="modal-top-cover bg-dark text-center position-relative">
+                <!-- Wave SVG -->
+                <figure class="position-absolute end-0 bottom-0 start-0">
+                    <svg preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 100.1">
+                        <path fill="#fff" d="M0,0c0,0,934.4,93.4,1920,0v100.1H0L0,0z"/>
+                    </svg>
+                </figure> 
+                <!-- Close Button -->
+                <div class="modal-close position-absolute top-0 end-0 m-3">
+                    <button type="button" class="btn-close btn-close-light" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+            </div>
+            <!-- End Header --> 
+            <!-- Icon -->
+            <div class="modal-top-cover-icon">
+                <span class="icon icon-lg icon-light icon-circle icon-centered shadow-sm bg-white text-dark">
+                    <i class="bi-shield-check fs-2"></i>
+                </span>
+            </div>
+    
+            <!-- Body -->
+            <form method="post" action="{% url 'update_property_approval' %}">
+                {% csrf_token %}
+                <div class="modal-body px-4 py-4">
+                    <input type="hidden" name="property_id" id="property-id-input">
+                    <input type="hidden" name="next" value="{{ request.path }}">  
+        
+                    <h5 class="fw-bold text-center mb-3">Update Property Approval</h5>
+                    <p class="text-muted text-center mb-4">Select the approval status for this property and save your changes.</p>
+        
+                    <div class="mb-3">
+                    <label class="form-label fw-semibold">Approval Status</label>
+                    <select class="form-select shadow-sm" name="approvals" id="approval-status-select">
+                        <option value="APPROVED" class="text-success">✅ Approved</option>
+                        <option value="NOT_APPROVED" class="text-danger">❌ Not Approved</option>
+                        <option value="DELETED" class="text-secondary">🗑️ Deleted</option>
+                        <option value="VERIFICATION_PENDING" class="text-warning">⏳ Verification Pending</option>
+                    </select>
+                    </div>
+                </div>
+    
+            <!-- Footer -->
+            <div class="modal-footer d-flex justify-content-between bg-light border-0 rounded-bottom-4 px-4 py-3">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                <i class="bi-x-circle me-1"></i> Cancel
+                </button>
+                <button type="submit" class="btn btn-primary shadow-sm">
+                <i class="bi-save2 me-1"></i> Save Changes
+                </button>
+            </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <!-- End Approval Modal -->
+  
+  <!-- Script to fill modal -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      var approvalModal = document.getElementById("approvalModal");
+      approvalModal.addEventListener("show.bs.modal", function (event) {
+        var button = event.relatedTarget;
+        var propertyId = button.getAttribute("data-property-id");
+        var currentStatus = button.getAttribute("data-current-status");
+  
+        document.getElementById("property-id-input").value = propertyId;
+        document.getElementById("approval-status-select").value = currentStatus;
+      });
+    });
+  </script>

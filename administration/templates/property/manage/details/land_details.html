@@ -1,0 +1,832 @@
+{% extends 'base-operation/base.html' %}
+{% block content %}
+
+<div class="content container-fluid py-4">
+    <div class="row">
+        <div class="col-lg-12">
+            <!-- Card -->
+            <div class="card mb-3 mb-lg-5">
+                <!-- Header -->
+                <div class="card-header card-header-content-between">
+                    <h4 class="card-header-title">Media</h4>
+                </div> 
+                <!-- Body -->
+                <div class="card-body">
+                    <!-- Gallery -->
+                    <div id="fancyboxGallery" class="js-fancybox row justify-content-sm-center gx-3"> 
+                        {% for img in property_images %}
+                            {% if img %}
+                                <div class="col-6 col-sm-4 col-md-3 mb-3 mb-lg-5">
+                                    <!-- Card -->
+                                    <div class="card card-sm">
+                                        <img class="card-img-top img-fluid rounded" 
+                                             src="{{ img.url }}" 
+                                             alt="Property Image"
+                                             style="height: 200px; object-fit: cover;">
+                                        <div class="card-body p-2">
+                                            <div class="row text-center gx-0">
+                                                <div class="col">
+                                                    <a class="text-body" href="{{ img.url }}" 
+                                                       data-bs-toggle="tooltip" 
+                                                       data-bs-placement="top" 
+                                                       title="View" 
+                                                       data-fslightbox="gallery">
+                                                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye" viewBox="0 0 16 16">
+                                                            <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13 13 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5s3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5s-3.879-1.168-5.168-2.457A13 13 0 0 1 1.172 8z"/>
+                                                            <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0"/>
+                                                        </svg>
+                                                    </a>
+                                                </div>  
+                                            </div> 
+                                        </div> 
+                                    </div> 
+                                </div>
+                            {% endif %}
+                        {% endfor %} 
+                    </div>  
+                </div> 
+            </div>
+        </div>
+        
+            
+            
+            <div class="card mb-3 mb-lg-5">
+                <div class="card-header">
+                    <h4 class="card-header-title">Property Advertising</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+            
+                        <!-- Title -->
+                        <div class="col-6">
+                            <label class="form-label fw-semibold text-muted small">Title</label>
+                            <div class="fs-5 fw-bold text-dark">{{ land.title|default:"-" }}</div>
+                        </div>
+            
+                       
+            
+                        <!-- Indications -->
+                        <div class="col-6">
+                            <label class="form-label fw-semibold text-muted small">Indications</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% for item in land.indication.all %}
+                                    <span class="badge bg-info me-1">{{ item }}</span>
+                                {% empty %}
+                                    -
+                                {% endfor %}
+                            </div>
+                        </div>
+                         <!-- Description -->
+                         <div class="col-12">
+                            <label class="form-label fw-semibold text-muted small">Description</label>
+                            <div class="fs-5 fw-bold text-dark">{{ land.description|default:"-" }}</div>
+                        </div>
+            
+                    </div>
+                </div>
+            </div>
+            <div class="card mb-3 mb-lg-5">
+                <div class="card-header">
+                    <h4 class="card-header-title">Land Category & Type Details</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+            
+                        <!-- Land Category -->
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Land Category</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {{ land.get_land_category_type_display|default:"-" }}
+                            </div>
+                        </div>
+            
+                        <!-- Types of Land -->
+                        <div class="col-lg-4 col-md-6 col-sm-12">
+                            <label class="form-label fw-semibold text-muted small">Types of Land</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% for type in land.types_of_land.all %}
+                                    <span class="badge bg-secondary me-1">{{ type }}</span>
+                                {% empty %}
+                                    -
+                                {% endfor %}
+                            </div>
+                        </div>
+            
+                        <!-- Scope of Land -->
+                        <div class="col-lg-4 col-md-6 col-sm-12">
+                            <label class="form-label fw-semibold text-muted small">Scope of Land</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% for scope in land.scope_of_land.all %}
+                                    <span class="badge bg-info me-1">{{ scope }}</span>
+                                {% empty %}
+                                    -
+                                {% endfor %}
+                            </div>
+                        </div>
+            
+                        <!-- Present Utility -->
+                        <div class="col-lg-4 col-md-6 col-sm-12">
+                            <label class="form-label fw-semibold text-muted small">Present Utility of Land</label>
+                            <div class="fs-5 fw-bold text-dark">{{ land.present_utility_of_land|default:"-" }}</div>
+                        </div>
+            
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mb-3 mb-lg-5">
+                <div class="card-header">
+                    <h4 class="card-header-title">Price</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <div class="form-group">
+                                <label class="form-label fw-semibold text-muted small">Price Per Cent</label>
+                                <div class="fs-5 fw-bold text-dark">{{ land.property_price_per_cent|default:"-" }}</div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <div class="form-group">
+                                <label class="form-label fw-semibold text-muted small">Total Price</label>
+                                <div class="fs-5 fw-bold text-dark">{{ land.property_total_price|default:"-" }}</div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <div class="form-group">
+                                <label class="form-label fw-semibold text-muted small">Negotiable</label>
+                                <div class="fs-5 fw-bold text-dark">
+                                    {% if land.property_price_negotiable %}
+                                        <span class="badge bg-success">Yes</span>
+                                    {% elif land.property_price_negotiable == False %}
+                                        <span class="badge bg-danger">No</span>
+                                    {% else %}
+                                        -
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-3 mb-lg-5">
+                <div class="card-header">
+                    <h4 class="card-header-title">Measurement</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-lg-2 col-md-4 col-sm-6">
+                            <div class="form-group">
+                                <label class="form-label fw-semibold text-muted small">Cent</label>
+                                <div class="fs-5 fw-bold text-dark">{{ land.cent|default:"-" }}</div>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-sm-6">
+                            <div class="form-group">
+                                <label class="form-label fw-semibold text-muted small">Acre</label>
+                                <div class="fs-5 fw-bold text-dark">{{ land.acre|default:"-" }}</div>
+                            </div>
+                        </div> 
+                        <div class="col-lg-2 col-md-4 col-sm-6">
+                            <div class="form-group">
+                                <label class="form-label fw-semibold text-muted small">Hectare</label>
+                                <div class="fs-5 fw-bold text-dark">{{ land.hectare|default:"-" }}</div>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-sm-6">
+                            <div class="form-group">
+                                <label class="form-label fw-semibold text-muted small">Ares</label>
+                                <div class="fs-5 fw-bold text-dark">{{ land.ares|default:"-" }}</div>
+                            </div>
+                        </div> 
+                        <div class="col-lg-2 col-md-4 col-sm-6">
+                            <div class="form-group">
+                                <label class="form-label fw-semibold text-muted small">Square Feet</label>
+                                <div class="fs-5 fw-bold text-dark">{{ land.square_feet|default:"-" }}</div>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-sm-6">
+                            <div class="form-group">
+                                <label class="form-label fw-semibold text-muted small">Square Meter</label>
+                                <div class="fs-5 fw-bold text-dark">{{ land.square_meter|default:"-" }}</div>
+                            </div>
+                        </div> 
+                        <div class="col-lg-2 col-md-4 col-sm-6">
+                            <div class="form-group">
+                                <label class="form-label fw-semibold text-muted small">Square Yard</label>
+                                <div class="fs-5 fw-bold text-dark">{{ land.square_yard|default:"-" }}</div>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-sm-6">
+                            <div class="form-group">
+                                <label class="form-label fw-semibold text-muted small">Square Mile</label>
+                                <div class="fs-5 fw-bold text-dark">{{ land.square_mile|default:"-" }}</div>
+                            </div>
+                        </div> 
+                        <div class="col-lg-2 col-md-4 col-sm-6">
+                            <div class="form-group">
+                                <label class="form-label fw-semibold text-muted small">Road Width (Feet)</label>
+                                <div class="fs-5 fw-bold text-dark">{{ land.road_width_feet|default:"-" }}</div>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-md-4 col-sm-6">
+                            <div class="form-group">
+                                <label class="form-label fw-semibold text-muted small">Road Width (Meter)</label>
+                                <div class="fs-5 fw-bold text-dark">{{ land.road_width_meter|default:"-" }}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-3 mb-lg-5">
+                <div class="card-header">
+                    <h4 class="card-header-title">Address</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-lg-2 col-md-4 col-sm-6">
+                            <div class="form-group">
+                                <label class="form-label fw-semibold text-muted small">Land Name</label>
+                                <div class="fs-5 fw-bold text-dark">{{ land.land_name|default:"-" }}</div>
+                            </div>
+                        </div>
+            
+                        <div class="col-lg-2 col-md-4 col-sm-6">
+                            <div class="form-group">
+                                <label class="form-label fw-semibold text-muted small">Place</label>
+                                <div class="fs-5 fw-bold text-dark">{{ land.place|default:"-" }}</div>
+                            </div>
+                        </div>
+            
+                        <div class="col-lg-2 col-md-4 col-sm-6">
+                            <div class="form-group">
+                                <label class="form-label fw-semibold text-muted small">Post</label>
+                                <div class="fs-5 fw-bold text-dark">{{ land.post|default:"-" }}</div>
+                            </div>
+                        </div>
+            
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <div class="form-group">
+                                <label class="form-label fw-semibold text-muted small">Panchayat / Municipality / Corporation</label>
+                                <div class="fs-5 fw-bold text-dark">{{ land.panchayat_or_municipality_or_corporation|default:"-" }}</div>
+                            </div>
+                        </div>
+            
+                        <div class="col-lg-2 col-md-4 col-sm-6">
+                            <div class="form-group">
+                                <label class="form-label fw-semibold text-muted small">Taluk</label>
+                                <div class="fs-5 fw-bold text-dark">{{ land.taluk|default:"-" }}</div>
+                            </div>
+                        </div>
+            
+                        <div class="col-lg-2 col-md-4 col-sm-6">
+                            <div class="form-group">
+                                <label class="form-label fw-semibold text-muted small">Pincode</label>
+                                <div class="fs-5 fw-bold text-dark">{{ land.pincode|default:"-" }}</div>
+                            </div>
+                        </div>
+            
+                        <div class="col-lg-2 col-md-4 col-sm-6">
+                            <div class="form-group">
+                                <label class="form-label fw-semibold text-muted small">District</label>
+                                <div class="fs-5 fw-bold text-dark">{{ land.district|default:"-" }}</div>
+                            </div>
+                        </div>
+            
+                        <div class="col-lg-2 col-md-4 col-sm-6">
+                            <div class="form-group">
+                                <label class="form-label fw-semibold text-muted small">State</label>
+                                <div class="fs-5 fw-bold text-dark">{{ land.state|default:"-" }}</div>
+                            </div>
+                        </div>
+            
+                        <div class="col-lg-2 col-md-4 col-sm-6">
+                            <div class="form-group">
+                                <label class="form-label fw-semibold text-muted small">Country</label>
+                                <div class="fs-5 fw-bold text-dark">{{ land.country|default:"-" }}</div>
+                            </div>
+                        </div>
+            
+                        <div class="col-lg-4 col-md-6 col-sm-12">
+                            <div class="form-group">
+                                <label class="form-label fw-semibold text-muted small">Address</label>
+                                <div class="fs-5 fw-bold text-dark">{{ land.address|default:"-" }}</div>
+                            </div>
+                        </div>
+            
+                        <div class="col-lg-4 col-md-6 col-sm-12">
+                            <div class="form-group">
+                                <label class="form-label fw-semibold text-muted small">Landmark</label>
+                                <div class="fs-5 fw-bold text-dark">{{ land.landmark|default:"-" }}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card mb-3 mb-lg-5">
+                <div class="card-header">
+                    <h4 class="card-header-title">Nearby - Bus Stops</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        {% if land.nearest_bus_stop_name_1 or land.nearest_bus_km_1 %}
+                        <div class="col-lg-4 col-md-6 col-sm-12">
+                            <div class="form-group">
+                                <label class="form-label fw-semibold text-muted small">Bus Stop 1</label>
+                                <div class="fs-5 fw-bold text-dark">
+                                    {{ land.nearest_bus_stop_name_1|default:"-" }}
+                                    {% if land.nearest_bus_km_1 %}
+                                        <span class="text-muted small">({{ land.nearest_bus_km_1 }} km)</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+            
+                        {% if land.nearest_bus_stop_name_2 or land.nearest_bus_km_2 %}
+                        <div class="col-lg-4 col-md-6 col-sm-12">
+                            <div class="form-group">
+                                <label class="form-label fw-semibold text-muted small">Bus Stop 2</label>
+                                <div class="fs-5 fw-bold text-dark">
+                                    {{ land.nearest_bus_stop_name_2|default:"-" }}
+                                    {% if land.nearest_bus_km_2 %}
+                                        <span class="text-muted small">({{ land.nearest_bus_km_2 }} km)</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+            
+                        {% if land.nearest_bus_stop_name_3 or land.nearest_bus_km_3 %}
+                        <div class="col-lg-4 col-md-6 col-sm-12">
+                            <div class="form-group">
+                                <label class="form-label fw-semibold text-muted small">Bus Stop 3</label>
+                                <div class="fs-5 fw-bold text-dark">
+                                    {{ land.nearest_bus_stop_name_3|default:"-" }}
+                                    {% if land.nearest_bus_km_3 %}
+                                        <span class="text-muted small">({{ land.nearest_bus_km_3 }} km)</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <div class="card mb-3 mb-lg-5">
+                <div class="card-header">
+                    <h4 class="card-header-title">Nearby - Towns</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        {% if land.town_name_1 or land.town_name_km_1 %}
+                        <div class="col-lg-4 col-md-6 col-sm-12">
+                            <div class="form-group">
+                                <label class="form-label fw-semibold text-muted small">Town 1</label>
+                                <div class="fs-5 fw-bold text-dark">
+                                    {{ land.town_name_1|default:"-" }}
+                                    {% if land.town_name_km_1 %}
+                                        <span class="text-muted small">({{ land.town_name_km_1 }} km)</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+            
+                        {% if land.town_name_2 or land.town_name_km_2 %}
+                        <div class="col-lg-4 col-md-6 col-sm-12">
+                            <div class="form-group">
+                                <label class="form-label fw-semibold text-muted small">Town 2</label>
+                                <div class="fs-5 fw-bold text-dark">
+                                    {{ land.town_name_2|default:"-" }}
+                                    {% if land.town_name_km_2 %}
+                                        <span class="text-muted small">({{ land.town_name_km_2 }} km)</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+            
+                        {% if land.town_name_3 or land.town_name_km_3 %}
+                        <div class="col-lg-4 col-md-6 col-sm-12">
+                            <div class="form-group">
+                                <label class="form-label fw-semibold text-muted small">Town 3</label>
+                                <div class="fs-5 fw-bold text-dark">
+                                    {{ land.town_name_3|default:"-" }}
+                                    {% if land.town_name_km_3 %}
+                                        <span class="text-muted small">({{ land.town_name_km_3 }} km)</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <div class="card mb-3 mb-lg-5">
+                <div class="card-header">
+                    <h4 class="card-header-title">Amenities within Radius</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+            
+                        {% if land.within_2_km_radius.all %}
+                        <div class="col-4">
+                            <div class="form-group">
+                                <label class="form-label fw-semibold text-muted small">Within 2 KM</label>
+                                <div class="fs-5 fw-bold text-dark">
+                                    {% for amenity in land.within_2_km_radius.all %}
+                                        <span class="badge bg-primary me-1">{{ amenity }}</span>
+                                    {% empty %}
+                                        -
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+            
+                        {% if land.within_5_km_radius.all %}
+                        <div class="col-4">
+                            <div class="form-group">
+                                <label class="form-label fw-semibold text-muted small">Within 5 KM</label>
+                                <div class="fs-5 fw-bold text-dark">
+                                    {% for amenity in land.within_5_km_radius.all %}
+                                        <span class="badge bg-success me-1">{{ amenity }}</span>
+                                    {% empty %}
+                                        -
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+            
+                        {% if land.within_10_km_radius.all %}
+                        <div class="col-4">
+                            <div class="form-group">
+                                <label class="form-label fw-semibold text-muted small">Within 10 KM</label>
+                                <div class="fs-5 fw-bold text-dark">
+                                    {% for amenity in land.within_10_km_radius.all %}
+                                        <span class="badge bg-warning text-dark me-1">{{ amenity }}</span>
+                                    {% empty %}
+                                        -
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+            
+                    </div>
+                </div>
+            </div>
+            <div class="card mb-3 mb-lg-5">
+                <div class="card-header">
+                    <h4 class="card-header-title">Property More Details</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+            
+                        <!-- Ward Info -->
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Ward Name</label>
+                            <div class="fs-5 fw-bold text-dark">{{ land.ward_name|default:"-" }}</div>
+                        </div>
+            
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Ward No</label>
+                            <div class="fs-5 fw-bold text-dark">{{ land.ward_no|default:"-" }}</div>
+                        </div>
+            
+                        <!-- Town Info -->
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Town From</label>
+                            <div class="fs-5 fw-bold text-dark">{{ land.town_form|default:"-" }}</div>
+                        </div>
+            
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Town To</label>
+                            <div class="fs-5 fw-bold text-dark">{{ land.town_to|default:"-" }}</div>
+                        </div>
+            
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Town Name</label>
+                            <div class="fs-5 fw-bold text-dark">{{ land.town_name|default:"-" }}</div>
+                        </div>
+            
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Town Radius</label>
+                            <div class="fs-5 fw-bold text-dark">{{ land.town_radius|default:"-" }}</div>
+                        </div>
+            
+                        <!-- Water Source -->
+                        <div class="col-lg-4 col-md-6 col-sm-12">
+                            <label class="form-label fw-semibold text-muted small">Water Source</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% for source in land.water_source.all %}
+                                    <span class="badge bg-info text-dark me-1">{{ source }}</span>
+                                {% empty %}
+                                    -
+                                {% endfor %}
+                            </div>
+                        </div>
+            
+                        <!-- Electricity Source -->
+                        <div class="col-lg-4 col-md-6 col-sm-12">
+                            <label class="form-label fw-semibold text-muted small">Electricity Source</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% for source in land.electricity_source.all %}
+                                    <span class="badge bg-warning text-dark me-1">{{ source }}</span>
+                                {% empty %}
+                                    -
+                                {% endfor %}
+                            </div>
+                        </div>
+            
+                        <!-- View Point -->
+                        <div class="col-lg-4 col-md-6 col-sm-12">
+                            <label class="form-label fw-semibold text-muted small">View Point</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% for view in land.view_point.all %}
+                                    <span class="badge bg-success me-1">{{ view }}</span>
+                                {% empty %}
+                                    -
+                                {% endfor %}
+                            </div>
+                        </div>
+            
+                        <!-- View Details -->
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">View Distance</label>
+                            <div class="fs-5 fw-bold text-dark">{{ land.view_distance|default:"-" }}</div>
+                        </div>
+            
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">View Radius</label>
+                            <div class="fs-5 fw-bold text-dark">{{ land.view_radius|default:"-" }}</div>
+                        </div>
+            
+                        <!-- Boolean Options -->
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Ready for Part Sale</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% if land.ready_for_part_sale %}✅{% else %}❌{% endif %}
+                            </div>
+                        </div>
+            
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Exchange Cash Part</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% if land.exchange_cash_part %}✅{% else %}❌{% endif %}
+                            </div>
+                        </div>
+            
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Exchange Property Part</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% if land.exchange_property_part %}✅{% else %}❌{% endif %}
+                            </div>
+                        </div>
+            
+                        <!-- Other Info -->
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Upcoming Project Name</label>
+                            <div class="fs-5 fw-bold text-dark">{{ land.upcomming_project_name|default:"-" }}</div>
+                        </div>
+            
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Current Sources of Income</label>
+                            <div class="fs-5 fw-bold text-dark">{{ land.current_sources_of_income|default:"-" }}</div>
+                        </div>
+            
+                        <!-- Types of Soil -->
+                        <div class="col-lg-6 col-md-6 col-sm-12">
+                            <label class="form-label fw-semibold text-muted small">Types of Soil</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% for soil in land.types_of_soil.all %}
+                                    <span class="badge bg-secondary me-1">{{ soil }}</span>
+                                {% empty %}
+                                    -
+                                {% endfor %}
+                            </div>
+                        </div>
+            
+                    </div>
+                </div>
+            </div>
+            <div class="card mb-3 mb-lg-5">
+                <div class="card-header">
+                    <h4 class="card-header-title">Owner Details</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+            
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Full Name</label>
+                            <div class="fs-5 fw-bold text-dark">{{ land.owner_full_name|default:"-" }}</div>
+                        </div>
+            
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Phone</label>
+                            <div class="fs-5 fw-bold text-dark">{{ land.owner_phone|default:"-" }}</div>
+                        </div>
+            
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">WhatsApp Number</label>
+                            <div class="fs-5 fw-bold text-dark">{{ land.owner_whatsapp_number|default:"-" }}</div>
+                        </div>
+            
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Email</label>
+                            <div class="fs-5 fw-bold text-dark">{{ land.owner_email|default:"-" }}</div>
+                        </div>
+            
+                        <div class="col-lg-4 col-md-6 col-sm-12">
+                            <label class="form-label fw-semibold text-muted small">Address</label>
+                            <div class="fs-5 fw-bold text-dark">{{ land.owner_address|default:"-" }}</div>
+                        </div>
+            
+                        <div class="col-lg-4 col-md-6 col-sm-12">
+                            <label class="form-label fw-semibold text-muted small">Home Name</label>
+                            <div class="fs-5 fw-bold text-dark">{{ land.owner_home_name|default:"-" }}</div>
+                        </div>
+            
+                        <div class="col-lg-4 col-md-6 col-sm-12">
+                            <label class="form-label fw-semibold text-muted small">Place</label>
+                            <div class="fs-5 fw-bold text-dark">{{ land.owner_place|default:"-" }}</div>
+                        </div>
+            
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Post</label>
+                            <div class="fs-5 fw-bold text-dark">{{ land.owner_post|default:"-" }}</div>
+                        </div>
+            
+                        <div class="col-lg-5 col-md-8 col-sm-12">
+                            <label class="form-label fw-semibold text-muted small">Panchayat / Municipality / Corporation</label>
+                            <div class="fs-5 fw-bold text-dark">{{ land.owner_panchayat_or_municipality_or_corporation|default:"-" }}</div>
+                        </div>
+            
+                        <div class="col-lg-2 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Taluk</label>
+                            <div class="fs-5 fw-bold text-dark">{{ land.owner_taluk|default:"-" }}</div>
+                        </div>
+            
+                        <div class="col-lg-3 col-md-6 col-sm-12">
+                            <label class="form-label fw-semibold text-muted small">District</label>
+                            <div class="fs-5 fw-bold text-dark">{{ land.owner_district|default:"-" }}</div>
+                        </div>
+            
+                        <div class="col-lg-2 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">State</label>
+                            <div class="fs-5 fw-bold text-dark">{{ land.owner_state|default:"-" }}</div>
+                        </div>
+            
+                        <div class="col-lg-2 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Country</label>
+                            <div class="fs-5 fw-bold text-dark">{{ land.owner_country|default:"-" }}</div>
+                        </div>
+            
+                        <div class="col-lg-3 col-md-6 col-sm-12">
+                            <label class="form-label fw-semibold text-muted small">Location</label>
+                            <div class="fs-5 fw-bold text-dark">{{ land.owner_location|default:"-" }}</div>
+                        </div>
+            
+                        <div class="col-lg-3 col-md-6 col-sm-12">
+                            <label class="form-label fw-semibold text-muted small">Via</label>
+                            <div class="fs-5 fw-bold text-dark">{{ land.owner_via|default:"-" }}</div>
+                        </div>
+            
+                        <div class="col-lg-2 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Pincode</label>
+                            <div class="fs-5 fw-bold text-dark">{{ land.owner_pincode|default:"-" }}</div>
+                        </div>
+            
+                        <div class="col-lg-4 col-md-6 col-sm-12">
+                            <label class="form-label fw-semibold text-muted small">Authorized/Delegated Name</label>
+                            <div class="fs-5 fw-bold text-dark">{{ land.owner_authorized_delegated_name|default:"-" }}</div>
+                        </div>
+            
+                        <div class="col-lg-4 col-md-6 col-sm-12">
+                            <label class="form-label fw-semibold text-muted small">Authorized/Delegated Contact Number</label>
+                            <div class="fs-5 fw-bold text-dark">{{ land.owner_authorized_delegated_contact_number|default:"-" }}</div>
+                        </div>
+            
+                    </div>
+                </div>
+            </div>
+            <div class="card mb-3 mb-lg-5">
+                <div class="card-header">
+                    <h4 class="card-header-title">Property Location</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+            
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Latitude</label>
+                            <div class="fs-5 fw-bold text-dark">{{ land.latitude|default:"-" }}</div>
+                        </div>
+            
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Longitude</label>
+                            <div class="fs-5 fw-bold text-dark">{{ land.longitude|default:"-" }}</div>
+                        </div>
+            
+                        {% if land.latitude and land.longitude %}
+                        <div class="col-12 mt-3">
+                            <iframe 
+                                class="map-content" 
+                                width="100%" 
+                                height="400" 
+                                style="border-radius:0.5rem; border:0;" 
+                                src="https://www.google.com/maps/embed/v1/place?key=AIzaSyB99swqOyEAPPvcn3CtMuWGWo2DrCEpZRk&q={{ land.latitude }},{{ land.longitude }}" 
+                                allowfullscreen 
+                                loading="lazy">
+                            </iframe>
+                        </div>
+                        {% endif %}
+            
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mb-3 mb-lg-5">
+                <div class="card-header">
+                    <h4 class="card-header-title">Common / Administrative Details</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+            
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Hide Property</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% if land.hide_property %}✅{% else %}❌{% endif %}
+                            </div>
+                        </div>
+            
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Approval Status</label>
+                            <div class="fs-5 fw-bold text-dark">{{ land.approvals|default:"-" }}</div>
+                        </div>
+            
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Property Status</label>
+                            <div class="fs-5 fw-bold text-dark">{{ land.status|default:"-" }}</div>
+                        </div>
+            
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Custom ID</label>
+                            <div class="fs-5 fw-bold text-dark">{{ land.custom_id|default:"-" }}</div>
+                        </div>
+            
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Created At</label>
+                            <div class="fs-5 fw-bold text-dark">{{ land.created_at|date:"d M Y, H:i" }}</div>
+                        </div>
+            
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Updated At</label>
+                            <div class="fs-5 fw-bold text-dark">{{ land.updated_at|date:"d M Y, H:i" }}</div>
+                        </div>
+            
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Active</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% if land.is_active %}✅{% else %}❌{% endif %}
+                            </div>
+                        </div>
+            
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Deleted</label>
+                            <div class="fs-5 fw-bold text-dark">
+                                {% if land.is_deleted %}✅{% else %}❌{% endif %}
+                            </div>
+                        </div>
+            
+                        {% if land.deleted_at %}
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <label class="form-label fw-semibold text-muted small">Deleted At</label>
+                            <div class="fs-5 fw-bold text-dark">{{ land.deleted_at|date:"d M Y, H:i" }}</div>
+                        </div>
+                        {% endif %}
+            
+                        <div class="col-12">
+                            <label class="form-label fw-semibold text-muted small">Remarks</label>
+                            <div class="fs-5 fw-bold text-dark">{{ land.remarks|default:"-" }}</div>
+                        </div>
+            
+                    </div>
+                </div>
+            </div>
+ 
+                        
+            
+            
+
+
+ 
+        </div>
+        <!-- End Col --> 
+      </div> 
+
+</div> 
+{% endblock %}

@@ -1,0 +1,174 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+    <head> 
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">  
+        <title>Terms and Conditions</title>  
+        <link rel="shortcut icon" href="{% static 'logo/logo-header.png' %}">  
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">  
+        <link rel="stylesheet" href="{% static 'assets/css/vendor.min.css' %}"> 
+        <link rel="stylesheet" href="{% static 'assets/css/theme.min.css?v=1.0' %}">
+
+        <link rel="preload" href="{% static 'assets/css/theme.min.css' %}" data-hs-appearance="default" as="style">
+        <link rel="preload" href="{% static 'assets/css/theme-dark.min.css' %}" data-hs-appearance="dark" as="style">
+        {% include 'user_auth/public_user/public-js.html' %}
+        <!-- Bootstrap CSS --> 
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    </head>
+<body>
+
+  <script src="{% static 'assets/js/hs.theme-appearance.js' %}"></script>
+
+  <!-- ========== MAIN CONTENT ========== -->
+    <main id="content" role="main" class="main">
+        <div class="position-fixed top-0 end-0 start-0 bg-img-start" style="height: 32rem; background-image: url({% static 'assets/img/auth-cover/login-head.jpeg' %});">
+             <!-- Shape -->
+            <div class="shape shape-bottom zi-1">
+                <svg preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" viewBox="0 0 1921 273">
+                <polygon fill="#fff" points="0,273 1921,273 1921,0 " />
+                </svg>
+            </div>
+            <!-- End Shape -->
+        </div>
+
+    <!-- Content -->
+    <div class="container py-5 py-sm-7">
+      <a class="d-flex justify-content-center mb-5" href="{% url 'public_user_login' %}">
+        <img class="zi-2" src="{% static 'logo/logo-light.png' %}" alt="Image Description" style="width: 8rem;">
+      </a>
+
+      <div class="mx-auto" style="max-width: 60rem;">
+        <!-- Card -->
+        <div class="card card-lg mb-5">
+          <div class="card-body">
+            <div class="text-center">
+              <div class="mb-5">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h1 class="display-5 mb-0">Terms and Conditions</h1>
+                  <a class="btn btn-outline-primary btn-sm" href="{% url 'public_user_register' %}">Back to Register</a>
+                </div>
+                <p>Please read our terms and conditions carefully before using the Thanks A Lot platform.</p>
+              </div>
+            </div>
+
+            <!-- Terms and Conditions Content -->
+            <div class="terms-content">
+              <div class="mb-4">
+                <h4 class="text-primary">TAL REALITY VENTURES LLP</h4>
+                <p class="text-muted">Real Estate Platform Terms of Service</p>
+              </div>
+
+              <h3>1. Acceptance of Terms</h3>
+              <p>By accessing and using the Thanks A Lot real estate platform operated by TAL REALITY VENTURES LLP ("Company", "we", "us", or "our"), you ("User", "Agent", "Seller", "Buyer") accept and agree to be bound by these Terms and Conditions. These terms apply to all users including real estate agents, property sellers, buyers, and other platform users.</p>
+
+              <h3>2. Platform Services</h3>
+              <p>Thanks A Lot is a comprehensive real estate platform that facilitates connections between:</p>
+              <ul>
+                <li><strong>Real Estate Agents:</strong> Licensed professionals providing real estate services</li>
+                <li><strong>Property Sellers:</strong> Individuals or entities listing properties for sale</li>
+                <li><strong>Property Buyers:</strong> Individuals or entities seeking to purchase properties</li>
+                <li><strong>Other Users:</strong> Investors, consultants, and real estate service providers</li>
+              </ul>
+
+              <h3>3. User Registration and Verification</h3>
+              <p>All users must provide accurate, complete, and current information during registration. Real estate agents must provide valid licensing information and professional credentials. The Company reserves the right to verify all user information and may suspend accounts pending verification.</p>
+
+              <h3>4. Professional Standards and Conduct</h3>
+              <p>All users, particularly real estate professionals, must:</p>
+              <ul>
+                <li>Maintain the highest standards of professional conduct</li>
+                <li>Comply with all applicable real estate laws and regulations</li>
+                <li>Provide accurate property information and disclosures</li>
+                <li>Respect client confidentiality and privacy</li>
+                <li>Act in good faith in all transactions</li>
+              </ul>
+
+              <h3>5. Property Listings and Information</h3>
+              <p>Users posting property listings warrant that:</p>
+              <ul>
+                <li>All property information is accurate and up-to-date</li>
+                <li>They have proper authorization to list the property</li>
+                <li>All required disclosures are provided</li>
+                <li>Property images and descriptions are truthful</li>
+                <li>Pricing information is current and accurate</li>
+              </ul>
+
+              <h3>6. Commission and Fee Structure</h3>
+              <p>The platform may facilitate commission arrangements between agents, sellers, and buyers. All parties agree to honor agreed-upon commission structures and payment terms. The Company may charge platform fees as disclosed during registration or transaction processes.</p>
+
+              <h3>7. Data Protection and Privacy</h3>
+              <p>We are committed to protecting your personal and professional information. All user data is handled in accordance with applicable data protection laws and our Privacy Policy. Real estate professionals must comply with client data protection requirements.</p>
+
+              <h3>8. Prohibited Activities</h3>
+              <p>Users are strictly prohibited from:</p>
+              <ul>
+                <li>Providing false or misleading property information</li>
+                <li>Engaging in discriminatory practices</li>
+                <li>Violating fair housing laws and regulations</li>
+                <li>Using the platform for fraudulent activities</li>
+                <li>Circumventing platform commission structures</li>
+                <li>Harassing or intimidating other users</li>
+                <li>Posting inappropriate or offensive content</li>
+              </ul>
+
+              <h3>9. Intellectual Property Rights</h3>
+              <p>The Thanks A Lot platform, including its design, functionality, and content, is owned by TAL REALITY VENTURES LLP. Users retain rights to their original content but grant the Company a license to use such content for platform operations.</p>
+
+              <h3>10. Limitation of Liability</h3>
+              <p>TAL REALITY VENTURES LLP provides the platform "as is" and makes no warranties regarding property information accuracy, transaction outcomes, or user conduct. The Company's liability is limited to the maximum extent permitted by law. Users acknowledge that real estate transactions involve inherent risks.</p>
+
+              <h3>11. Dispute Resolution</h3>
+              <p>Any disputes arising from platform use or real estate transactions facilitated through the platform shall be resolved through binding arbitration in accordance with applicable arbitration rules. Users agree to attempt mediation before pursuing legal action.</p>
+
+              <h3>12. Compliance with Real Estate Laws</h3>
+              <p>All users must comply with local, state, and federal real estate laws and regulations. Licensed real estate professionals must maintain their licenses in good standing and adhere to their professional codes of conduct.</p>
+
+              <h3>13. Account Termination</h3>
+              <p>We reserve the right to suspend or terminate user accounts for violations of these terms, unprofessional conduct, or failure to maintain required licenses or credentials. Users may terminate their accounts at any time with proper notice.</p>
+
+              <h3>14. Platform Updates and Changes</h3>
+              <p>The Company may update platform features, modify services, or change these terms with appropriate notice to users. Continued use of the platform constitutes acceptance of such changes.</p>
+
+              <h3>15. Indemnification</h3>
+              <p>Users agree to indemnify and hold harmless TAL REALITY VENTURES LLP from any claims, damages, or losses arising from their use of the platform, violation of these terms, or real estate activities conducted through the platform.</p>
+
+              <h3>16. Governing Law</h3>
+              <p>These Terms and Conditions are governed by the laws of the jurisdiction where TAL REALITY VENTURES LLP is incorporated. Any legal proceedings shall be conducted in the appropriate courts of that jurisdiction.</p>
+
+              <h3>17. Contact Information</h3>
+              <p>For questions about these Terms and Conditions, platform support, or business inquiries, please contact us at:</p>
+              <div class="contact-info mt-3 p-3 bg-light rounded">
+                <strong>TAL REALITY VENTURES LLP</strong><br>
+                Email: <a href="mailto:info@thanksalot.com">info@thanksalot.com</a><br>
+                Platform: Thanks A Lot Real Estate
+              </div>
+
+              <div class="mt-4 p-3 border-start border-primary border-3 bg-light">
+                <small class="text-muted">
+                  <strong>Last Updated:</strong> {{ "now"|date:"F d, Y" }}<br>
+                  By using the Thanks A Lot platform, you acknowledge that you have read, understood, and agree to be bound by these Terms and Conditions.
+                </small>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+        <!-- End Card -->
+
+        <!-- Footer -->
+        <div class="text-center">
+          <p><a class="link" href="{% url 'public_user_register' %}">Back to Registration</a> | <a class="link" href="{% url 'public_user_login' %}">Sign in here</a></p>
+        </div>
+        <!-- End Footer -->
+      </div>
+    </div>
+    <!-- End Content -->
+  </main>
+  <!-- ========== END MAIN CONTENT ========== -->
+
+  <!-- JS Implementing Plugins -->
+  <script src="{% static 'assets/js/vendor.min.js' %}"></script> 
+  <script src="{% static 'assets/js/theme.min.js' %}"></script>  
+</body>
+</html>

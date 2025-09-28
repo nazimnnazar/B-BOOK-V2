@@ -1,0 +1,111 @@
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        new TomSelect('#{{ form.indication.id_for_label }}', {
+            plugins: ['remove_button'],
+            placeholder: 'Indications → Hot sale, Premium Listing Other',
+            persist: false,
+            create: false
+        });
+        new TomSelect('#{{ form.types_of_land.id_for_label }}', {
+            plugins: ['remove_button'],
+            placeholder: '  ',
+            persist: false,
+            create: false
+        });
+        new TomSelect('#{{ form.scope_of_land.id_for_label }}', {
+            plugins: ['remove_button'],
+            placeholder: '  ',
+            persist: false,
+            create: false
+        });
+        // Additional TomSelect dropdowns for radius options
+        new TomSelect('#{{ form.within_2_km_radius.id_for_label }}', {
+            plugins: ['remove_button'],
+            placeholder: 'Within 2 km radius',
+            persist: false,
+            create: false
+        });
+        new TomSelect('#{{ form.within_5_km_radius.id_for_label }}', {
+            plugins: ['remove_button'],
+            placeholder: 'Within 5 km radius',
+            persist: false,
+            create: false
+        });
+        new TomSelect('#{{ form.within_10_km_radius.id_for_label }}', {
+            plugins: ['remove_button'],
+            placeholder: 'Within 10 km radius',
+            persist: false,
+            create: false
+        });
+
+        // Add TomSelect for water_source, electricity_source, view_point, types_of_soil with "create: true" for "Add more"
+        new TomSelect('#{{ form.water_source.id_for_label }}', {
+            plugins: ['remove_button'],
+            placeholder: 'Select or add water source',
+            persist: false,
+            create: true
+        });
+        new TomSelect('#{{ form.electricity_source.id_for_label }}', {
+            plugins: ['remove_button'],
+            placeholder: 'Select or add electricity source',
+            persist: false,
+            create: true
+        });
+        new TomSelect('#{{ form.view_point.id_for_label }}', {
+            plugins: ['remove_button'],
+            placeholder: 'Select or add view point',
+            persist: false,
+            create: true
+        });
+        new TomSelect('#{{ form.types_of_soil.id_for_label }}', {
+            plugins: ['remove_button'],
+            placeholder: 'Select or add type of soil',
+            persist: false,
+            create: true
+        });
+
+        // single - select 
+        new TomSelect('#{{ form.state.id_for_label }}', {
+            plugins: ['remove_button'],
+            placeholder: 'Select state...',
+            maxItems: 1,  
+            create: true
+
+        });
+        new TomSelect('#{{ form.district.id_for_label }}', {
+            plugins: ['remove_button'],
+            placeholder: 'Select district...',
+            maxItems: 1,  
+            create: true
+
+        });
+        new TomSelect('#{{ form.panchayat_or_municipality_or_corporation.id_for_label }}', {
+            plugins: ['remove_button'],
+            placeholder: 'Select panchayat or municipality or corporation...',
+            maxItems: 1,   // single select
+            create: true
+
+        });
+        new TomSelect('#{{ form.taluk.id_for_label }}', {
+            plugins: ['remove_button'],
+            placeholder: 'Select taluk...',
+            maxItems: 1,  
+            create: true
+
+        });
+        new TomSelect('#{{ form.country.id_for_label }}', {
+            plugins: ['remove_button'],
+            placeholder: 'Select country...',
+            maxItems: 1,  
+            create: true
+
+        });
+        new TomSelect('#{{ form.referral_user.id_for_label }}', {
+            plugins: ['remove_button'],
+            placeholder: 'Select referral_user...',
+            maxItems: 1,  
+            create: true,
+            maxItems: null,   
+        });
+    });
+</script>

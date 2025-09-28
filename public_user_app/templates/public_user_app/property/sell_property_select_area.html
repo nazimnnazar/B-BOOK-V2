@@ -1,0 +1,199 @@
+{% extends 'public-user-base/user-base-app.html' %}
+{% load static %}
+{% block content %} 
+<div class="content container-fluid">
+    <div class="row justify-content-lg-center">  
+        <!-- Friendly Heading -->
+        <div class="col-12 mb-3">
+            <h4 class="fw-bold">
+                👋 Hey {{ user.public_profile.user_role }}, choose your smart entry option!
+            </h4>
+            <p class="text-muted">We’ve got some quick and easy ways for you to add data 🚀</p>
+        </div>
+        <div class="col-md-6">
+            <div class="row g-1">
+                <div class="col-6">
+                    <a class="card card-hover-shadow" href="{% url 'pb_sell_land_property' %}" style="background-color: #e24e4e;">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center"> 
+                                <div class="flex-grow-1 ms-2">
+                                    <h6 class="text-dark mb-1">🌍 Enter Land Data</h6> 
+                                </div> 
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-6">
+                    <a class="card card-hover-shadow" href="{% url 'pb_sell_residential_building' %}" style="background-color: #e24e4e;">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center"> 
+                                <div class="flex-grow-1 ms-2">
+                                    <h6 class="text-dark mb-1">🏠 Building Data</h6> 
+                                </div> 
+                            </div>
+                        </div>
+                    </a>
+                </div> 
+            </div>
+        </div>  
+        
+        <div class="d-grid gap-2 gap-lg-4">
+            <div class="row g-1">
+                <div class="col-8">
+                    <a class="card card-hover-shadow" href="{% url 'pb_sell_commercial_building' %}" style="background-color: #e24e4e;">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center"> 
+                                <div class="flex-grow-1 ms-2">
+                                    <h6 class="text-dark mb-1">🏢 Commercial Building </h6> 
+                                </div> 
+                            </div>
+                        </div>
+                    </a>
+                </div> 
+            </div>
+            <!-- Card -->
+            <a class="card card-hover-shadow" href="{% url 'pb_sell_property_quick_entry' %}" style="background-image: url('{% static 'assets/img/create-design/quick-entry.jpeg' %}'); background-size: cover;">
+                <div class="card-body">
+                    <div class="d-flex align-items-center"> 
+                        <div class="flex-grow-1 ms-4">
+                            <h3 class="text-white mb-1">⚡ Quick Data Entry</h3>
+                            <span class="text-white">Fast and efficient data entry</span>
+                        </div>
+                        <div class="ms-2 text-end">
+                            <i class="bi-chevron-right text-body text-inherit"></i>
+                        </div>
+                    </div>
+                </div>
+            </a> 
+            <a class="card card-hover-shadow disabled" href="#" style="background-image: url('{% static 'assets/img/create-design/ai.jpeg' %}'); background-size: cover;">
+                <div class="card-body">
+                    <div class="d-flex align-items-center"> 
+                        <div class="flex-grow-1 ms-4">
+                            <h3 class="text-white mb-1">🤖 AI Entry</h3>
+                            <span class="text-white">Coming Soon</span>
+                        </div>
+                        <div class="ms-2 text-end">
+                            <i class="bi-chevron-right text-body text-inherit"></i>
+                        </div>
+                    </div>
+                </div>
+            </a>  
+        </div> 
+
+        <div class="mt-5">
+            <div class="row g-1">
+                <div class="col-12">
+                    <!-- Card -->
+                    <div class="card shadow-sm rounded-3">
+                        <!-- Header -->
+                        <div class="card-header card-header-content-between">
+                            <h4 class="card-header-title">Register Your Rental Property</h4>
+                        </div>
+                        <!-- End Header --> 
+                        <div class="card-body">
+                            <p class="text-muted">
+                                You can list your rental property here. Select the type of property you want to register and 
+                            fill out the required details in the form.
+                            </p>
+        
+                            <ul class="list-group list-group-flush list-group-no-gutters">
+                                <!-- Land -->
+                                <li class="list-group-item">
+                                    <div class="d-flex"> 
+                                        <div class="flex-grow-1 ms-3">
+                                            <div class="row align-items-center">
+                                            <div class="col">
+                                                <h5 class="mb-0">Rental Land Entry</h5>
+                                            </div>
+                                            <div class="col-auto">
+                                                <a class="btn btn-success btn-sm" href="{% url 'pb_create_rental_property_land' %}">
+                                                    Add <span class="d-none d-sm-inline-block">Land</span>
+                                                    <i class="bi-plus-circle ms-1"></i>
+                                                </a>
+                                            </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+        
+                                <!-- Residential -->
+                                <li class="list-group-item">
+                                    <div class="d-flex"> 
+                                        <div class="flex-grow-1 ms-3">
+                                            <div class="row align-items-center">
+                                            <div class="col">
+                                                <h5 class="mb-0">Residential Building Entry</h5>
+                                            </div>
+                                            <div class="col-auto">
+                                                <a class="btn btn-success btn-sm" href="{% url 'pb_create_rental_property_residential_building' %}">
+                                                Add <span class="d-none d-sm-inline-block">Residential</span>
+                                                <i class="bi-plus-circle ms-1"></i>
+                                                </a>
+                                            </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                    
+                                <!-- Commercial -->
+                                <li class="list-group-item">
+                                    <div class="d-flex"> 
+                                        <div class="flex-grow-1 ms-3">
+                                            <div class="row align-items-center">
+                                            <div class="col">
+                                                <h5 class="mb-0">Commercial Building Entry</h5>
+                                            </div>
+                                            <div class="col-auto">
+                                                <a class="btn btn-success btn-sm" href="{% url 'pb_create_rental_property_commercial_building' %}">
+                                                Add <span class="d-none d-sm-inline-block">Commercial</span>
+                                                <i class="bi-plus-circle ms-1"></i>
+                                                </a>
+                                            </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+        
+                                <!-- Help Note -->
+                                <li class="list-group-item">
+                                    <span class="small text-muted">
+                                    Once submitted, our team will review and publish your rental property listing. 
+                                    Need help? <a class="link" href="#">Contact support</a>.
+                                    </span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+          <!-- End Col -->
+        <!-- Premium Disclaimer Section -->
+        <div class="mt-5">
+            <div class="p-4 rounded-3 shadow-sm" style="background: linear-gradient(145deg, #ffffff, #f4f6f9); border: 1px solid #e6e9ef;">
+                <div class="d-flex align-items-start"> 
+                    <div>
+                        <h6 class="fw-semibold mb-2" style="color: black;">    
+                            <i class="bi-shield-check text-primary" style="font-size: 1.0rem;"></i>
+                            Trust & Transparency</h6>
+                        <p class="small text-muted mb-3">
+                            Your property data is stored securely and handled with the highest privacy standards.  
+                            <strong>You always remain the owner of your data.</strong>
+                        </p>
+                        <div class="border-top pt-2 mt-2">
+                            <p class="small text-muted mb-1">⚠️ Please ensure all details you provide are accurate and genuine.</p>
+                            <p class="small text-muted mb-0">❌ Misleading or false submissions may lead to restrictions on your account.</p>
+                        </div>
+                        <div class="pt-3">
+                            <p class="small fw-semibold  mb-0" style="color: black;">
+                            ✅ Thanks a Lot is committed to safeguarding your privacy while helping you connect with the right buyers.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>  
+    </div>
+</div>
+{% endblock %}
