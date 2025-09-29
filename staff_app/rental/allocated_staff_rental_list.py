@@ -31,8 +31,7 @@ def get_staff_rental_properties(request, property_type):
                 "id", 
                 "pincode",
                 "post",
-                "land_category_type",
-                "owner_full_name",
+                "land_category_type", 
                 "rent_amount",
             )
             .order_by("-id")
@@ -43,8 +42,7 @@ def get_staff_rental_properties(request, property_type):
             data_list.append({
                 "id": prop.id, 
                 "pincode": getattr(prop, "pincode", "❌"),
-                "post": getattr(prop, "post", "❌"),
-                "owner_full_name": getattr(prop, "owner_full_name", "❌"),
+                "post": getattr(prop, "post", "❌"), 
                 "land_category_type_display": CHOICES.get(prop.land_category_type, "❌"),
                 "scope_of_land_display": ", ".join(s.name for s in prop.scope_of_land.all()) or "❌",
                 "types_of_land_display": ", ".join(t.name for t in prop.types_of_land.all()) or "❌",
@@ -62,8 +60,7 @@ def get_staff_rental_properties(request, property_type):
             "residential_building_type",
             "bedrooms",
             "bathrooms",
-            "rent_amount",
-            "owner_full_name",
+            "rent_amount", 
         ).order_by("-id")
         CHOICES = dict(RentalProperty.ResidentialBuildingType.choices)
         data_list = []
@@ -71,8 +68,7 @@ def get_staff_rental_properties(request, property_type):
             data_list.append({
                 "id": prop.id, 
                 "pincode": getattr(prop, "pincode", "❌"),
-                "post": getattr(prop, "post", "❌"),
-                "owner_full_name": getattr(prop, "owner_full_name", "❌"),
+                "post": getattr(prop, "post", "❌"), 
                 "residential_building_type_display": CHOICES.get(prop.residential_building_type, "❌"),
                 "bedrooms": getattr(prop, "bedrooms", "❌"),
                 "bathrooms": getattr(prop, "bathrooms", "❌"),
@@ -89,8 +85,7 @@ def get_staff_rental_properties(request, property_type):
             "pincode",
             "post",
             "commercial_building_type",
-            "rent_amount",
-            "owner_full_name",
+            "rent_amount", 
         ).order_by("-id")
         CHOICES = dict(RentalProperty.CommercialBuildingType.choices)
         data_list = []
@@ -98,8 +93,7 @@ def get_staff_rental_properties(request, property_type):
             data_list.append({
                 "id": prop.id, 
                 "pincode": getattr(prop, "pincode", "❌"),
-                "post": getattr(prop, "post", "❌"),
-                "owner_full_name": getattr(prop, "owner_full_name", "❌"),
+                "post": getattr(prop, "post", "❌"), 
                 "commercial_building_type_display": CHOICES.get(prop.commercial_building_type, "❌"),
                 "rent_amount": getattr(prop, "rent_amount", 0),
             })

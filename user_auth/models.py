@@ -185,7 +185,7 @@ class PublicUser(models.Model):
         related_name="public_addresses"
     )
 
-    terms_and_conditions = models.BooleanField(default=False)
+    terms_and_conditions = models.BooleanField(default=True)
     # Activity
     join_date = models.DateField(auto_now_add=True)
     last_active = models.DateTimeField(auto_now=True)

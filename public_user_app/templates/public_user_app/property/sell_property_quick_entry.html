@@ -5,17 +5,23 @@
     input.form-control,
     textarea.form-control,
     select.form-select {
-        border: 1px solid #000 !important; /* black border */
-        border-radius: 0.5rem !important;  /* slightly rounded */
-    } 
-    /* Mobile adjustments */
+        border: 1px solid #000 !important;  
+        border-radius: 0.5rem !important; 
+    }  
     @media (max-width: 768px) {
         input.form-control,
         textarea.form-control,
         select.form-select {
-            font-size: 0.8rem; /* smaller font */
-            padding: 0.25rem 0.5rem; /* smaller padding */
+            font-size: 0.8rem; 
+            padding: 0.25rem 0.5rem;  
         }
+    }  
+    #id_panchayat_or_municipality_or_corporation + .ts-wrapper .ts-control {
+        min-height: 4rem !important;          
+        border: 1.3px solid #000000 !important; 
+        border-radius: 0.5rem !important;
+        font-size: 1rem !important;
+        font-weight: 300; 
     } 
 </style>
 <div class="content container-fluid">
@@ -122,15 +128,20 @@
             <!-- Other Fields -->
             <div class="col-md-6 col-12">
                 <div class="form-floating">
-                    {{ form.place }}
-                    <label class="form-label">Place</label>
+                    {{ form.panchayat_or_municipality_or_corporation }}
+                    <label for="{{ form.panchayat_or_municipality_or_corporation.id_for_label }}" class="form-label">
+                        Panchayat / Municipality / Corporation
+                    </label>
                 </div>
             </div>
             <div class="col-md-6 col-12">
                 <div class="form-floating">
-                    {{ form.panchayat_or_municipality_or_corporation }} 
+                    {{ form.place }}
+                    <label class="form-label">Place</label>
                 </div>
             </div>
+           
+            
             <div class="col-md-3 col-6">
                 <div class="form-floating">
                     {{ form.property_price_per_cent }}
@@ -257,8 +268,7 @@
 
     document.addEventListener('DOMContentLoaded', function () {
         new TomSelect('#{{ form.panchayat_or_municipality_or_corporation.id_for_label }}', {
-            plugins: ['remove_button'],
-            placeholder: 'Select panchayat or municipality or corporation...',
+            plugins: ['remove_button'], 
             persist: false,
             create: false
         }); 

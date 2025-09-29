@@ -8,7 +8,7 @@
             <div class="card mb-3 mb-lg-5">
                 <!-- Header -->
                 <div class="card-header card-header-content-between">
-                    <h4 class="card-header-title">Media</h4>
+                    <h4 class="card-header-title">📸 Media</h4>
                 </div> 
                 <!-- Body -->
                 <div class="card-body">
@@ -47,18 +47,16 @@
                 </div> 
             </div>
         </div> 
-        <div class="card mb-3 mb-lg-5">
+        <!-- <div class="card mb-3 mb-lg-5">
             <div class="card-header">
                 <h4 class="card-header-title">Property Advertising</h4>
             </div>
             <div class="card-body">
-                <div class="row g-3"> 
-                    <!-- Title -->
+                <div class="row g-3">  
                     <div class="col-6">
                         <label class="form-label fw-semibold text-muted small">Title</label>
                         <div class="fs-5 fw-bold text-dark">{{ land.title|default:"-" }}</div>
-                    </div> 
-                    <!-- Indications -->
+                    </div>  
                     <div class="col-6">
                         <label class="form-label fw-semibold text-muted small">Indications</label>
                         <div class="fs-5 fw-bold text-dark">
@@ -68,65 +66,96 @@
                                 -
                             {% endfor %}
                         </div>
-                    </div>
-                        <!-- Description -->
+                    </div> 
                         <div class="col-12">
                         <label class="form-label fw-semibold text-muted small">Description</label>
                         <div class="fs-5 fw-bold text-dark">{{ land.description|default:"-" }}</div>
                     </div> 
                 </div>
             </div>
-        </div>
+        </div> -->
 
-        {% if property.land_category %}
-        <!-- ========== -->
-        <div class="card mb-3 mb-lg-5">
+        <div class="card mb-3 mb-lg-5 ">
             <div class="card-header">
-                <h4 class="card-header-title">Land Category & Type Details</h4>
+                <h5 class="mb-0"> 
+                <i class="bi bi-tree-fill me-2"></i>Land Category & Type Details</h5>
             </div>
             <div class="card-body">
-                <div class="row g-3"> 
+                <div class="row g-3">
+        
                     <!-- Land Category -->
-                    <div class="col-lg-3 col-md-4 col-sm-6">
-                        <label class="form-label fw-semibold text-muted small">Land Category</label>
-                        <div class="fs-5 fw-bold text-dark">
-                            {{ land.get_land_category_type_display|default:"-" }}
-                        </div>
-                    </div> 
-                    <!-- Types of Land -->
-                    <div class="col-lg-4 col-md-6 col-sm-12">
-                        <label class="form-label fw-semibold text-muted small">Types of Land</label>
-                        <div class="fs-5 fw-bold text-dark">
-                            {% for type in land.types_of_land.all %}
-                                <span class="badge bg-secondary me-1">{{ type }}</span>
-                            {% empty %}
-                                -
-                            {% endfor %}
-                        </div>
-                    </div> 
-                    <!-- Scope of Land -->
-                    <div class="col-lg-4 col-md-6 col-sm-12">
-                        <label class="form-label fw-semibold text-muted small">Scope of Land</label>
-                        <div class="fs-5 fw-bold text-dark">
-                            {% for scope in land.scope_of_land.all %}
-                                <span class="badge bg-info me-1">{{ scope }}</span>
-                            {% empty %}
-                                -
-                            {% endfor %}
+                    {% if land.get_land_category_type_display %}
+                    <div class="col-6 col-md-6 col-lg-3">
+                        <div class="p-3 border rounded-3 bg-light h-50 shadow-sm hover-shadow">
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="bi bi-card-list text-primary fs-5 me-2"></i>
+                                <span class="text-muted small fw-semibold">Land Category</span>
+                            </div>
+                            <div class="fw-bold fs-6 text-dark">
+                                {{ land.get_land_category_type_display }}
+                            </div>
                         </div>
                     </div>
+                    {% endif %}
+        
+                    <!-- Types of Land -->
+                    {% if land.types_of_land.all %}
+                    <div class="col-6 col-md-6 col-lg-4">
+                        <div class="p-3 border rounded-3 bg-light h-100 shadow-sm hover-shadow">
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="bi bi-grid-1x2-fill text-success fs-5 me-2"></i>
+                                <span class="text-muted small fw-semibold">Types of Land</span>
+                            </div>
+                            <div class="d-flex flex-wrap">
+                                {% for type in land.types_of_land.all %}
+                                    <span class="badge bg-success text-white me-1 mb-1">{{ type }}</span>
+                                {% empty %}
+                                    <span class="text-muted">-</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+        
+                    <!-- Scope of Land -->
+                    {% if land.scope_of_land.all %}
+                    <div class="col-6 col-md-6 col-lg-4">
+                        <div class="p-3 border rounded-3 bg-light h-100 shadow-sm hover-shadow">
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="bi bi-geo-alt-fill text-info fs-5 me-2"></i>
+                                <span class="text-muted small fw-semibold">Scope of Land</span>
+                            </div>
+                            <div class="d-flex flex-wrap">
+                                {% for scope in land.scope_of_land.all %}
+                                    <span class="badge bg-info text-white me-1 mb-1">{{ scope }}</span>
+                                {% empty %}
+                                    <span class="text-muted">-</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
         
                     <!-- Present Utility -->
-                    <div class="col-lg-4 col-md-6 col-sm-12">
-                        <label class="form-label fw-semibold text-muted small">Present Utility of Land</label>
-                        <div class="fs-5 fw-bold text-dark">{{ land.present_utility_of_land|default:"-" }}</div>
+                    {% if land.present_utility_of_land %}
+                    <div class="col-6 col-md-6 col-lg-4">
+                        <div class="p-3 border rounded-3 bg-light h-100 shadow-sm hover-shadow">
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="bi bi-lightning-fill text-warning fs-5 me-2"></i>
+                                <span class="text-muted small fw-semibold">Present Utility</span>
+                            </div>
+                            <div class="fw-bold fs-6 text-dark">
+                                {{ land.present_utility_of_land }}
+                            </div>
+                        </div>
                     </div>
+                    {% endif %}
         
                 </div>
             </div>
-        </div> 
-        <!-- ========= -->
-        {% endif %}
+        </div>
+         
+        
         {% if property.residential_building %}
          <!-- ========= -->
         <div class="card mb-3 mb-lg-5">
@@ -143,218 +172,197 @@
                             {{ residential_building.get_residential_building_type_display }}
                         </div>
                     </div>
-
+                    {% if residential_building.bhk %}
                     <div class="col-lg-2 col-md-4 col-sm-6">
                         <label class="form-label fw-semibold text-muted small">BHK</label>
                         <div class="fs-5 fw-bold text-dark">
                             {{ residential_building.bhk }}
                         </div>
                     </div>
-
+                    {% endif %}
+                    {% if residential_building.bedrooms %}
                     <!-- Bedrooms -->
                     <div class="col-lg-2 col-md-4 col-sm-6">
                         <label class="form-label fw-semibold text-muted small">Bedrooms</label>
-                        <div class="fs-5 fw-bold text-dark">
-                            {% if residential_building.bedrooms %}
-                                {{ residential_building.bedrooms }}
-                            {% else %}
-                                -
-                            {% endif %}
+                        <div class="fs-5 fw-bold text-dark"> 
+                            {{ residential_building.bedrooms }} 
                         </div>
                     </div>
-
+                    {% endif %}
+                    {% if residential_building.bathrooms %}
                     <!-- Bathrooms -->
                     <div class="col-lg-2 col-md-4 col-sm-6">
                         <label class="form-label fw-semibold text-muted small">Bathrooms</label>
                         <div class="fs-5 fw-bold text-dark">
-                            {% if residential_building.bathrooms %}
-                                {{ residential_building.bathrooms }}
-                            {% else %}
-                                -
-                            {% endif %}
+                            {{ residential_building.bathrooms }}
                         </div>
                     </div>
-
+                    {% endif %}
+                    {% if residential_building.kitchens %}
                     <!-- Kitchens -->
                     <div class="col-lg-2 col-md-4 col-sm-6">
                         <label class="form-label fw-semibold text-muted small">Kitchens</label>
                         <div class="fs-5 fw-bold text-dark">
-                            {% if residential_building.kitchens %}
+                             
                                 {{ residential_building.kitchens }}
-                            {% else %}
-                                -
-                            {% endif %}
+                       
                         </div>
                     </div>
-
+                    {% endif %}
+                    {% if residential_building.dining_hall %}
                     <!-- Dining Hall -->
                     <div class="col-lg-2 col-md-4 col-sm-6">
                         <label class="form-label fw-semibold text-muted small">Dining Hall</label>
                         <div class="fs-5 fw-bold text-dark">
-                            {% if residential_building.dining_hall %}
+                            
                                 {{ residential_building.dining_hall|yesno:"Yes,No" }}
-                            {% else %}
-                                -
-                            {% endif %}
+                           
                         </div>
                     </div>
-
+                    {% endif %}
+                    {% if residential_building.hall %}
                     <!-- Hall -->
                     <div class="col-lg-2 col-md-4 col-sm-6">
                         <label class="form-label fw-semibold text-muted small">Hall</label>
                         <div class="fs-5 fw-bold text-dark">
-                            {% if residential_building.hall %}
+                         
                                 {{ residential_building.hall|yesno:"Yes,No" }}
-                            {% else %}
-                                -
-                            {% endif %}
+                     
                         </div>
                     </div>
-
+                    {% endif %}
+                    {% if residential_building.living_rooms %}
                     <!-- Living Rooms -->
                     <div class="col-lg-2 col-md-4 col-sm-6">
                         <label class="form-label fw-semibold text-muted small">Living Rooms</label>
                         <div class="fs-5 fw-bold text-dark">
-                            {% if residential_building.living_rooms %}
+                        
                                 {{ residential_building.living_rooms }}
-                            {% else %}
-                                -
-                            {% endif %}
+                  
                         </div>
                     </div>
-
+                    {% endif %}
+                    {% if residential_building.balconies %}
                     <!-- Balconies -->
                     <div class="col-lg-2 col-md-4 col-sm-6">
                         <label class="form-label fw-semibold text-muted small">Balconies</label>
                         <div class="fs-5 fw-bold text-dark">
-                            {% if residential_building.balconies %}
+                      
                                 {{ residential_building.balconies }}
-                            {% else %}
-                                -
-                            {% endif %}
+                       
                         </div>
                     </div>
-
+                    {% endif %}
+                    {% if residential_building.furnishing %}
                     <!-- Furnishing -->
                     <div class="col-lg-2 col-md-4 col-sm-6">
                         <label class="form-label fw-semibold text-muted small">Furnishing</label>
                         <div class="fs-5 fw-bold text-dark">
-                            {% if residential_building.furnishing %}
+                     
                                 {{ residential_building.get_furnishing_display }}
-                            {% else %}
-                                -
-                            {% endif %}
+       
                         </div>
                     </div>
-
+                    {% endif %}
+                    {% if residential_building.building_age %}
                     <!-- Building Age -->
                     <div class="col-lg-2 col-md-4 col-sm-6">
                         <label class="form-label fw-semibold text-muted small">Building Age (Years)</label>
                         <div class="fs-5 fw-bold text-dark">
-                            {% if residential_building.building_age %}
+                        
                                 {{ residential_building.building_age }}
-                            {% else %}
-                                -
-                            {% endif %}
+                
                         </div>
                     </div>
-
+                    {% endif %}
+                    {% if residential_building.floor_number %}
                     <!-- Floor Number -->
                     <div class="col-lg-2 col-md-4 col-sm-6">
                         <label class="form-label fw-semibold text-muted small">Floor Number</label>
                         <div class="fs-5 fw-bold text-dark">
-                            {% if residential_building.floor_number %}
+                     
                                 {{ residential_building.floor_number }}
-                            {% else %}
-                                -
-                            {% endif %}
+                
                         </div>
                     </div>
-
+                    {% endif %}
+                    {% if residential_building.total_floors %}  
                     <!-- Total Floors -->
                     <div class="col-lg-2 col-md-4 col-sm-6">
                         <label class="form-label fw-semibold text-muted small">Total Floors</label>
                         <div class="fs-5 fw-bold text-dark">
-                            {% if residential_building.total_floors %}
+                         
                                 {{ residential_building.total_floors }}
-                            {% else %}
-                                -
-                            {% endif %}
+                  
                         </div>
-                    </div>
-
+                    </div> 
+                    {% endif %}
+                    {% if residential_building.parking_available %}
                     <!-- Parking Available -->
                     <div class="col-lg-2 col-md-4 col-sm-6">
                         <label class="form-label fw-semibold text-muted small">Parking Available</label>
                         <div class="fs-5 fw-bold text-dark">
-                            {% if residential_building.parking_available %}
+                            
                                 {{ residential_building.parking_available|yesno:"Yes,No" }}
-                            {% else %}
-                                -
-                            {% endif %}
+                          
                         </div>
                     </div>
-
+                    {% endif %}
+                    {% if residential_building.roof_type %}
                     <!-- Roof Type -->
                     <div class="col-lg-2 col-md-4 col-sm-6">
                         <label class="form-label fw-semibold text-muted small">Roof Type</label>
                         <div class="fs-5 fw-bold text-dark">
-                            {% if residential_building.roof_type %}
+                            
                                 {{ residential_building.get_roof_type_display }}
-                            {% else %}
-                                -
-                            {% endif %}
+                          
                         </div>
                     </div>
-
+                    {% endif %}
+                    {% if residential_building.has_garden %}
                     <!-- Garden -->
                     <div class="col-lg-2 col-md-4 col-sm-6">
                         <label class="form-label fw-semibold text-muted small">Garden</label>
                         <div class="fs-5 fw-bold text-dark">
-                            {% if residential_building.has_garden %}
+                            
                                 {{ residential_building.has_garden|yesno:"Yes,No" }}
-                            {% else %}
-                                -
-                            {% endif %}
+                          
                         </div>
                     </div>
-
+                    {% endif %}
+                    {% if residential_building.has_swimming_pool %}
                     <!-- Swimming Pool -->
                     <div class="col-lg-2 col-md-4 col-sm-6">
                         <label class="form-label fw-semibold text-muted small">Swimming Pool</label>
                         <div class="fs-5 fw-bold text-dark">
-                            {% if residential_building.has_swimming_pool %}
+                            
                                 {{ residential_building.has_swimming_pool|yesno:"Yes,No" }}
-                            {% else %}
-                                -
-                            {% endif %}
+                          
                         </div>
                     </div>
-
+                    {% endif %}
+                    {% if residential_building.has_playground %}
                     <!-- Playground -->
                     <div class="col-lg-2 col-md-4 col-sm-6">
                         <label class="form-label fw-semibold text-muted small">Playground</label>
                         <div class="fs-5 fw-bold text-dark">
-                            {% if residential_building.has_playground %}
+                            
                                 {{ residential_building.has_playground|yesno:"Yes,No" }}
-                            {% else %}
-                                -
-                            {% endif %}
+                          
                         </div>
                     </div>
-
+                    {% endif %}
+                    {% if residential_building.has_power_backup %}
                     <!-- Power Backup -->
                     <div class="col-lg-2 col-md-4 col-sm-6">
                         <label class="form-label fw-semibold text-muted small">Power Backup</label>
                         <div class="fs-5 fw-bold text-dark">
-                            {% if residential_building.has_power_backup %}
                                 {{ residential_building.has_power_backup|yesno:"Yes,No" }}
-                            {% else %}
-                                -
-                            {% endif %}
+                          
                         </div>
                     </div>
-
+                    {% endif %}
+                    {% if residential_building.furnished_details_available %}
                     <!-- Furnished Details Available -->
                     <div class="col-lg-2 col-md-4 col-sm-6">
                         <label class="form-label fw-semibold text-muted small">Furnished Details Available</label>
@@ -362,7 +370,7 @@
                             {{ residential_building.furnished_details_available|yesno:"Yes,No" }}
                         </div>
                     </div>
-  
+                    {% endif %}
                     <!-- Chair --> 
                     </div>
  
@@ -479,198 +487,273 @@
             </div>
         </div> 
          {% endif %}
-
-
-
+        <!-- =============PRICE-============= -->
         <div class="card mb-3 mb-lg-5">
-            <div class="card-header">
-                <h4 class="card-header-title">Price</h4>
+            <div class="card-header  ">
+                <h5 class="mb-0">💰 Price</h5>
             </div>
             <div class="card-body">
-                <div class="row g-3">
-                    <div class="col-lg-3 col-md-4 col-sm-6">
-                        <div class="form-group">
-                            <label class="form-label fw-semibold text-muted small">Price Per Cent</label>
-                            <div class="fs-5 fw-bold text-dark">{{ land.property_price_per_cent|default:"-" }}</div>
+                <div class="row g-2">
+                    {% if property.property_price_per_cent %}
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="d-flex flex-column align-items-center p-2 border rounded">
+                            <div class="fs-5">🪙</div>
+                            <small class="text-muted">Price per Cent</small>
+                            <strong class="fs-6">{{ property.property_price_per_cent }}</strong>
                         </div>
                     </div>
-                    <div class="col-lg-3 col-md-4 col-sm-6">
-                        <div class="form-group">
-                            <label class="form-label fw-semibold text-muted small">Total Price</label>
-                            <div class="fs-5 fw-bold text-dark">{{ land.property_total_price|default:"-" }}</div>
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-md-4 col-sm-6">
-                        <div class="form-group">
-                            <label class="form-label fw-semibold text-muted small">Negotiable</label>
-                            <div class="fs-5 fw-bold text-dark">
-                                {% if land.property_price_negotiable %}
-                                    <span class="badge bg-success">Yes</span>
-                                {% elif land.property_price_negotiable == False %}
-                                    <span class="badge bg-danger">No</span>
-                                {% else %}
-                                    -
-                                {% endif %}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div> 
-        <div class="card mb-3 mb-lg-5">
-            <div class="card-header">
-                <h4 class="card-header-title">Measurement</h4>
-            </div>
-            <div class="card-body">
-                <div class="row g-3">
-                    <div class="col-lg-2 col-md-4 col-sm-6">
-                        <div class="form-group">
-                            <label class="form-label fw-semibold text-muted small">Cent</label>
-                            <div class="fs-5 fw-bold text-dark">{{ land.cent|default:"-" }}</div>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-md-4 col-sm-6">
-                        <div class="form-group">
-                            <label class="form-label fw-semibold text-muted small">Acre</label>
-                            <div class="fs-5 fw-bold text-dark">{{ land.acre|default:"-" }}</div>
-                        </div>
-                    </div> 
-                    <div class="col-lg-2 col-md-4 col-sm-6">
-                        <div class="form-group">
-                            <label class="form-label fw-semibold text-muted small">Hectare</label>
-                            <div class="fs-5 fw-bold text-dark">{{ land.hectare|default:"-" }}</div>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-md-4 col-sm-6">
-                        <div class="form-group">
-                            <label class="form-label fw-semibold text-muted small">Ares</label>
-                            <div class="fs-5 fw-bold text-dark">{{ land.ares|default:"-" }}</div>
-                        </div>
-                    </div> 
-                    <div class="col-lg-2 col-md-4 col-sm-6">
-                        <div class="form-group">
-                            <label class="form-label fw-semibold text-muted small">Square Feet</label>
-                            <div class="fs-5 fw-bold text-dark">{{ land.square_feet|default:"-" }}</div>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-md-4 col-sm-6">
-                        <div class="form-group">
-                            <label class="form-label fw-semibold text-muted small">Square Meter</label>
-                            <div class="fs-5 fw-bold text-dark">{{ land.square_meter|default:"-" }}</div>
-                        </div>
-                    </div> 
-                    <div class="col-lg-2 col-md-4 col-sm-6">
-                        <div class="form-group">
-                            <label class="form-label fw-semibold text-muted small">Square Yard</label>
-                            <div class="fs-5 fw-bold text-dark">{{ land.square_yard|default:"-" }}</div>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-md-4 col-sm-6">
-                        <div class="form-group">
-                            <label class="form-label fw-semibold text-muted small">Square Mile</label>
-                            <div class="fs-5 fw-bold text-dark">{{ land.square_mile|default:"-" }}</div>
-                        </div>
-                    </div> 
-                    <div class="col-lg-2 col-md-4 col-sm-6">
-                        <div class="form-group">
-                            <label class="form-label fw-semibold text-muted small">Road Width (Feet)</label>
-                            <div class="fs-5 fw-bold text-dark">{{ land.road_width_feet|default:"-" }}</div>
-                        </div>
-                    </div>
-                    <div class="col-lg-2 col-md-4 col-sm-6">
-                        <div class="form-group">
-                            <label class="form-label fw-semibold text-muted small">Road Width (Meter)</label>
-                            <div class="fs-5 fw-bold text-dark">{{ land.road_width_meter|default:"-" }}</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div> 
-        <div class="card mb-3 mb-lg-5">
-            <div class="card-header">
-                <h4 class="card-header-title">Address</h4>
-            </div>
-            <div class="card-body">
-                <div class="row g-3">
-                    <div class="col-lg-2 col-md-4 col-sm-6">
-                        <div class="form-group">
-                            <label class="form-label fw-semibold text-muted small">Land Name</label>
-                            <div class="fs-5 fw-bold text-dark">{{ land.land_name|default:"-" }}</div>
-                        </div>
-                    </div>
+                    {% endif %}
         
-                    <div class="col-lg-2 col-md-4 col-sm-6">
-                        <div class="form-group">
-                            <label class="form-label fw-semibold text-muted small">Place</label>
-                            <div class="fs-5 fw-bold text-dark">{{ land.place|default:"-" }}</div>
+                    {% if property.property_total_price %}
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="d-flex flex-column align-items-center p-2 border rounded">
+                            <div class="fs-5">💵</div>
+                            <small class="text-muted">Total Price</small>
+                            <strong class="fs-6">{{ property.property_total_price }}</strong>
                         </div>
                     </div>
+                    {% endif %}
         
-                    <div class="col-lg-2 col-md-4 col-sm-6">
-                        <div class="form-group">
-                            <label class="form-label fw-semibold text-muted small">Post</label>
-                            <div class="fs-5 fw-bold text-dark">{{ land.post|default:"-" }}</div>
+                    {% if property.property_price_negotiable is not None %}
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="d-flex flex-column align-items-center p-2 border rounded">
+                            <div class="fs-5">🤝</div>
+                            <small class="text-muted">Negotiable</small>
+                            {% if property.property_price_negotiable %}
+                                <span class="badge bg-success">Yes</span>
+                            {% else %}
+                                <span class="badge bg-danger">No</span>
+                            {% endif %}
                         </div>
                     </div>
-        
-                    <div class="col-lg-3 col-md-4 col-sm-6">
-                        <div class="form-group">
-                            <label class="form-label fw-semibold text-muted small">Panchayat / Municipality / Corporation</label>
-                            <div class="fs-5 fw-bold text-dark">{{ land.panchayat_or_municipality_or_corporation|default:"-" }}</div>
-                        </div>
-                    </div>
-        
-                    <div class="col-lg-2 col-md-4 col-sm-6">
-                        <div class="form-group">
-                            <label class="form-label fw-semibold text-muted small">Taluk</label>
-                            <div class="fs-5 fw-bold text-dark">{{ land.taluk|default:"-" }}</div>
-                        </div>
-                    </div>
-        
-                    <div class="col-lg-2 col-md-4 col-sm-6">
-                        <div class="form-group">
-                            <label class="form-label fw-semibold text-muted small">Pincode</label>
-                            <div class="fs-5 fw-bold text-dark">{{ land.pincode|default:"-" }}</div>
-                        </div>
-                    </div>
-        
-                    <div class="col-lg-2 col-md-4 col-sm-6">
-                        <div class="form-group">
-                            <label class="form-label fw-semibold text-muted small">District</label>
-                            <div class="fs-5 fw-bold text-dark">{{ land.district|default:"-" }}</div>
-                        </div>
-                    </div>
-        
-                    <div class="col-lg-2 col-md-4 col-sm-6">
-                        <div class="form-group">
-                            <label class="form-label fw-semibold text-muted small">State</label>
-                            <div class="fs-5 fw-bold text-dark">{{ land.state|default:"-" }}</div>
-                        </div>
-                    </div>
-        
-                    <div class="col-lg-2 col-md-4 col-sm-6">
-                        <div class="form-group">
-                            <label class="form-label fw-semibold text-muted small">Country</label>
-                            <div class="fs-5 fw-bold text-dark">{{ land.country|default:"-" }}</div>
-                        </div>
-                    </div>
-        
-                    <div class="col-lg-4 col-md-6 col-sm-12">
-                        <div class="form-group">
-                            <label class="form-label fw-semibold text-muted small">Address</label>
-                            <div class="fs-5 fw-bold text-dark">{{ land.address|default:"-" }}</div>
-                        </div>
-                    </div>
-        
-                    <div class="col-lg-4 col-md-6 col-sm-12">
-                        <div class="form-group">
-                            <label class="form-label fw-semibold text-muted small">Landmark</label>
-                            <div class="fs-5 fw-bold text-dark">{{ land.landmark|default:"-" }}</div>
-                        </div>
-                    </div>
+                    {% endif %}
                 </div>
             </div>
         </div>
+        
+        <div class="card mb-3 mb-lg-5">
+            <div class="card-header  ">
+                <h5 class="mb-0">📏 Measurement</h5>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    {% if property.cent %}
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="d-flex flex-column align-items-center p-2 border rounded bg-white">
+                            <div class="fs-4">¢</div>
+                            <small class="text-muted">Cent</small>
+                            <strong class="fs-6">{{ property.cent }}</strong>
+                        </div>
+                    </div>
+                    {% endif %}
+        
+                    {% if property.acre %}
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="d-flex flex-column align-items-center p-2 border rounded bg-white">
+                            <div class="fs-4">🌾</div>
+                            <small class="text-muted">Acre</small>
+                            <strong class="fs-6">{{ property.acre }}</strong>
+                        </div>
+                    </div>
+                    {% endif %}
+        
+                    {% if property.hectare %}
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="d-flex flex-column align-items-center p-2 border rounded bg-white">
+                            <div class="fs-4">🏞️</div>
+                            <small class="text-muted">Hectare</small>
+                            <strong class="fs-6">{{ property.hectare }}</strong>
+                        </div>
+                    </div>
+                    {% endif %}
+        
+                    {% if property.ares %}
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="d-flex flex-column align-items-center p-2 border rounded bg-white">
+                            <div class="fs-4">🌱</div>
+                            <small class="text-muted">Ares</small>
+                            <strong class="fs-6">{{ property.ares }}</strong>
+                        </div>
+                    </div>
+                    {% endif %}
+        
+                    {% if property.square_feet %}
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="d-flex flex-column align-items-center p-2 border rounded bg-white">
+                            <div class="fs-4">📐</div>
+                            <small class="text-muted">Sq. Feet</small>
+                            <strong class="fs-6">{{ property.square_feet }}</strong>
+                        </div>
+                    </div>
+                    {% endif %}
+        
+                    {% if property.square_meter %}
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="d-flex flex-column align-items-center p-2 border rounded bg-white">
+                            <div class="fs-4">📏</div>
+                            <small class="text-muted">Sq. Meter</small>
+                            <strong class="fs-6">{{ property.square_meter }}</strong>
+                        </div>
+                    </div>
+                    {% endif %}
+        
+                    {% if property.square_yard %}
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="d-flex flex-column align-items-center p-2 border rounded bg-white">
+                            <div class="fs-4">🏡</div>
+                            <small class="text-muted">Sq. Yard</small>
+                            <strong class="fs-6">{{ property.square_yard }}</strong>
+                        </div>
+                    </div>
+                    {% endif %}
+        
+                    {% if property.square_mile %}
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="d-flex flex-column align-items-center p-2 border rounded bg-white">
+                            <div class="fs-4">🗺️</div>
+                            <small class="text-muted">Sq. Mile</small>
+                            <strong class="fs-6">{{ property.square_mile }}</strong>
+                        </div>
+                    </div>
+                    {% endif %}
+        
+                    {% if property.road_width_feet %}
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="d-flex flex-column align-items-center p-2 border rounded bg-white">
+                            <div class="fs-4">🛣️</div>
+                            <small class="text-muted">Road Width (Feet)</small>
+                            <strong class="fs-6">{{ property.road_width_feet }}</strong>
+                        </div>
+                    </div>
+                    {% endif %}
+        
+                    {% if property.road_width_meter %}
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="d-flex flex-column align-items-center p-2 border rounded bg-white">
+                            <div class="fs-4">🛤️</div>
+                            <small class="text-muted">Road Width (Meter)</small>
+                            <strong class="fs-6">{{ property.road_width_meter }}</strong>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+
+        
+        <div class="card mb-3 mb-lg-5">
+            <div class="card-header">
+                <h5 class="mb-0">🏠 Address Details</h5>
+            </div>
+            <div class="card-body">
+                <div class="row gx-4 gy-3">
+        
+                    {% if property.land_name %}
+                    <div class="col-6 col-md-6 col-lg-4">
+                        <div class="p-3 bg-light rounded d-flex flex-column">
+                            <small class="text-muted mb-1">Property Name</small>
+                            <span class="fw-semibold text-dark">{{ property.land_name }}</span>
+                        </div>
+                    </div>
+                    {% endif %}
+        
+                    {% if property.place %}
+                    <div class="col-6 col-md-6 col-lg-4">
+                        <div class="p-3 bg-light rounded d-flex flex-column">
+                            <small class="text-muted mb-1">Place</small>
+                            <span class="fw-semibold text-dark">{{ property.place }}</span>
+                        </div>
+                    </div>
+                    {% endif %}
+        
+                    {% if property.post %}
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="p-3 bg-light rounded d-flex flex-column">
+                            <small class="text-muted mb-1">Post</small>
+                            <span class="fw-semibold text-dark">{{ property.post }}</span>
+                        </div>
+                    </div>
+                    {% endif %}
+        
+                    {% if property.panchayat_or_municipality_or_corporation %}
+                    <div class="col-12 col-md-6 col-lg-6">
+                        <div class="p-3 bg-light rounded d-flex flex-column">
+                            <small class="text-muted mb-1">Panchayat / Municipality / Corporation</small>
+                            <span class="fw-semibold text-dark">{{ property.panchayat_or_municipality_or_corporation }}</span>
+                        </div>
+                    </div>
+                    {% endif %}
+        
+                    {% if property.taluk %}
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="p-3 bg-light rounded d-flex flex-column">
+                            <small class="text-muted mb-1">Taluk</small>
+                            <span class="fw-semibold text-dark">{{ property.taluk }}</span>
+                        </div>
+                    </div>
+                    {% endif %}
+        
+                    {% if property.pincode %}
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="p-3 bg-light rounded d-flex flex-column">
+                            <small class="text-muted mb-1">Pincode</small>
+                            <span class="fw-semibold text-dark">{{ property.pincode }}</span>
+                        </div>
+                    </div>
+                    {% endif %}
+        
+                    {% if property.district %}
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="p-3 bg-light rounded d-flex flex-column">
+                            <small class="text-muted mb-1">District</small>
+                            <span class="fw-semibold text-dark">{{ property.district }}</span>
+                        </div>
+                    </div>
+                    {% endif %}
+        
+                    {% if property.state %}
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="p-3 bg-light rounded d-flex flex-column">
+                            <small class="text-muted mb-1">State</small>
+                            <span class="fw-semibold text-dark">{{ property.state }}</span>
+                        </div>
+                    </div>
+                    {% endif %}
+        
+                    {% if property.country %}
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="p-3 bg-light rounded d-flex flex-column">
+                            <small class="text-muted mb-1">Country</small>
+                            <span class="fw-semibold text-dark">{{ property.country }}</span>
+                        </div>
+                    </div>
+                    {% endif %}
+        
+                    {% if property.address %}
+                    <div class="col-12 col-md-6 col-lg-6">
+                        <div class="p-3 bg-light rounded d-flex flex-column">
+                            <small class="text-muted mb-1">Address</small>
+                            <span class="fw-semibold text-dark">{{ property.address }}</span>
+                        </div>
+                    </div>
+                    {% endif %}
+        
+                    {% if property.landmark %}
+                    <div class="col-12 col-md-6 col-lg-6">
+                        <div class="p-3 bg-light rounded d-flex flex-column">
+                            <small class="text-muted mb-1">Landmark</small>
+                            <span class="fw-semibold text-dark">{{ property.landmark }}</span>
+                        </div>
+                    </div>
+                    {% endif %}
+        
+                </div>
+            </div>
+        </div>
+        
+
+        
 
         {% if nearby_towns %}
         <!-- ========Nearby - Town======= -->

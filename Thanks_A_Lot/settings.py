@@ -85,13 +85,23 @@ WSGI_APPLICATION = 'Thanks_A_Lot.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.0/ref/settings/#databases
 
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.sqlite3',
+#         'NAME': BASE_DIR / 'db.sqlite3',
+#     }
+# }
+
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.postgresql', 
+        'NAME': 'thanksalot_admin_v2',
+        'USER': 'tal_pg_admin',
+        'PASSWORD': 'Thanksalot123',
+        'HOST': '',
+        'PORT': '5432',
     }
 }
-
 
 # Password validation
 # https://docs.djangoproject.com/en/5.0/ref/settings/#auth-password-validators
@@ -125,14 +135,10 @@ USE_TZ = True
 
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [os.path.join(BASE_DIR, 'static')]
-STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')  # Or any path you'd like to collect into
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles') 
 
 
-
-
-# STATIC_ROOT = os.path.join(BASE_DIR, 'static')
-
-# STATIC_URL = '/static/'
+ 
 
 
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')

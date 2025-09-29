@@ -127,20 +127,20 @@
                                   </div>
                                   
 
-                            <!-- Form Check -->
-                            <div class="form-check mb-4">
-                                {{ form.terms_and_conditions }}
-                                <label class="form-check-label" for="{{ form.terms_and_conditions.id_for_label }}">
-                                I agree to the <a href="{% url 'public_user_terms_and_conditions' %}">Terms and Conditions</a>
-                                </label>
-                                {% if form.terms_and_conditions.errors %}
-                                <div class="invalid-feedback d-block">
-                                    {% for error in form.terms_and_conditions.errors %}
-                                    {{ error }}
-                                    {% endfor %}
+                                <!-- Form Check -->
+                                <div class="form-check mb-4">
+                                    {{ form.terms_and_conditions }}
+                                    <label class="form-check-label" for="{{ form.terms_and_conditions.id_for_label }}">
+                                    I agree to the <a href="{% url 'public_user_terms_and_conditions' %}">Terms and Conditions</a>
+                                    </label>
+                                    {% if form.terms_and_conditions.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {% for error in form.terms_and_conditions.errors %}
+                                        {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                    {% endif %}
                                 </div>
-                                {% endif %}
-                            </div>
                             <!-- End Form Check -->
 
                             <div class="d-grid">

@@ -16,7 +16,48 @@
             padding: 0.25rem 0.5rem;  
         }
     }  
-
+    #id_panchayat_or_municipality_or_corporation + .ts-wrapper .ts-control {
+        min-height: 4rem !important;          
+        border: 1.3px solid #000000 !important; 
+        border-radius: 0.5rem !important;
+        font-size: 1rem !important;
+        font-weight: 300; 
+    }
+    #id_types_of_land + .ts-wrapper .ts-control {
+        min-height: 2rem !important;          
+        border: 1.3px solid #000000 !important; 
+        border-radius: 0.5rem !important;
+        font-size: 1rem !important;
+        font-weight: 300; 
+    } 
+    #id_scope_of_land + .ts-wrapper .ts-control {
+        min-height: 3rem !important;          
+        border: 1.3px solid #000000 !important; 
+        border-radius: 0.5rem !important;
+        font-size: 1rem !important;
+        font-weight: 300; 
+    }  
+    #id_within_2_km_radius + .ts-wrapper .ts-control {
+        min-height: 2rem !important;          
+        border: 1.3px solid #000000 !important; 
+        border-radius: 0.5rem !important;
+        font-size: 1rem !important;
+        font-weight: 300; 
+    } 
+    #id_within_5_km_radius + .ts-wrapper .ts-control {
+        min-height: 2rem !important;          
+        border: 1.3px solid #000000 !important; 
+        border-radius: 0.5rem !important;
+        font-size: 1rem !important;
+        font-weight: 300; 
+    } 
+    #id_within_10_km_radius + .ts-wrapper .ts-control {
+        min-height: 2rem !important;          
+        border: 1.3px solid #000000 !important; 
+        border-radius: 0.5rem !important;
+        font-size: 1rem !important;
+        font-weight: 300; 
+    } 
 </style>
 <div class="content container-fluid">
     {% include 'public_user_app/property/sell_property_select.html' %} 
@@ -321,7 +362,7 @@
                                     <label class="form-label"><b>₹ {{ form.property_total_price.label }}</b></label>
                                 </div>
                             </div> 
-                            <div class="col-md-4 col-6">
+                            <div class="col-md-4 col-12">
                                 <div class="form-floating">
                                     {{ form.property_price_negotiable }}
                                     <label class="form-label"><b>{{ form.property_price_negotiable.label }}</b></label>
@@ -793,7 +834,7 @@
     document.addEventListener('DOMContentLoaded', function () { 
         new TomSelect('#{{ form.panchayat_or_municipality_or_corporation.id_for_label }}', {
             plugins: ['remove_button'],
-            placeholder: 'Select panchayat or municipality or corporation...',
+            placeholder: 'panchayat or municipality or corporation...',
             persist: false,
             create: false
         });
